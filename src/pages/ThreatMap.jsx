@@ -218,9 +218,8 @@ export default function ThreatMap() {
 
   // View box: whole world on desktop (letterboxed), a pannable crop on phones.
   const view = isMobile
-    ? { x: Math.max(0, Math.min(MAP_W - 520, 330 + panX)), y: 40, w: 520, h: 470, fit: 'slice' }
+    ? { x: Math.max(0, Math.min(MAP_W - 560, 190 + panX)), y: 20, w: 560, h: 580, fit: 'meet' }
     : { x: 0, y: 0, w: MAP_W, h: MAP_H, fit: 'meet' }
-
   useEffect(() => {
     live.current = {
       routes, active, scanners, isMobile, view,
@@ -260,7 +259,7 @@ export default function ThreatMap() {
       geom.scale = fitScale
 
       // Spawn
-      const baseRate = st.isMobile ? 4 : 7
+      const baseRate = st.isMobile ? 7 : 14
       const rate = reduce ? 0.6 : baseRate * (0.3 + 0.7 * Math.max(0, Math.min(1, st.volume)))
       if (!e.last) e.last = t
       const elapsed = Math.min(400, t - e.last)
@@ -275,7 +274,7 @@ export default function ThreatMap() {
         const jitter = () => (Math.random() - 0.5) * 10
         const from = [route.from[0] + jitter(), route.from[1] + jitter()]
         const to = [route.to[0] + jitter() * 0.6, route.to[1] + jitter() * 0.6]
-        e.arcs.push({ route, from, to, c: arcControl(from, to), start: t, dur: self ? 0 : 1500 + Math.random() * 1100, self })
+        e.arcs.push({ route, from, to, c: arcControl(from, to), start: t, dur: self ? 0 : 2000 + Math.random() * 1400, self })
         if (e.arcs.length > 160) e.arcs.shift()
       }
       if (st.active.scanners && st.scanners.length && t - e.lastScan > (st.isMobile ? 1600 : 1100)) {
@@ -401,7 +400,7 @@ export default function ThreatMap() {
   }
   const onPointerMove = (ev) => {
     if (!drag.current) return
-    const scale = stageRef.current ? stageRef.current.clientHeight / 470 : 1
+    const scale = stageRef.current ? stageRef.current.clientWidth / 560 : 1
     setPanX(drag.current.pan - (ev.clientX - drag.current.x) / scale)
   }
   const onPointerUp = () => { drag.current = null }
