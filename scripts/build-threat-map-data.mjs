@@ -84,7 +84,8 @@ function floorTo15(date) {
 async function radar(endpoint, params) {
   const url = new URL(`${API}/${endpoint}`)
   for (const [key, value] of Object.entries(params)) {
-    if (value !== undefined && value !== null) url.searchParams.set(key, String(value))
+    if (value === undefined || value === null) continue
+    for (const item of Array.isArray(value) ? value : [value]) url.searchParams.append(key, String(item))
   }
   url.searchParams.set('format', 'JSON')
   const controller = new AbortController()
@@ -164,8 +165,8 @@ export function parseTimeseries(groupsResult, totalResult) {
   return { timestamps, total: totals.map((v) => round(v, 4)), byType, relative: totals.length > 0 }
 }
 
-async function collectInterval(interval, now) {
-  const end = floorTo15(now)
+async function collectInterval(interval, now, anchor = null) {
+  const end = floorTo15(anchor || now)
   const start = new Date(end.getTime() - interval.hours * 3600 * 1000)
   const range = { dateStart: start.toISOString().replace('.000', ''), dateEnd: end.toISOString().replace('.000', '') }
   const errors = []
@@ -183,9 +184,20 @@ async function collectInterval(interval, now) {
   const typePairs = {}
   await Promise.all(ATTACK_TYPES.map(async (type) => {
     const result = await attempt(`pairs-${type.key}`, () => radar('top/attacks', {
-      ...range, limit: 25, normalization: 'PERCENTAGE', mitigationProduct: type.products.join(','),
+      ...range, limit: 25, normalization: 'PERCENTAGE', mitigationProduct: type.products.map((p) => p.toLowerCase()),
     }))
     if (result) typePairs[type.key] = parsePairs(result)
+  }))
+  const typeOrigins = {}
+  const typeTargets = {}
+  await Promise.all(ATTACK_TYPES.map(async (type) => {
+    const products = type.products.map((p) => p.toLowerCase())
+    const [o, t] = await Promise.all([
+      attempt(`origins-${type.key}`, () => radar('top/locations/origin', { ...range, limit: 10, mitigationProduct: products })),
+      attempt(`targets-${type.key}`, () => radar('top/locations/target', { ...range, limit: 10, mitigationProduct: products })),
+    ])
+    if (o) typeOrigins[type.key] = parseLocations(o, 'origin')
+    if (t) typeTargets[type.key] = parseLocations(t, 'target')
   }))
   const meta = pairsRes?.meta || originsRes?.meta || null
   return {
@@ -199,6 +211,8 @@ async function collectInterval(interval, now) {
       origins: originsRes ? parseLocations(originsRes, 'origin') : null,
       targets: targetsRes ? parseLocations(targetsRes, 'target') : null,
       typeShares: summaryRes ? parseProductSummary(summaryRes) : null,
+      typeOrigins: Object.keys(typeOrigins).length ? typeOrigins : null,
+      typeTargets: Object.keys(typeTargets).length ? typeTargets : null,
     },
     timeline: groupsRes || totalRes ? { agg: interval.agg, ...parseTimeseries(groupsRes, totalRes) } : null,
   }
@@ -208,7 +222,7 @@ async function collectInterval(interval, now) {
 function mergeInterval(next, previous) {
   if (!previous) return next
   const merged = { ...next }
-  for (const key of ['pairs', 'typePairs', 'origins', 'targets', 'typeShares']) {
+  for (const key of ['pairs', 'typePairs', 'origins', 'targets', 'typeShares', 'typeOrigins', 'typeTargets']) {
     if (merged[key] == null && previous[key] != null) merged[key] = previous[key]
   }
   if (!merged.lastUpdated) merged.lastUpdated = previous.lastUpdated || null
@@ -296,7 +310,14 @@ export async function main(now = new Date()) {
   let fetchedAny = false
 
   if (TOKEN) {
-    const results = await Promise.all(INTERVALS.map((interval) => collectInterval(interval, now)))
+    // Cloudflare's aggregates lag real time by an hour or more, so the
+    // 1-hour window ends at the dataset's lastUpdated time, not at "now".
+    const longer = await Promise.all(INTERVALS.filter((i) => i.key !== '1h').map((interval) => collectInterval(interval, now)))
+    const anchorIso = longer.find((r) => r.map.lastUpdated)?.map.lastUpdated
+    const anchor = anchorIso ? new Date(anchorIso) : null
+    const oneHour = await collectInterval(INTERVALS.find((i) => i.key === '1h'), now, anchor)
+    const byKey = { '1h': oneHour, '24h': longer[0], '30d': longer[1] }
+    const results = INTERVALS.map((interval) => byKey[interval.key])
     INTERVALS.forEach((interval, i) => {
       const result = results[i]
       errors.push(...result.errors.map((e) => `${interval.key} ${e}`))
