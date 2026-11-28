@@ -1,0 +1,90 @@
+name: Threat map refresh
+
+# Keeps the live threat map's data fresh.
+#
+# Why this exists: GitHub's own cron is best effort. The old 15-minute
+# schedule really ran only every 7-9 hours, and its data commits were made
+# with GITHUB_TOKEN, which never triggers the Pages deploy, so fresh data
+# often never reached the live site at all.
+#
+# Now the data is fetched at build time by deploy.yml (no data commits on
+# main). On main, this job dispatches deploy.yml every 30 minutes for about
+# 5.5 hours, then dispatches itself to start the next cycle. The hourly
+# cron below only restarts the chain if it ever stops. GITHUB_TOKEN is
+# allowed to trigger workflow_dispatch, so no extra token is needed.
+#
+# On threatmap-* preview branches it fetches the data once and uploads it
+# as an artifact, so previews can be checked with real data. It never
+# deploys from a preview branch.
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+  push:
+    branches: ['threatmap-*']
+    paths:
+      - 'scripts/build-threat-*.mjs'
+      - '.github/workflows/threat-map-refresh.yml'
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: threat-map-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  keep-fresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Rebuild the site with fresh data every 30 minutes
+        run: |
+          stop_at=$(( $(date +%s) + 5*3600 + 30*60 ))
+          while true; do
+            gh workflow run deploy.yml --ref main -R "$GITHUB_REPOSITORY" || echo "Deploy dispatch failed; will retry next cycle."
+            if [ $(( $(date +%s) + 1800 )) -ge "$stop_at" ]; then break; fi
+            sleep 1800
+          done
+      - name: Start the next cycle
+        if: success()
+        run: gh workflow run threat-map-refresh.yml --ref main -R "$GITHUB_REPOSITORY"
+
+  preview-data:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: DShield and CISA KEV
+        continue-on-error: true
+        env:
+          ENABLE_THREATFOX: ${{ vars.ENABLE_THREATFOX }}
+          THREATFOX_AUTH_KEY: ${{ secrets.THREATFOX_AUTH_KEY }}
+        run: node scripts/build-threat-snapshot.mjs
+      - name: NVD and normalized intel
+        continue-on-error: true
+        env:
+          ENABLE_THREATFOX: ${{ vars.ENABLE_THREATFOX }}
+          THREATFOX_AUTH_KEY: ${{ secrets.THREATFOX_AUTH_KEY }}
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          CLOUDFLARE_RADAR_API_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_API_TOKEN }}
+        run: node scripts/build-threat-intel-snapshot.mjs
+      - name: Threat map files
+        env:
+          CLOUDFLARE_RADAR_API_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_API_TOKEN }}
+        run: node scripts/build-threat-map-data.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: threat-map-data
+          path: |
+            public/data/threat-map.json
+            public/data/threat-timeline.json
+          retention-days: 5

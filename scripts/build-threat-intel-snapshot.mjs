@@ -3,7 +3,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const ROOT = process.cwd()
-const OUT = 'public/data/threat-intel-snapshot.json'
+const OUT = 'data/threat-intel-snapshot.json'
 const SOURCES_FILE = 'public/data/sources-snapshot.json'
 const KEV_FILE = 'public/data/kev-snapshot.json'
 const CLOUDFLARE_FILE = 'public/data/cloudflare-attack-pairs.json'
