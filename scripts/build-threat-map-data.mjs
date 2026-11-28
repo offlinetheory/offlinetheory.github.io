@@ -181,23 +181,32 @@ async function collectInterval(interval, now, anchor = null) {
     attempt('timeline-types', () => radar('timeseries_groups/mitigation_product', { ...range, aggInterval: interval.agg, normalization: 'PERCENTAGE' })),
     attempt('timeline-total', () => radar('timeseries', { ...range, aggInterval: interval.agg, normalization: 'MIN0_MAX' })),
   ])
+  // Country pairs per attack type. The API takes one product per request,
+  // so multi-product types are combined using each product's share.
+  const productShares = Object.fromEntries(Object.entries(summaryRes?.summary_0 || {}).map(([k, v]) => [k.toUpperCase(), num(v) ?? 0]))
   const typePairs = {}
   await Promise.all(ATTACK_TYPES.map(async (type) => {
-    const result = await attempt(`pairs-${type.key}`, () => radar('top/attacks', {
-      ...range, limit: 25, normalization: 'PERCENTAGE', mitigationProduct: type.products.map((p) => p.toLowerCase()),
+    const lists = await Promise.all(type.products.map(async (product) => {
+      const result = await attempt(`pairs-${type.key}-${product}`, () => radar('top/attacks', {
+        ...range, limit: 25, normalization: 'PERCENTAGE', mitigationProduct: product.toLowerCase(),
+      }))
+      return result ? { product, pairs: parsePairs(result) } : null
     }))
-    if (result) typePairs[type.key] = parsePairs(result)
-  }))
-  const typeOrigins = {}
-  const typeTargets = {}
-  await Promise.all(ATTACK_TYPES.map(async (type) => {
-    const products = type.products.map((p) => p.toLowerCase())
-    const [o, t] = await Promise.all([
-      attempt(`origins-${type.key}`, () => radar('top/locations/origin', { ...range, limit: 10, mitigationProduct: products })),
-      attempt(`targets-${type.key}`, () => radar('top/locations/target', { ...range, limit: 10, mitigationProduct: products })),
-    ])
-    if (o) typeOrigins[type.key] = parseLocations(o, 'origin')
-    if (t) typeTargets[type.key] = parseLocations(t, 'target')
+    const ok = lists.filter(Boolean)
+    if (!ok.length) return
+    if (ok.length === 1) { typePairs[type.key] = ok[0].pairs; return }
+    const weightTotal = ok.reduce((sum, l) => sum + (productShares[l.product] || 0), 0)
+    const combined = new Map()
+    for (const list of ok) {
+      const weight = weightTotal ? (productShares[list.product] || 0) / weightTotal : 1 / ok.length
+      for (const pair of list.pairs) {
+        const key = `${pair.o}:${pair.t}`
+        const cur = combined.get(key) || { ...pair, v: 0 }
+        cur.v = round(cur.v + pair.v * weight)
+        combined.set(key, cur)
+      }
+    }
+    typePairs[type.key] = [...combined.values()].filter((p) => p.v > 0).sort((a, b) => b.v - a.v).slice(0, 25)
   }))
   const meta = pairsRes?.meta || originsRes?.meta || null
   return {
@@ -211,8 +220,6 @@ async function collectInterval(interval, now, anchor = null) {
       origins: originsRes ? parseLocations(originsRes, 'origin') : null,
       targets: targetsRes ? parseLocations(targetsRes, 'target') : null,
       typeShares: summaryRes ? parseProductSummary(summaryRes) : null,
-      typeOrigins: Object.keys(typeOrigins).length ? typeOrigins : null,
-      typeTargets: Object.keys(typeTargets).length ? typeTargets : null,
     },
     timeline: groupsRes || totalRes ? { agg: interval.agg, ...parseTimeseries(groupsRes, totalRes) } : null,
   }
@@ -222,7 +229,7 @@ async function collectInterval(interval, now, anchor = null) {
 function mergeInterval(next, previous) {
   if (!previous) return next
   const merged = { ...next }
-  for (const key of ['pairs', 'typePairs', 'origins', 'targets', 'typeShares', 'typeOrigins', 'typeTargets']) {
+  for (const key of ['pairs', 'typePairs', 'origins', 'targets', 'typeShares']) {
     if (merged[key] == null && previous[key] != null) merged[key] = previous[key]
   }
   if (!merged.lastUpdated) merged.lastUpdated = previous.lastUpdated || null
