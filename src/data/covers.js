@@ -101,6 +101,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Thumbnail for Offline Theory Security Briefs EP. 001 \u2014 Phishing: the headline \u201cThe Hook That Steals Your Data\u201d in black and rust-orange type on cream paper, beside a screen-print illustration of a fishing hook piercing a browser login window with an envelope icon, username and password fields and a sign-in button, rising out of black ink waves in front of a rust-orange sun.',
   },
+  securityBriefsEp002: {
+    filePrefix: 'cover-security-briefs-ep002-1536',
+    width: 1536,
+    height: 864,
+    type: 'image/webp',
+    alt: 'Thumbnail for Offline Theory Security Briefs EP. 002 \u2014 The Voice on the Other End: the headline in black serif type on cream paper with a rust-orange torn banner reading \u201cSocial Engineering, Fake IT Support, and AI Voice Cloning,\u201d a clipped checklist of impersonation calls, fake IT support and AI voice cloning, a halftone face speaking into sound waves, and an office desk phone showing an incoming call from \u201cIT Support (internal).\u201d',
+  },
 }
 
 export function getSeoCover(thumbKey) {

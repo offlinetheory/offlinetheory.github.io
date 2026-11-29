@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getArticle, articlesInSection, formatDate, listedArticles } from '../data/articles.js'
 import { getSection } from '../data/sections.js'
@@ -9,6 +9,7 @@ import ArticleRow from '../components/ArticleRow.jsx'
 import Timeline from '../components/Timeline.jsx'
 import IncidentCard from '../components/IncidentCard.jsx'
 import Newsletter from '../components/Newsletter.jsx'
+import WatchQuiz, { useWatchProgress } from '../components/WatchQuiz.jsx'
 import NotFound from './NotFound.jsx'
 import { useMeta, siteOrigin } from '../hooks/useMeta.js'
 import './ArticlePage.css'
@@ -78,6 +79,8 @@ function Block({ block }) {
 export default function ArticlePage() {
   const { slug } = useParams()
   const a = getArticle(slug)
+  const videoRef = useRef(null)
+  const watch = useWatchProgress(videoRef, slug)
   const cover = a?.thumb && getSeoCover(a.thumb)
   const thumb = a?.thumb && THUMBS[a.thumb]
   const shareImage = cover && thumb
@@ -144,6 +147,8 @@ export default function ArticlePage() {
             <div className="article__frame" style={thumb.wide && thumb.width ? { aspectRatio: `${thumb.width} / ${thumb.height}` } : undefined}>
               {a.video ? (
                 <video
+                  ref={videoRef}
+                  key={a.slug}
                   className="article__video"
                   controls
                   playsInline
@@ -182,6 +187,7 @@ export default function ArticlePage() {
             <Block block={b} />
           </Fragment>
         ))}
+        {a.quiz && a.video && <WatchQuiz key={a.slug} quiz={a.quiz} unlocked={watch.complete} percent={watch.percent} />}
         {a.placeholder !== false && (
           <p className="article__fiction meta">Editorial placeholder: this article is sample copy for the Offline Theory site build.</p>
         )}

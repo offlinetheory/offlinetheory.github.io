@@ -1565,6 +1565,86 @@ export const ARTICLES = [
       ] },
     ],
   },
+  {
+    slug: 'security-briefs-ep-002-the-voice-on-the-other-end',
+    title: 'The Voice on the Other End',
+    section: 'guides',
+    // Also listed in the Cybersecurity Awareness & Training section (see articlesInSection).
+    alsoIn: ['awareness-training'],
+    volume: 'Security Briefs EP. 002',
+    category: 'Social Engineering',
+    placeholder: false,
+    thumb: 'securityBriefsEp002',
+    caption: 'Security Briefs EP. 002 / Social engineering, fake IT support and AI voice cloning / OFFLINE THEORY',
+    video: {
+      src: 'media/security-briefs/ep002/ep002-the-voice-on-the-other-end-1080p.mp4',
+      captions: 'media/security-briefs/ep002/ep002-the-voice-on-the-other-end.en.vtt',
+      label: 'Security Briefs EP. 002: The Voice on the Other End (2 minutes 16 seconds, with English captions)',
+    },
+    // Knowledge check below the article. It stays locked until the full video has been watched.
+    quiz: {
+      title: 'Knowledge check',
+      questions: [
+        {
+          q: 'Someone claiming to be IT asks for your MFA verification code. What should you do?',
+          options: ['Give it to them if they know your name', 'Refuse and verify through an official IT contact', 'Ask them to call back later'],
+          answer: 1,
+          explain: 'Never share an MFA code. Real IT staff will not ask for it. Hang up and contact IT through an official number or directory.',
+        },
+        {
+          q: 'Your supervisor calls asking you to urgently transfer sensitive files. Their voice sounds exactly right. What is the safest response?',
+          options: ['Complete the request immediately', 'Verify the request through a separate trusted channel', 'Ask them to confirm your employee ID'],
+          answer: 1,
+          explain: 'A voice can be cloned and caller ID can be spoofed. Confirm the request through a number or channel you already trust.',
+        },
+        {
+          q: 'Which is a common social engineering warning sign?',
+          options: ['A routine scheduled meeting', 'A request to follow established procedure', 'Pressure to bypass normal security procedures'],
+          answer: 2,
+          explain: 'Urgency and pressure to skip normal procedures are classic red flags. Urgency is not authorization.',
+        },
+      ],
+    },
+    author: 'Jamiah McQuiller',
+    date: '2026-11-28',
+    readTime: 3,
+    dek: 'Offline Theory Security Briefs, Episode 002: how attackers use phone calls, fake IT support and AI voice cloning to get past people instead of systems, the red flags to listen for, and how to verify before you act.',
+    tags: ['security briefs', 'social engineering', 'vishing', 'ai voice cloning', 'video', 'awareness', 'training', 'mfa'],
+    body: [
+      { type: 'quote', text: 'A convincing voice is not proof of identity.' },
+      { type: 'p', text: 'Episode 002 of Security Briefs is about the phone call. The caller sounds confident, knows your name and where you work, and says there is a problem that needs your attention right now. They say they are from IT, and they need your password, your verification code or access to your computer. Watch the full brief, then take the short knowledge check at the end of this page.' },
+      { type: 'h2', text: 'Red flags on a call' },
+      { type: 'list', items: [
+        'They demand immediate action.',
+        'They ask for passwords or verification codes.',
+        'They ask you to install remote-access software.',
+        'They tell you to bypass normal procedures.',
+        'They insist that you keep the conversation secret.',
+      ] },
+      { type: 'p', text: 'One red flag is enough to stop and verify. Artificial intelligence can now clone a voice from audio samples, and phone numbers can be spoofed, so a familiar voice and a familiar caller ID prove nothing on their own.' },
+      { type: 'h2', text: 'Verify before you act' },
+      { type: 'list', items: [
+        'Don\u2019t use the number the caller gives you. Hang up and contact the person or department through a trusted number or the official directory.',
+        'Never share your password or multifactor authentication code.',
+        'Follow your organization\u2019s verification procedures.',
+        'Report suspicious calls to your IT or security team.',
+      ] },
+      { type: 'p', text: ['For more on pretexting, urgent wire requests and fake texts, read ', { text: 'Social Engineering: The Call, the Text, the Urgent Wire Request', href: '/article/social-engineering-the-call-the-text-the-urgent-wire-request' }, '.'] },
+      { type: 'h2', text: 'Transcript' },
+      { type: 'p', text: 'Your phone rings. The person on the other end sounds confident. They know your name. They know where you work. And they say there\u2019s a problem that needs your attention immediately. They claim to be from IT. They need your password. Your verification code. Or access to your computer. Would you know something was wrong?' },
+      { type: 'p', text: 'This is social engineering. Instead of breaking through a technical security system, attackers target the person behind it. They create urgency. They impersonate trusted employees. They pretend to be technical support, executives, vendors, or even someone you know. The goal is simple: get you to do something you normally wouldn\u2019t.' },
+      { type: 'p', text: 'But there\u2019s another problem. Artificial intelligence can now clone someone\u2019s voice using audio samples. A caller may sound like your supervisor, a coworker, or a family member. That familiar voice could be generated by someone you\u2019ve never met. And caller ID isn\u2019t proof either. Phone numbers can be spoofed to make a call appear legitimate.' },
+      { type: 'p', text: 'Pay attention when someone: Demands immediate action. Requests passwords or verification codes. Asks you to install remote-access software. Tells you to bypass normal procedures. Insists that you keep the conversation secret. One red flag is enough to stop and verify.' },
+      { type: 'p', text: 'Don\u2019t use the number the caller gives you. Hang up and contact the person or department through a trusted number or official directory. Never share your password or multifactor authentication code. Follow your organization\u2019s verification procedures. Report suspicious calls to your IT or security team.' },
+      { type: 'p', text: 'Remember: A familiar voice can be faked. A trusted name can be impersonated. And urgency is not authorization. Verify the person. Verify the request. Then act. Stay offline. Stay informed. Stay one step ahead.' },
+      { type: 'quote', text: 'Verify the person. Verify the request. Then act.' },
+      { type: 'downloads', label: 'Downloads', items: [
+        { text: 'Vertical cut for Reels and TikTok (1080 \u00d7 1920, captions burned in, MP4)', href: 'media/security-briefs/ep002/ep002-the-voice-on-the-other-end-vertical.mp4' },
+        { text: 'Captions (WebVTT)', href: 'media/security-briefs/ep002/ep002-the-voice-on-the-other-end.en.vtt' },
+        { text: 'Thumbnail (1920 \u00d7 1080, JPG)', href: 'media/security-briefs/ep002/ep002-the-voice-on-the-other-end-thumbnail.jpg' },
+      ] },
+    ],
+  },
 ]
 
 export const getArticle = (slug) => ARTICLES.find((a) => a.slug === slug)
@@ -1590,6 +1670,7 @@ export const homeNewsArticles = (count = HOME_NEWS_COUNT) =>
 export const FEATURED_SLUGS = [
   'air-force-cloud-one-breach-november-2026',
   '1password-github-account-breach-customer-data-november-2026',
+  'security-briefs-ep-002-the-voice-on-the-other-end',
   'security-briefs-ep-001-phishing-the-hook-that-steals-your-data',
   'bleuprint-the-metro-detroit-tool-for-getting-found-and-chosen',
   'jonathan-james-c0mrade-nasa-pentagon-hacker',
