@@ -72,7 +72,7 @@ export function pickRoute(routes, active, rand = Math.random, typeWeights = null
 }
 
 /** Quadratic arc between two map points, lifted "up" the screen. */
-export function arcControl(from, to) {
+export function arcControl(from, to, liftRatio = 0.32) {
   const mx = (from[0] + to[0]) / 2
   const my = (from[1] + to[1]) / 2
   const dx = to[0] - from[0]
@@ -81,7 +81,7 @@ export function arcControl(from, to) {
   let nx = -dy / (dist || 1)
   let ny = dx / (dist || 1)
   if (ny > 0) { nx = -nx; ny = -ny }
-  const lift = Math.min(160, dist * 0.32)
+  const lift = Math.min(160, dist * liftRatio)
   return [mx + nx * lift, my + ny * lift]
 }
 
@@ -101,4 +101,52 @@ export function rankFromPairs(pairs, side, limit = 5) {
     totals.set(code, cur)
   }
   return [...totals.values()].sort((a, b) => b.v - a.v).slice(0, limit)
+}
+
+/**
+ * Squarified treemap layout (Bruls et al.) for the port mosaic.
+ * items: [{ value, ... }] sorted descending. Returns [{ ...item, x, y, w, h }].
+ */
+export function squarify(items, width, height) {
+  const total = items.reduce((s, i) => s + i.value, 0)
+  if (!total || !width || !height) return []
+  const scale = (width * height) / total
+  const nodes = items.map((i) => ({ ...i, area: i.value * scale }))
+  const out = []
+  let x = 0
+  let y = 0
+  let w = width
+  let h = height
+  let row = []
+  const worst = (r, side) => {
+    const s = r.reduce((a, n) => a + n.area, 0)
+    const max = Math.max(...r.map((n) => n.area))
+    const min = Math.min(...r.map((n) => n.area))
+    return Math.max((side * side * max) / (s * s), (s * s) / (side * side * min))
+  }
+  const layoutRow = (r) => {
+    const s = r.reduce((a, n) => a + n.area, 0)
+    if (w >= h) {
+      const rw = s / h
+      let yy = y
+      for (const n of r) { const nh = n.area / rw; out.push({ ...n, x, y: yy, w: rw, h: nh }); yy += nh }
+      x += rw; w -= rw
+    } else {
+      const rh = s / w
+      let xx = x
+      for (const n of r) { const nw = n.area / rh; out.push({ ...n, x: xx, y, w: nw, h: rh }); xx += nw }
+      y += rh; h -= rh
+    }
+  }
+  for (const node of nodes) {
+    const side = Math.min(w, h)
+    if (row.length === 0 || worst([...row, node], side) <= worst(row, side)) {
+      row.push(node)
+    } else {
+      layoutRow(row)
+      row = [node]
+    }
+  }
+  if (row.length) layoutRow(row)
+  return out
 }

@@ -1,29 +1,29 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { geoCentroid, geoGraticule, geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoBounds, geoCentroid, geoContains, geoMercator, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
-import worldTopo from 'world-atlas/countries-110m.json'
 import { useMeta } from '../hooks/useMeta.js'
 import InfoBar from '../components/InfoBar.jsx'
 import Newsletter from '../components/Newsletter.jsx'
 import { articlesInSection } from '../data/articles.js'
 import { ISO_NUMERIC, SMALL_PLACES } from './threatMapCountries.js'
-import { arcControl, bezier, buildRoutes, freshness, pickRoute, rankFromPairs } from './threatMapStream.js'
+import { arcControl, bezier, buildRoutes, freshness, pickRoute, rankFromPairs, squarify } from './threatMapStream.js'
 import './ThreatMap.css'
 
 /**
  * LIVE CYBER THREAT MAP — a full-screen live attack map in the site's
- * black-and-white theme: a continuous stream of attack arcs (one line
- * style per attack type), target countries lighting up on impact, attack
- * type checkboxes, a statistics interval menu, top attackers / attacked
- * and other rankings in a right rail, and a live timeline along the bottom.
- * On phones the panels fold into Filter Attacks / Timeline / Data sheets.
+ * black-and-white theme. A zoomable, pannable Mercator map with a fine
+ * grid; a dense stream of thin attack lines that grow from origin to
+ * target and fade; target countries filling in the attack type's gray;
+ * attack-type checkboxes, threat alerts and share links on the left; a
+ * statistics rail on the right; a live timeline and link row along the
+ * bottom. On phones: Filter attacks, Timeline and Data sheets.
  *
  * Data honesty: every number comes from published aggregates —
  * Cloudflare Radar Layer 7 attack shares (country pairs, top locations,
  * attack-type mix, relative volume over time), SANS DShield, CISA KEV and
  * NIST NVD — fetched at build time and refreshed every 30 minutes. The
- * arcs are a visualization paced by those shares; they are not individual
+ * lines are a visualization paced by those shares, not individual
  * attacks, and the page says so.
  */
 
@@ -31,53 +31,24 @@ const BASE = import.meta.env.BASE_URL
 const MAP_URL = `${BASE}data/threat-map.json`
 const TIMELINE_URL = `${BASE}data/threat-timeline.json`
 const POLL_MS = 5 * 60 * 1000
-const MAP_W = 1200
-const MAP_H = 620
-const RAIL_W = 300
+const WORLD_W = 1200
+const RAIL_W = 294
+const TL_H = 156
+const PAGE_URL = 'https://offlinetheory.github.io/threat-map/'
 
+// Grays stand in for Radware-style type colors; line style separates them too.
 const TYPE_STYLE = {
-  web: { stroke: '#FFFFFF', width: 1.4, dash: [], label: 'solid white' },
-  ddos: { stroke: '#FFFFFF', width: 2.6, dash: [], glow: true, label: 'heavy white' },
-  bots: { stroke: '#BDBDBD', width: 1.3, dash: [6, 4], label: 'dashed gray' },
-  blocked: { stroke: '#8E8E8E', width: 1.5, dash: [1.2, 3.4], label: 'dotted gray' },
-  api: { stroke: '#D6D6D6', width: 1.3, dash: [9, 3, 2, 3], label: 'dash-dot' },
+  web: { stroke: '255,255,255', fill: '#E8E8E8', width: 1, dash: [] },
+  ddos: { stroke: '214,214,214', fill: '#B8B8B8', width: 1.5, dash: [] },
+  bots: { stroke: '170,170,170', fill: '#8F8F8F', width: 1, dash: [5, 4] },
+  blocked: { stroke: '140,140,140', fill: '#6E6E6E', width: 1.1, dash: [1.4, 3] },
+  api: { stroke: '196,196,196', fill: '#A3A3A3', width: 1, dash: [8, 3, 2, 3] },
 }
-const SCANNERS = { key: 'scanners', label: 'Scanners', note: 'Top reported scanning sources from SANS DShield sensors. Sources only — DShield does not publish targets.' }
+const SCANNERS = { key: 'scanners', label: 'Scanners', note: 'Top reported scanning sources from SANS DShield sensors. Sources only — DShield publishes no targets.' }
 
-const LAND = feature(worldTopo, worldTopo.objects.land)
-const COUNTRIES = feature(worldTopo, worldTopo.objects.countries).features
-const PROJECTION = geoNaturalEarth1().fitExtent([[0, 8], [MAP_W, MAP_H - 8]], LAND)
+const PROJECTION = geoMercator().scale(WORLD_W / (2 * Math.PI)).translate([WORLD_W / 2, WORLD_W / 2])
 const PATH = geoPath(PROJECTION)
-const GRATICULE = PATH(geoGraticule().step([20, 20])())
-const FEATURE_BY_ID = new Map(COUNTRIES.map((c) => [String(c.id), c]))
-const COUNTRY_PATHS = COUNTRIES.map((c) => ({ id: String(c.id), name: c.properties?.name || '', d: PATH(c) || '' }))
-const pointCache = new Map()
-
-function resolveCountry(code, name) {
-  const key = code || name
-  if (pointCache.has(key)) return pointCache.get(key)
-  let out = null
-  const id = ISO_NUMERIC[code]
-  const feat = id ? FEATURE_BY_ID.get(id) : null
-  if (feat) {
-    const centroid = code === 'US' ? [-98.5, 39.5] : code === 'FR' ? [2.4, 46.6] : code === 'NO' ? [9, 61] : geoCentroid(feat)
-    const point = PROJECTION(centroid)
-    if (point && point.every(Number.isFinite)) out = { point, id: String(feat.id) }
-  } else if (SMALL_PLACES[code]) {
-    const point = PROJECTION(SMALL_PLACES[code])
-    if (point && point.every(Number.isFinite)) out = { point, id: null }
-  }
-  if (!out && name) {
-    const lower = name.toLowerCase()
-    const match = COUNTRIES.find((c) => (c.properties?.name || '').toLowerCase() === lower)
-    if (match) {
-      const point = PROJECTION(geoCentroid(match))
-      if (point && point.every(Number.isFinite)) out = { point, id: String(match.id) }
-    }
-  }
-  pointCache.set(key, out)
-  return out
-}
+const SAMPLE_BOX = { US: [[-124, 26], [-68, 48]], RU: [[30, 46], [135, 68]], CA: [[-125, 44], [-60, 58]], CN: [[80, 22], [122, 45]], AU: [[115, -38], [152, -18]], BR: [[-60, -30], [-36, -3]], NO: [[5, 58], [12, 64]], FR: [[-2, 43], [7, 50]] }
 
 function flagEmoji(code) {
   if (!code || code.length !== 2) return ''
@@ -93,7 +64,8 @@ function fmtLocal(iso, opts = {}) {
 function fmtTick(iso, agg) {
   const d = new Date(iso)
   if (agg === '1d') return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
-  return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+  if (agg === '1h') return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+  return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false })
 }
 
 async function getJson(url) {
@@ -114,6 +86,23 @@ function useIsMobile() {
   return mobile
 }
 
+function useWorld() {
+  const [world, setWorld] = useState(null)
+  useEffect(() => {
+    let alive = true
+    import('world-atlas/countries-50m.json').then((mod) => {
+      if (!alive) return
+      const topo = mod.default || mod
+      const features = feature(topo, topo.objects.countries).features.filter((f) => String(f.id) !== '010')
+      const byId = new Map(features.map((f) => [String(f.id), f]))
+      const paths = features.map((f) => ({ id: String(f.id), name: f.properties?.name || '', d: PATH(f) || '' }))
+      setWorld({ features, byId, paths })
+    })
+    return () => { alive = false }
+  }, [])
+  return world
+}
+
 function RankList({ rows, unit = '%', empty }) {
   if (!rows || rows.length === 0) return <p className="tm__empty">{empty}</p>
   const max = Math.max(...rows.map((r) => r.v), 0.0001)
@@ -121,10 +110,10 @@ function RankList({ rows, unit = '%', empty }) {
     <ol className="tm__rank">
       {rows.map((r) => (
         <li key={r.key || r.code || r.name} className="tm__rank-row">
-          <span className="tm__rank-bar" style={{ width: `${Math.max(2, (r.v / max) * 100)}%` }} aria-hidden="true" />
+          <span className="tm__rank-bar" style={{ width: `max(54px, ${((r.v / max) * 58).toFixed(1)}%)` }} aria-hidden="true" />
           <span className="tm__rank-name">
             {r.code && <span className="tm__flag" aria-hidden="true">{flagEmoji(r.code)}</span>}
-            {r.name}
+            <span className="tm__rank-text">{r.name}</span>
           </span>
           <span className="tm__rank-val">{unit === '%' ? `${r.v >= 10 ? Math.round(r.v) : r.v.toFixed(1)} %` : r.v.toLocaleString('en-US')}</span>
         </li>
@@ -133,8 +122,47 @@ function RankList({ rows, unit = '%', empty }) {
   )
 }
 
+function PortMosaic({ ports }) {
+  const W = 262
+  const H = 150
+  const rects = useMemo(() => squarify((ports || []).slice(0, 10).map((p) => ({ ...p, value: p.records || 1 })), W, H), [ports])
+  if (!rects.length) return <p className="tm__empty">No DShield port data.</p>
+  return (
+    <div className="tm__mosaic" style={{ width: W, height: H }}>
+      {rects.map((r) => {
+        const size = Math.max(9, Math.min(r.h * 0.72, (r.w / String(r.port).length) * 1.55, 46))
+        const vertical = r.h > r.w * 1.6 && r.w < 30
+        return (
+          <span key={r.port} className="tm__tile" title={`Port ${r.port}: ${r.records?.toLocaleString('en-US')} reports`}
+            style={{ left: r.x, top: r.y, width: r.w, height: r.h, fontSize: vertical ? Math.min(r.w * 0.7, r.h / String(r.port).length * 1.5) : size }}>
+            <span className={vertical ? 'tm__tile-v' : undefined}>{r.port}</span>
+          </span>
+        )
+      })}
+    </div>
+  )
+}
+
 function Badge({ state }) {
   return <span className={`tm__badge tm__badge--${state.toLowerCase()}`}>{state}</span>
+}
+
+function TimelineRow({ values, playIndex, height = 18 }) {
+  const n = values.length
+  const max = Math.max(...values, 0.000001)
+  let d = ''
+  for (let i = 0; i < n; i += 1) {
+    const x = ((i + 0.5) / n) * 1000
+    const h = (values[i] / max) * height
+    if (h > 0) d += `M${x.toFixed(1)} ${height}V${(height - h).toFixed(2)}`
+  }
+  return (
+    <svg className="tm__tl-svg" viewBox={`0 0 1000 ${height}`} preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y={height * 0.35} width="1000" height={height * 0.65} className="tm__tl-band" />
+      <path d={d} className="tm__tl-spikes" vectorEffect="non-scaling-stroke" />
+      {playIndex !== null && playIndex !== undefined && <rect x={(playIndex / n) * 1000} y="0" width={Math.max(2, 1000 / n)} height={height} className="tm__tl-cursor" />}
+    </svg>
+  )
 }
 
 export default function ThreatMap() {
@@ -145,10 +173,11 @@ export default function ThreatMap() {
   })
 
   const isMobile = useIsMobile()
+  const world = useWorld()
   const [map, setMap] = useState(null)
   const [timeline, setTimeline] = useState(null)
   const [loadError, setLoadError] = useState(null)
-  const [intervalKey, setIntervalKey] = useState('24h')
+  const [intervalKey, setIntervalKey] = useState('1h')
   const [active, setActive] = useState({ web: true, ddos: true, bots: true, blocked: true, api: true, scanners: true })
   const [railOpen, setRailOpen] = useState(true)
   const [timelineOpen, setTimelineOpen] = useState(true)
@@ -157,13 +186,16 @@ export default function ThreatMap() {
   const [hover, setHover] = useState(null)
   const [showAbout, setShowAbout] = useState(false)
   const [now, setNow] = useState(() => Date.now())
-  const [panX, setPanX] = useState(0)
 
   const stageRef = useRef(null)
+  const gridRef = useRef(null)
   const canvasRef = useRef(null)
+  const gRef = useRef(null)
   const countryEls = useRef(new Map())
+  const cam = useRef(null)
   const engine = useRef({ arcs: [], rings: [], heat: new Map(), last: 0, lastScan: 0, lastHeat: 0 })
-  const live = useRef({ routes: [], active: {}, scanners: [], isMobile: false, view: { x: 0, y: 0, w: MAP_W, h: MAP_H, fit: 'meet' }, shares: {}, volume: 1, typeWeights: null })
+  const samples = useRef(new Map())
+  const live = useRef({ routes: [], active: {}, scanners: [], isMobile: false, shares: {}, volume: 1, typeWeights: null, world: null })
 
   const load = useCallback(async () => {
     try {
@@ -197,72 +229,228 @@ export default function ThreatMap() {
   const intervals = map?.intervals || [{ key: '1h', label: '1 hour' }, { key: '24h', label: '24 hours' }, { key: '30d', label: '1 month' }]
   const cf = map?.cloudflare
   const iv = cf?.intervals?.[intervalKey] || null
-  const series = timeline?.cloudflare?.[intervalKey] || null
-  const { routes, byMixTypes } = useMemo(() => buildRoutes(iv, types, resolveCountry), [iv, types])
-  const scanners = useMemo(() => (map?.dshield?.sources || []).map((s) => ({
-    ...s, point: PROJECTION([s.lon, s.lat]),
-  })).filter((s) => s.point && s.point.every(Number.isFinite)), [map])
+  // Cloudflare's finest bucket is 15 minutes, so the 1-hour view has only 4.
+  // When an interval has too few buckets, the timeline shows the 24-hour series.
+  const ownSeries = timeline?.cloudflare?.[intervalKey] || null
+  const denser = timeline?.cloudflare?.['24h'] || null
+  const seriesFallback = (ownSeries?.timestamps?.length || 0) < 12 && denser?.timestamps?.length > (ownSeries?.timestamps?.length || 0)
+  const series = seriesFallback ? denser : ownSeries
+
+  const resolveCountry = useCallback((code, name) => {
+    if (!world) return null
+    const id = ISO_NUMERIC[code]
+    const feat = id ? world.byId.get(id) : world.features.find((f) => (f.properties?.name || '').toLowerCase() === String(name || '').toLowerCase())
+    if (feat) {
+      const box = SAMPLE_BOX[code]
+      const centroid = box ? [(box[0][0] + box[1][0]) / 2, (box[0][1] + box[1][1]) / 2] : geoCentroid(feat)
+      const point = PROJECTION(centroid)
+      if (point && point.every(Number.isFinite)) return { point, id: String(feat.id), code }
+    }
+    if (SMALL_PLACES[code]) {
+      const point = PROJECTION(SMALL_PLACES[code])
+      if (point && point.every(Number.isFinite)) return { point, id: null, code }
+    }
+    return null
+  }, [world])
+
+  const { routes } = useMemo(() => buildRoutes(iv, types, resolveCountry), [iv, types, resolveCountry])
+  const scanners = useMemo(() => (map?.dshield?.sources || []).map((s) => ({ ...s, point: PROJECTION([s.lon, s.lat]) }))
+    .filter((s) => s.point && s.point.every(Number.isFinite)), [map])
 
   const topAttackers = iv?.origins?.length ? iv.origins.slice(0, 5) : rankFromPairs(iv?.pairs, 'origin')
   const topAttacked = iv?.targets?.length ? iv.targets.slice(0, 5) : rankFromPairs(iv?.pairs, 'target')
   const typeRows = types.map((t) => ({ key: t.key, name: t.label, v: Number(iv?.typeShares?.[t.key]) || 0 }))
-    .sort((a, b) => b.v - a.v)
+    .filter((r) => r.v > 0).sort((a, b) => b.v - a.v)
   const cfState = freshness(cf?.fetchedAt, now)
-  const intervalLabel = intervals.find((i) => i.key === intervalKey)?.label || ''
   const alerts = useMemo(() => articlesInSection('news').slice(0, 4), [])
 
-  // Values the animation loop reads without re-subscribing.
   const playing = playIndex !== null && series?.timestamps?.length
   const liveVolume = playing ? (series.total?.[playIndex] ?? 1) : (series?.total?.length ? series.total[series.total.length - 1] : 1)
   const liveTypeWeights = playing ? Object.fromEntries(types.map((t) => [t.key, series.byType?.[t.key]?.[playIndex] ?? 0])) : null
 
-  // View box: whole world on desktop (letterboxed), a pannable crop on phones.
-  const view = isMobile
-    ? { x: Math.max(0, Math.min(MAP_W - 560, 190 + panX)), y: 20, w: 560, h: 580, fit: 'meet' }
-    : { x: 0, y: 0, w: MAP_W, h: MAP_H, fit: 'meet' }
   useEffect(() => {
-    live.current = {
-      routes, active, scanners, isMobile, view,
-      shares: iv?.typeShares || {},
-      volume: liveVolume,
-      typeWeights: liveTypeWeights,
-    }
+    live.current = { routes, active, scanners, isMobile, shares: iv?.typeShares || {}, volume: liveVolume, typeWeights: liveTypeWeights, world }
   })
 
-  // Animation loop: spawn arcs from weighted routes, draw, light up targets.
+  // --- Camera: frame Europe/Atlantic like a live-attack wall map; wheel/drag to explore.
+  const frame = useCallback(() => {
+    const el = stageRef.current
+    if (!el) return null
+    const W = el.clientWidth
+    const H = el.clientHeight
+    const mobile = W <= 900
+    const viewW = mobile ? W : W - RAIL_W
+    const viewH = mobile ? H - 150 : H - TL_H
+    const spanLon = mobile ? 70 : 150
+    const center = mobile ? [14, 30] : [14, 40]
+    const k = viewW / ((spanLon / 360) * WORLD_W)
+    const c = PROJECTION(center)
+    return { k, x: viewW / 2 - k * c[0], y: (mobile ? 70 : 0) + viewH / 2 - k * c[1], k0: k }
+  }, [])
+
+  const drawGrid = useCallback(() => {
+    const canvas = gridRef.current
+    const c = cam.current
+    if (!canvas || !c) return
+    const rect = canvas.getBoundingClientRect()
+    const dpr = Math.min(2, window.devicePixelRatio || 1)
+    if (canvas.width !== Math.round(rect.width * dpr)) { canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr) }
+    const ctx = canvas.getContext('2d')
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.clearRect(0, 0, rect.width, rect.height)
+    const minor = 6 * c.k
+    const step = minor < 7 ? minor * 5 : minor
+    const startX = ((c.x % step) + step) % step
+    const startY = ((c.y % step) + step) % step
+    const majorEvery = step === minor ? 5 : 1
+    const ix0 = Math.round((startX - c.x) / step)
+    const iy0 = Math.round((startY - c.y) / step)
+    for (let i = 0, x = startX; x <= rect.width; i += 1, x += step) {
+      const major = ((ix0 + i) % majorEvery + majorEvery) % majorEvery === 0
+      ctx.strokeStyle = major ? 'rgba(255,255,255,0.13)' : 'rgba(255,255,255,0.055)'
+      ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, rect.height); ctx.stroke()
+    }
+    for (let i = 0, y = startY; y <= rect.height; i += 1, y += step) {
+      const major = ((iy0 + i) % majorEvery + majorEvery) % majorEvery === 0
+      ctx.strokeStyle = major ? 'rgba(255,255,255,0.13)' : 'rgba(255,255,255,0.055)'
+      ctx.beginPath(); ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(rect.width, Math.round(y) + 0.5); ctx.stroke()
+    }
+  }, [])
+
+  const applyCamera = useCallback(() => {
+    const c = cam.current
+    if (!c) return
+    if (gRef.current) gRef.current.setAttribute('transform', `translate(${c.x.toFixed(2)} ${c.y.toFixed(2)}) scale(${c.k.toFixed(4)})`)
+    drawGrid()
+  }, [drawGrid])
+
+  // Initial framing with a short zoom-in, and reframing on resize.
+  useEffect(() => {
+    if (!world) return undefined
+    const target = frame()
+    if (!target) return undefined
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let raf = 0
+    if (reduce) {
+      cam.current = target
+      applyCamera()
+    } else {
+      const start = performance.now()
+      const from = { ...target, k: target.k * 0.62 }
+      const el = stageRef.current
+      const cx = el.clientWidth / 2
+      const cy = el.clientHeight / 2
+      const step = (t) => {
+        const p = Math.min(1, (t - start) / 2200)
+        const e = 1 - (1 - p) ** 3
+        const k = from.k + (target.k - from.k) * e
+        // zoom about the framed centre
+        const mx = (cx - target.x) / target.k
+        const my = (cy - target.y) / target.k
+        cam.current = { ...target, k, x: cx - mx * k, y: cy - my * k }
+        applyCamera()
+        if (p < 1) raf = requestAnimationFrame(step)
+      }
+      raf = requestAnimationFrame(step)
+    }
+    const onResize = () => { cam.current = frame(); applyCamera() }
+    window.addEventListener('resize', onResize)
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', onResize) }
+  }, [world, frame, applyCamera])
+
+  // Wheel zoom (desktop) and drag pan (all).
+  const drag = useRef(null)
+  useEffect(() => {
+    const el = stageRef.current?.querySelector('.tm__map')
+    if (!el) return undefined
+    const onWheel = (ev) => {
+      const c = cam.current
+      if (!c) return
+      ev.preventDefault()
+      const rect = el.getBoundingClientRect()
+      const px = ev.clientX - rect.left
+      const py = ev.clientY - rect.top
+      const factor = ev.deltaY < 0 ? 1.18 : 1 / 1.18
+      const k = Math.max(c.k0 * 0.55, Math.min(c.k0 * 10, c.k * factor))
+      const mx = (px - c.x) / c.k
+      const my = (py - c.y) / c.k
+      cam.current = { ...c, k, x: px - mx * k, y: py - my * k }
+      setHover(null)
+      applyCamera()
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [applyCamera, world])
+
+  const onPointerDown = (ev) => {
+    if (ev.button !== undefined && ev.button !== 0) return
+    drag.current = { x: ev.clientX, y: ev.clientY, cam: cam.current, moved: false }
+  }
+  const onPointerMove = (ev) => {
+    const d = drag.current
+    if (!d || !d.cam) return
+    const dx = ev.clientX - d.x
+    const dy = ev.clientY - d.y
+    if (!d.moved && Math.hypot(dx, dy) < 4) return
+    d.moved = true
+    setHover(null)
+    cam.current = { ...d.cam, x: d.cam.x + dx, y: d.cam.y + dy }
+    applyCamera()
+  }
+  const onPointerUp = () => { drag.current = null }
+
+  // Random point inside a country (for spreading line ends like city-level feeds).
+  const samplePoint = (id, code, fallback) => {
+    const w = live.current.world
+    if (!w || !id) return fallback
+    let list = samples.current.get(id)
+    if (!list) {
+      list = []
+      const f = w.byId.get(id)
+      if (f) {
+        const b = SAMPLE_BOX[code] || geoBounds(f)
+        for (let tries = 0; tries < 160 && list.length < 18; tries += 1) {
+          const lon = b[0][0] + Math.random() * (b[1][0] - b[0][0])
+          const lat = b[0][1] + Math.random() * (b[1][1] - b[0][1])
+          if (geoContains(f, [lon, lat])) list.push(PROJECTION([lon, lat]))
+        }
+      }
+      if (!list.length) list.push(fallback)
+      samples.current.set(id, list)
+    }
+    return list[Math.floor(Math.random() * list.length)]
+  }
+
+  // Animation loop.
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return undefined
     const ctx = canvas.getContext('2d')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
-    let geom = { scale: 1, ox: 0, oy: 0, dpr: 1, w: 0, h: 0 }
-
+    let geom = { dpr: 1, w: 0, h: 0 }
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
       const dpr = Math.min(2, window.devicePixelRatio || 1)
       canvas.width = Math.round(rect.width * dpr)
       canvas.height = Math.round(rect.height * dpr)
-      geom = { ...geom, dpr, w: rect.width, h: rect.height }
+      geom = { dpr, w: rect.width, h: rect.height }
     }
     resize()
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
 
-    const frame = (t) => {
+    const loop = (t) => {
       const st = live.current
       const e = engine.current
-      const v = st.view
-      const fitScale = v.fit === 'slice' ? Math.max(geom.w / v.w, geom.h / v.h) : Math.min(geom.w / v.w, geom.h / v.h)
-      const ox = (geom.w - v.w * fitScale) / 2 - v.x * fitScale
-      const oy = (geom.h - v.h * fitScale) / 2 - v.y * fitScale
-      geom.scale = fitScale
+      const c = cam.current
+      if (!c) { raf = requestAnimationFrame(loop); return }
 
-      // Spawn
-      const baseRate = st.isMobile ? 7 : 14
-      const rate = reduce ? 0.6 : baseRate * (0.3 + 0.7 * Math.max(0, Math.min(1, st.volume)))
+      // Spawn new lines from weighted routes.
+      const baseRate = st.isMobile ? 22 : 26
+      const rate = reduce ? 1 : baseRate * (0.4 + 0.6 * Math.max(0, Math.min(1, st.volume)))
       if (!e.last) e.last = t
-      const elapsed = Math.min(400, t - e.last)
+      const elapsed = Math.min(300, t - e.last)
       e.last = t
       let expected = (rate * elapsed) / 1000
       while (expected > 0 && st.routes.length) {
@@ -270,308 +458,285 @@ export default function ThreatMap() {
         expected -= 1
         const route = pickRoute(st.routes, st.active, Math.random, st.typeWeights, st.shares)
         if (!route) break
-        const self = route.o === route.t
-        const jitter = () => (Math.random() - 0.5) * 10
-        const from = [route.from[0] + jitter(), route.from[1] + jitter()]
-        const to = [route.to[0] + jitter() * 0.6, route.to[1] + jitter() * 0.6]
-        e.arcs.push({ route, from, to, c: arcControl(from, to), start: t, dur: self ? 0 : 2000 + Math.random() * 1400, self })
-        if (e.arcs.length > 160) e.arcs.shift()
+        const from = samplePoint(route.originId, route.o, route.from)
+        let to = samplePoint(route.targetId, route.t, route.to)
+        if (route.o === route.t && from === to) to = [to[0] + 2, to[1] + 1]
+        const dist = Math.hypot(to[0] - from[0], to[1] - from[1])
+        e.arcs.push({ route, from, to, c: arcControl(from, to, 0.14), start: t, grow: 700 + Math.min(1400, dist * 2.2) + Math.random() * 300, hold: 250, fade: 1500 })
+        if (e.arcs.length > 320) e.arcs.shift()
       }
-      if (st.active.scanners && st.scanners.length && t - e.lastScan > (st.isMobile ? 1600 : 1100)) {
+      if (st.active.scanners && st.scanners.length && t - e.lastScan > (st.isMobile ? 900 : 600)) {
         e.lastScan = t
         const total = st.scanners.reduce((s, x) => s + Math.sqrt(x.reports || 1), 0)
         let r = Math.random() * total
         const pick = st.scanners.find((x) => (r -= Math.sqrt(x.reports || 1)) <= 0) || st.scanners[0]
-        e.rings.push({ at: pick.point, start: t, dur: 1600, scanner: true })
+        e.rings.push({ at: pick.point, start: t, dur: 1800, scanner: true })
       }
 
-      // Draw
+      // Draw in screen space (crisp 1px lines at any zoom).
       ctx.setTransform(geom.dpr, 0, 0, geom.dpr, 0, 0)
       ctx.clearRect(0, 0, geom.w, geom.h)
-      ctx.setTransform(geom.dpr * fitScale, 0, 0, geom.dpr * fitScale, geom.dpr * ox, geom.dpr * oy)
       ctx.lineCap = 'round'
-      const px = 1 / fitScale
+      const S = (p) => [p[0] * c.k + c.x, p[1] * c.k + c.y]
       const next = []
       for (const a of e.arcs) {
         const style = TYPE_STYLE[a.route.type] || TYPE_STYLE.web
-        if (a.self) {
-          e.rings.push({ at: a.to, start: t, dur: 1300, style })
-          bumpHeat(e, a.route.targetId)
-          continue
-        }
-        const p = Math.min(1, (t - a.start) / a.dur)
-        const eased = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2
-        const tail = Math.max(0, eased - 0.38)
-        const steps = 18
-        ctx.setLineDash(style.dash.map((d) => d * px))
-        ctx.strokeStyle = style.stroke
-        ctx.lineWidth = style.width * px
-        ctx.shadowBlur = style.glow ? 8 : 0
-        ctx.shadowColor = style.glow ? 'rgba(255,255,255,0.8)' : 'transparent'
-        let prev = bezier(a.from, a.c, a.to, tail)
-        for (let i = 1; i <= steps; i += 1) {
-          const k = tail + ((eased - tail) * i) / steps
-          const pt = bezier(a.from, a.c, a.to, k)
-          ctx.globalAlpha = 0.08 + 0.85 * (i / steps)
-          ctx.beginPath()
-          ctx.moveTo(prev[0], prev[1])
-          ctx.lineTo(pt[0], pt[1])
-          ctx.stroke()
-          prev = pt
-        }
-        ctx.setLineDash([])
-        ctx.shadowBlur = 0
-        ctx.globalAlpha = 1
-        ctx.fillStyle = '#FFFFFF'
+        const age = t - a.start
+        const life = a.grow + a.hold + a.fade
+        if (age >= life) continue
+        next.push(a)
+        const g = Math.min(1, age / a.grow)
+        const eased = 1 - (1 - g) ** 2
+        const alpha = age < a.grow + a.hold ? 0.62 : 0.62 * (1 - (age - a.grow - a.hold) / a.fade)
+        ctx.strokeStyle = `rgba(${style.stroke},${alpha.toFixed(3)})`
+        ctx.lineWidth = style.width
+        ctx.setLineDash(style.dash)
         ctx.beginPath()
-        ctx.arc(prev[0], prev[1], (style.glow ? 2.6 : 1.9) * px, 0, Math.PI * 2)
-        ctx.fill()
-        if (p >= 1) {
-          e.rings.push({ at: a.to, start: t, dur: 1100, style })
-          bumpHeat(e, a.route.targetId)
-        } else {
-          next.push(a)
+        const steps = 28
+        let head = S(a.from)
+        ctx.moveTo(head[0], head[1])
+        for (let i = 1; i <= steps; i += 1) {
+          head = S(bezier(a.from, a.c, a.to, (eased * i) / steps))
+          ctx.lineTo(head[0], head[1])
+        }
+        ctx.stroke()
+        if (g < 1) {
+          ctx.setLineDash([])
+          ctx.fillStyle = `rgba(255,255,255,${Math.min(1, alpha + 0.3).toFixed(3)})`
+          ctx.beginPath()
+          ctx.arc(head[0], head[1], 1.7, 0, Math.PI * 2)
+          ctx.fill()
+        } else if (!a.landed) {
+          a.landed = true
+          e.rings.push({ at: a.to, start: t, dur: 900 })
+          bumpHeat(e, a.route.targetId, a.route.type)
         }
       }
       e.arcs = next
+      ctx.setLineDash([])
       const ringsNext = []
       for (const r of e.rings) {
         const p = (t - r.start) / r.dur
         if (p >= 1) continue
         ringsNext.push(r)
-        ctx.globalAlpha = (1 - p) * (r.scanner ? 0.8 : 0.95)
-        ctx.strokeStyle = r.scanner ? '#CFCFCF' : '#FFFFFF'
-        ctx.lineWidth = (r.scanner ? 1 : 1.4) * px
-        ctx.setLineDash(r.scanner ? [2 * px, 2 * px] : [])
+        const at = S(r.at)
+        ctx.strokeStyle = `rgba(255,255,255,${((1 - p) * (r.scanner ? 0.75 : 0.55)).toFixed(3)})`
+        ctx.lineWidth = 1
+        if (r.scanner) ctx.setLineDash([2, 2])
         ctx.beginPath()
-        ctx.arc(r.at[0], r.at[1], (r.scanner ? 3 + p * 12 : 2 + p * 16) * px, 0, Math.PI * 2)
+        ctx.arc(at[0], at[1], r.scanner ? 2.5 + p * 11 : 1.5 + p * 7, 0, Math.PI * 2)
         ctx.stroke()
+        ctx.setLineDash([])
         if (r.scanner) {
-          ctx.globalAlpha = 1 - p * 0.6
-          ctx.fillStyle = '#FFFFFF'
-          ctx.beginPath()
-          ctx.arc(r.at[0], r.at[1], 1.8 * px, 0, Math.PI * 2)
-          ctx.fill()
+          ctx.fillStyle = `rgba(255,255,255,${(1 - p * 0.6).toFixed(3)})`
+          ctx.beginPath(); ctx.arc(at[0], at[1], 1.8, 0, Math.PI * 2); ctx.fill()
         }
       }
-      ctx.setLineDash([])
-      ctx.globalAlpha = 1
-      e.rings = ringsNext.slice(-120)
+      e.rings = ringsNext.slice(-200)
 
-      // Target highlight: attacked countries light up and fade.
-      if (t - e.lastHeat > 120) {
-        const decay = Math.pow(0.9, (t - e.lastHeat) / 120)
+      // Attacked countries fill with the attack type's gray, then fade.
+      if (t - e.lastHeat > 100) {
+        const decay = Math.pow(0.93, (t - e.lastHeat) / 100)
         e.lastHeat = t
-        for (const [id, value] of e.heat) {
+        for (const [id, h] of e.heat) {
           const el = countryEls.current.get(id)
-          const nextValue = value * decay
+          const v = h.v * decay
           if (el) {
-            const k = Math.min(1, nextValue / 3)
-            const g = Math.round(26 + k * 150)
-            el.style.fill = k > 0.02 ? `rgb(${g},${g},${g})` : ''
+            if (v > 0.04) {
+              el.style.fill = h.fill
+              el.style.fillOpacity = String(Math.min(0.92, 0.25 + v * 0.3))
+            } else {
+              el.style.fill = ''
+              el.style.fillOpacity = ''
+            }
           }
-          if (nextValue < 0.02) e.heat.delete(id)
-          else e.heat.set(id, nextValue)
+          if (v <= 0.04) e.heat.delete(id)
+          else e.heat.set(id, { ...h, v })
         }
       }
-      raf = requestAnimationFrame(frame)
+      raf = requestAnimationFrame(loop)
     }
-    raf = requestAnimationFrame(frame)
+    raf = requestAnimationFrame(loop)
     return () => { cancelAnimationFrame(raf); ro.disconnect() }
   }, [])
 
-  // Replay: step through the interval's timeline buckets.
+  // Replay: step through the interval's timeline buckets in ~20 seconds.
   useEffect(() => {
     if (playIndex === null || !series?.timestamps?.length) return undefined
     const n = series.timestamps.length
-    const step = Math.max(350, Math.min(2500, 18000 / n))
+    const step = Math.max(28, Math.min(2500, 20000 / n))
     const id = setTimeout(() => setPlayIndex((i) => (i === null || i + 1 >= n ? null : i + 1)), step)
     return () => clearTimeout(id)
   }, [playIndex, series])
 
-
   const toggle = (key) => setActive((cur) => ({ ...cur, [key]: !cur[key] }))
-
-  // Phone panning (drag the map sideways).
-  const drag = useRef(null)
-  const onPointerDown = (ev) => {
-    if (!isMobile) return
-    drag.current = { x: ev.clientX, pan: panX }
-  }
-  const onPointerMove = (ev) => {
-    if (!drag.current) return
-    const scale = stageRef.current ? stageRef.current.clientWidth / 560 : 1
-    setPanX(drag.current.pan - (ev.clientX - drag.current.x) / scale)
-  }
-  const onPointerUp = () => { drag.current = null }
+  const setInterval_ = (key) => { setIntervalKey(key); setPlayIndex(null) }
+  const subscribe = () => document.querySelector('.tm__site-footer .newsletter, .tm__site-footer')?.scrollIntoView({ behavior: 'smooth' })
 
   const hoverInfo = hover && {
-    name: hover.name,
+    ...hover,
     origin: iv?.origins?.find((o) => ISO_NUMERIC[o.code] === hover.id),
     target: iv?.targets?.find((o) => ISO_NUMERIC[o.code] === hover.id),
   }
+  const onCountryEnter = (c) => {
+    if (drag.current?.moved) return
+    const cm = cam.current
+    const f = world?.byId.get(c.id)
+    const p = f && cm ? PROJECTION(geoCentroid(f)) : null
+    setHover({ id: c.id, name: c.name, x: p ? p[0] * cm.k + cm.x : 0, y: p ? p[1] * cm.k + cm.y : 0 })
+  }
+
+  const intervalSelect = (
+    <label className="tm__interval">
+      <span className="tm__label">Statistics interval</span>
+      <select className="tm__select" value={intervalKey} onChange={(e) => setInterval_(e.target.value)}>
+        {intervals.map((i) => <option key={i.key} value={i.key}>{i.label}</option>)}
+      </select>
+    </label>
+  )
+
+  const shareLinks = (
+    <div className="tm__share" aria-label="Share this map">
+      <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(PAGE_URL)}&text=${encodeURIComponent('Live Cyber Threat Map — Offline Theory')}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a>
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(PAGE_URL)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">in</a>
+    </div>
+  )
 
   const typesPanel = (
-    <section className={`tm__panel tm__types${sheet === 'filter' ? ' is-open' : ''}`} aria-labelledby="tm-types-h">
-      <h2 id="tm-types-h" className="tm__panel-title">Attack types</h2>
-      <ul className="tm__checks">
-        {types.map((t) => (
-          <li key={t.key}>
-            <button type="button" className={`tm__check${active[t.key] ? ' is-on' : ''}`} onClick={() => toggle(t.key)} aria-pressed={active[t.key]} title={t.note}>
-              <span className="tm__box" aria-hidden="true">{active[t.key] ? '✓' : ''}</span>
-              <span className="tm__check-label">{t.label}</span>
-              <svg className="tm__swatch" viewBox="0 0 34 8" aria-hidden="true">
-                <line x1="1" y1="4" x2="33" y2="4" stroke={TYPE_STYLE[t.key]?.stroke} strokeWidth={TYPE_STYLE[t.key]?.width + 0.4} strokeDasharray={TYPE_STYLE[t.key]?.dash.join(' ')} strokeLinecap="round" />
-              </svg>
-            </button>
-          </li>
-        ))}
-        <li>
-          <button type="button" className={`tm__check${active.scanners ? ' is-on' : ''}`} onClick={() => toggle('scanners')} aria-pressed={active.scanners} title={SCANNERS.note}>
-            <span className="tm__box" aria-hidden="true">{active.scanners ? '✓' : ''}</span>
-            <span className="tm__check-label">{SCANNERS.label}</span>
-            <svg className="tm__swatch" viewBox="0 0 34 8" aria-hidden="true">
-              <circle cx="17" cy="4" r="3" fill="none" stroke="#CFCFCF" strokeDasharray="1.5 1.5" />
-            </svg>
-          </button>
-        </li>
-      </ul>
-      {isMobile && (
-        <label className="tm__interval tm__interval--sheet">
-          <span className="tm__label">Statistics interval</span>
-          <select className="tm__select" value={intervalKey} onChange={(e) => { setIntervalKey(e.target.value); setPlayIndex(null) }}>
-            {intervals.map((i) => <option key={i.key} value={i.key}>{i.label}</option>)}
-          </select>
-        </label>
-      )}
-      <p className="tm__fine">
-        Arcs visualize Cloudflare Radar&rsquo;s aggregated attack shares, not individual attacks.{' '}
-        <button type="button" className="tm__linkish" onClick={() => setShowAbout(true)}>How it works</button>
-        {byMixTypes.length > 0 && <span className="tm__sr"> {byMixTypes.map((k) => types.find((t) => t.key === k)?.label).filter(Boolean).join(', ')} arcs use the all-attack country pairs split by type share.</span>}
-      </p>
-    </section>
+    <div className={`tm__types${sheet === 'filter' ? ' is-open' : ''}`}>
+      <h2 className="tm__overlay-title" id="tm-types-h">Attack types</h2>
+      <section className="tm__box" aria-labelledby="tm-types-h">
+        <ul className="tm__checks">
+          {[...types, SCANNERS].map((t) => (
+            <li key={t.key}>
+              <button type="button" className={`tm__check${active[t.key] ? ' is-on' : ''}`} onClick={() => toggle(t.key)} aria-pressed={active[t.key]} title={t.note}>
+                <span className="tm__tick" aria-hidden="true" style={{ '--tm-type': t.key === 'scanners' ? '#CFCFCF' : TYPE_STYLE[t.key]?.fill }}>{active[t.key] ? '✓' : ''}</span>
+                <span className="tm__check-label">{t.label}</span>
+                <svg className="tm__swatch" viewBox="0 0 30 8" aria-hidden="true">
+                  {t.key === 'scanners'
+                    ? <circle cx="15" cy="4" r="3" fill="none" stroke="#CFCFCF" strokeDasharray="1.5 1.5" />
+                    : <line x1="1" y1="4" x2="29" y2="4" stroke={`rgb(${TYPE_STYLE[t.key]?.stroke})`} strokeWidth={TYPE_STYLE[t.key]?.width + 0.4} strokeDasharray={TYPE_STYLE[t.key]?.dash.join(' ')} strokeLinecap="round" />}
+                </svg>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {isMobile && intervalSelect}
+      </section>
+      {!isMobile && shareLinks}
+    </div>
   )
 
   const timelinePanel = (
-    <section className={`tm__timeline${timelineOpen ? '' : ' is-collapsed'}${sheet === 'timeline' ? ' is-open' : ''}`} aria-labelledby="tm-tl-h">
-      <div className="tm__tl-head">
-        <h2 id="tm-tl-h" className="tm__panel-title tm__panel-title--inline">Attack activity · {intervalLabel}</h2>
-        <div className="tm__tl-actions">
-          <button type="button" className="tm__btn tm__btn--small" onClick={() => setPlayIndex(playIndex === null ? 0 : null)} disabled={!series?.timestamps?.length}>
-            {playIndex === null ? '▶ Play' : '■ Stop'}
-          </button>
-          {!isMobile && <button type="button" className="tm__btn tm__btn--ghost tm__btn--small" onClick={() => setTimelineOpen(false)}>✕ Collapse</button>}
-        </div>
+    <section className={`tm__timeline${timelineOpen ? '' : ' is-collapsed'}${sheet === 'timeline' ? ' is-open' : ''}`} aria-label="Attack activity timeline">
+      <div className="tm__tl-controls">
+        <button type="button" className="tm__btn tm__btn--small tm__btn--ghost" onClick={() => setPlayIndex(playIndex === null ? 0 : null)} disabled={!series?.timestamps?.length}>
+          {playIndex === null ? '▶ Replay' : '■ Live'}
+        </button>
+        {!isMobile && <button type="button" className="tm__btn tm__btn--small tm__btn--ghost" onClick={() => setTimelineOpen(false)}>✕ Collapse</button>}
       </div>
       {series?.timestamps?.length ? (
-        <>
+        <div className="tm__tl-chart">
           <div className="tm__tl-axis" aria-hidden="true">
             {series.timestamps.map((ts, i) => {
               const n = series.timestamps.length
-              const every = Math.max(1, Math.ceil(n / (isMobile ? 3 : 6)))
-              return (i % every === 0 && i / n < (isMobile ? 0.5 : 0.82)) ? <span key={ts} style={{ left: `${(i / n) * 100}%` }}>{fmtTick(ts, series.agg)}</span> : null
+              const every = Math.max(1, Math.ceil(n / (isMobile ? 2 : 3)))
+              return (i % every === Math.floor(every / 2) && i / n < 0.86)
+                ? <span key={ts} className="tm__tl-tick" style={{ left: `${((i + 0.5) / n) * 100}%` }}>{fmtTick(ts, series.agg)}</span>
+                : null
             })}
-            <span className="tm__tl-now" style={{ right: 0 }}>{playIndex === null ? 'Latest' : `Replay · ${fmtTick(series.timestamps[playIndex], series.agg)}`}</span>
+            {seriesFallback && <span className="tm__tl-note">Showing 24 h · {series.agg === '15m' ? '15-min' : series.agg} buckets</span>}
+            <span className="tm__tl-now">{playIndex === null ? 'Now' : fmtTick(series.timestamps[playIndex], series.agg === '15m' ? '15m' : '15m')}</span>
           </div>
-          <div className="tm__tl-rows">
-            {types.map((t) => {
-              const values = series.byType?.[t.key] || []
-              const max = Math.max(...values, 0.000001)
-              return (
-                <div key={t.key} className={`tm__tl-row${active[t.key] ? '' : ' is-off'}`}>
-                  <span className="tm__tl-label">{t.label}</span>
-                  <div className="tm__tl-bars">
-                    {values.map((v, i) => (
-                      <span key={i} className={`tm__tl-bar${playIndex === i ? ' is-current' : ''}${playIndex !== null && i > playIndex ? ' is-future' : ''}`} style={{ height: `${Math.max(v > 0 ? 6 : 0, (v / max) * 100)}%` }} />
-                    ))}
-                  </div>
+          <div className="tm__tl-grid">
+            <div className="tm__tl-rows">
+              {types.map((t) => (
+                <div key={t.key} className={`tm__tl-row${active[t.key] ? '' : ' is-off'}`} style={{ '--tm-type': TYPE_STYLE[t.key]?.fill }}>
+                  <TimelineRow values={series.byType?.[t.key] || []} playIndex={playIndex} />
                 </div>
-              )
-            })}
-            {playIndex !== null && <span className="tm__tl-playhead" style={{ left: `calc(var(--tm-tl-label) + (100% - var(--tm-tl-label)) * ${(playIndex + 0.5) / series.timestamps.length})` }} aria-hidden="true" />}
+              ))}
+            </div>
+            <ul className="tm__tl-labels">
+              {types.map((t) => <li key={t.key} className={active[t.key] ? '' : 'is-off'} style={{ color: TYPE_STYLE[t.key]?.fill }}>{t.label}</li>)}
+            </ul>
           </div>
-          <p className="tm__fine">
-            Relative attack volume per type from Cloudflare Radar ({series.agg === '1d' ? 'daily' : series.agg === '1h' ? 'hourly' : '15-minute'} buckets; each row on its own scale). Latest data {fmtLocal(iv?.lastUpdated)}.
-            {playIndex !== null && ' Replaying: arc pace and type mix follow each bucket; country pairs are for the whole interval.'}
-          </p>
-        </>
+        </div>
       ) : <p className="tm__empty">Timeline data is not available yet for this interval.</p>}
     </section>
   )
 
   const railPanel = (
     <aside className={`tm__rail${railOpen ? '' : ' is-collapsed'}${sheet === 'data' ? ' is-open' : ''}`} aria-label="Threat statistics">
-      <h2 className="tm__rail-title">Live Cyber Threat Map</h2>
-      {!isMobile && (
-        <label className="tm__interval">
-          <span className="tm__label">Statistics interval</span>
-          <select className="tm__select" value={intervalKey} onChange={(e) => { setIntervalKey(e.target.value); setPlayIndex(null) }}>
-            {intervals.map((i) => <option key={i.key} value={i.key}>{i.label}</option>)}
-          </select>
-        </label>
-      )}
-      <section className="tm__panel">
-        <h3 className="tm__panel-title">Top attackers</h3>
+      <div className="tm__rail-head">
+        <h2 className="tm__rail-title">Live Cyber Threat Map</h2>
+        {!isMobile && intervalSelect}
+      </div>
+      <section className="tm__section">
+        <h3 className="tm__section-title">Top attackers</h3>
         <RankList rows={topAttackers} empty="No Cloudflare data for this interval yet." />
       </section>
-      <section className="tm__panel">
-        <h3 className="tm__panel-title">Top attacked</h3>
+      <section className="tm__section">
+        <h3 className="tm__section-title">Top attacked</h3>
         <RankList rows={topAttacked} empty="No Cloudflare data for this interval yet." />
       </section>
-      <section className="tm__panel">
-        <h3 className="tm__panel-title">Top attack types</h3>
-        <RankList rows={typeRows.filter((r) => r.v > 0)} empty="No attack-type mix for this interval yet." />
+      <section className="tm__section">
+        <h3 className="tm__section-title">Top attack vectors</h3>
+        <RankList rows={typeRows} empty="No attack-type mix for this interval yet." />
       </section>
-      <section className="tm__panel">
-        <h3 className="tm__panel-title">Top application weaknesses</h3>
+      <section className="tm__section">
+        <h3 className="tm__section-title">Top application weaknesses</h3>
         <RankList rows={(map?.nvd?.cwe48h || []).map((c) => ({ key: c.id, name: c.name, v: c.count }))} unit="count" empty="No NVD data." />
-        <p className="tm__fine">Weakness types in CVEs NIST published in the last 48 hours, by count.</p>
       </section>
-      <section className="tm__panel">
-        <h3 className="tm__panel-title">Top scanned ports</h3>
-        <div className="tm__ports">
-          {(map?.dshield?.ports || []).map((p, i) => (
-            <span key={p.port} className={`tm__port tm__port--${Math.min(i, 4)}`} title={`${p.records?.toLocaleString('en-US')} reports`}>{p.port}</span>
-          ))}
-        </div>
-        <p className="tm__fine">Most-probed ports reported by SANS DShield sensors{map?.dshield?.portsDate ? ` on ${map.dshield.portsDate}` : ''}.</p>
+      <section className="tm__section">
+        <h3 className="tm__section-title">Top scanned ports</h3>
+        <PortMosaic ports={map?.dshield?.ports} />
       </section>
-      <section className="tm__panel">
-        <h3 className="tm__panel-title">Confirmed exploited</h3>
+      <section className="tm__section">
+        <h3 className="tm__section-title">Confirmed exploited</h3>
         <div className="tm__stats">
           <div><span className="tm__stat">{map?.kev?.total?.toLocaleString('en-US') ?? '—'}</span><span className="tm__stat-label">in CISA&rsquo;s catalog</span></div>
           <div><span className="tm__stat">{map?.kev?.added7d ?? '—'}</span><span className="tm__stat-label">added in 7 days</span></div>
           <div><span className="tm__stat">{map?.kev?.added30d ?? '—'}</span><span className="tm__stat-label">added in 30 days</span></div>
         </div>
       </section>
-      <section className="tm__panel">
-        <h3 className="tm__panel-title">Data freshness</h3>
+      <section className="tm__section">
+        <h3 className="tm__section-title">Data freshness</h3>
         <ul className="tm__fresh">
           <li><span>Cloudflare Radar</span><Badge state={cfState} /><small>Fetched {fmtLocal(cf?.fetchedAt)} · data through {fmtLocal(iv?.lastUpdated)}</small></li>
           <li><span>SANS DShield</span><Badge state={freshness(map?.providers?.dshield?.fetchedAt, now)} /><small>Fetched {fmtLocal(map?.providers?.dshield?.fetchedAt)}</small></li>
           <li><span>NIST NVD</span><Badge state={freshness(map?.providers?.nvd?.fetchedAt, now)} /><small>Fetched {fmtLocal(map?.providers?.nvd?.fetchedAt)}</small></li>
           <li><span>CISA KEV</span><Badge state={freshness(map?.providers?.cisa_kev?.fetchedAt, now)} /><small>Fetched {fmtLocal(map?.providers?.cisa_kev?.fetchedAt)}</small></li>
         </ul>
-        <p className="tm__fine">The map rebuilds with fresh data about every 30 minutes. Cloudflare&rsquo;s aggregates themselves run an hour or two behind real time. ThreatFox and Recent Breaches stay off pending licensing.</p>
+        <p className="tm__fine">Rebuilt with fresh data about every 30 minutes; Cloudflare&rsquo;s aggregates run an hour or two behind real time. Ports: SANS DShield{map?.dshield?.portsDate ? `, ${map.dshield.portsDate}` : ''}. Weaknesses: CVEs NIST published in the last 48 hours. ThreatFox and Recent Breaches stay off pending licensing.</p>
       </section>
     </aside>
+  )
+
+  const linkRow = (
+    <div className="tm__links">
+      <span>&copy; 2026 Offline Theory</span>
+      <button type="button" className="tm__linkish" onClick={() => setShowAbout(true)}>ⓘ How this map works</button>
+      <Link to="/about">About</Link>
+      <Link to="/privacy">Privacy</Link>
+      <span className="tm__links-note">Lines visualize Cloudflare Radar&rsquo;s aggregated attack shares, not individual attacks.</span>
+    </div>
   )
 
   return (
     <div className={`tm${railOpen ? '' : ' tm--rail-collapsed'}${timelineOpen ? '' : ' tm--tl-collapsed'}`}>
       <div className="tm__stage" ref={stageRef}>
-        <div className="tm__map" style={!isMobile && railOpen ? { right: RAIL_W } : undefined}
-          onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
-          <svg className="tm__svg" viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} preserveAspectRatio={view.fit === 'slice' ? 'xMidYMid slice' : 'xMidYMid meet'} role="img" aria-label="World map of attack activity">
-            <path className="tm__graticule" d={GRATICULE} />
-            <g>
-              {COUNTRY_PATHS.map((c) => (
+        <div className="tm__map" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onPointerLeave={onPointerUp}>
+          <canvas className="tm__grid" ref={gridRef} aria-hidden="true" />
+          <svg className="tm__svg" role="img" aria-label="World map of attack activity">
+            <g ref={gRef}>
+              {world?.paths.map((c) => (
                 <path
                   key={c.id + c.name}
                   ref={(el) => { if (el && c.id !== 'undefined') countryEls.current.set(c.id, el) }}
                   className="tm__country"
                   d={c.d}
-                  onMouseEnter={() => setHover({ id: c.id, name: c.name })}
+                  vectorEffect="non-scaling-stroke"
+                  onMouseEnter={() => onCountryEnter(c)}
                   onMouseLeave={() => setHover(null)}
                 />
               ))}
@@ -579,10 +744,15 @@ export default function ThreatMap() {
           </svg>
           <canvas className="tm__canvas" ref={canvasRef} aria-hidden="true" />
           {hoverInfo && !isMobile && (
-            <div className="tm__chip" role="status">
+            <div className="tm__chip" role="status" style={{ left: hoverInfo.x, top: hoverInfo.y }}>
               <strong>{hoverInfo.name}</strong>
-              <span>{hoverInfo.origin ? `Origin of ${hoverInfo.origin.v.toFixed(1)} % of attacks` : 'Not a top-10 origin'}</span>
-              <span>{hoverInfo.target ? `Target of ${hoverInfo.target.v.toFixed(1)} %` : 'Not a top-10 target'}</span>
+              {(hoverInfo.origin || hoverInfo.target) && (
+                <span>
+                  {hoverInfo.origin && `Origin ${hoverInfo.origin.v.toFixed(1)} %`}
+                  {hoverInfo.origin && hoverInfo.target && ' · '}
+                  {hoverInfo.target && `Target ${hoverInfo.target.v.toFixed(1)} %`}
+                </span>
+              )}
             </div>
           )}
         </div>
@@ -590,40 +760,46 @@ export default function ThreatMap() {
         <div className="tm__brand">
           <span className="tm__brand-name">Offline Theory</span>
           <span className="tm__brand-sub">Live Cyber Threat Map</span>
-          <span className="tm__brand-note">Powered by public threat data · refreshed every 30 minutes</span>
+          <span className="tm__brand-note">Powered by public threat data</span>
           <span className="tm__brand-status">
             <span className={`tm__dot tm__dot--${cfState.toLowerCase()}`} aria-hidden="true" />
             {cfState === 'LIVE' ? 'Live' : cfState === 'RECENT' ? 'Recent' : cfState === 'STALE' ? 'Delayed' : 'Offline'} · data through {fmtLocal(iv?.lastUpdated, { month: undefined, day: undefined })}
-            {map?.dshield?.infocon && ` · InfoCon ${map.dshield.infocon}`}
           </span>
         </div>
 
-        <div className="tm__top-actions">
-          <Link className="tm__btn tm__btn--solid" to="/news">Latest breach news</Link>
-          <button type="button" className="tm__btn" onClick={() => setShowAbout(true)}>How this map works</button>
-        </div>
+        {!isMobile && <Link className="tm__btn tm__btn--solid tm__cta-news" to="/news">Latest breach news</Link>}
+        {!isMobile && (
+          <div className="tm__cta-right">
+            <button type="button" className="tm__btn" onClick={() => setShowAbout(true)}>How this map works</button>
+            <button type="button" className="tm__btn tm__btn--solid" onClick={subscribe}>Subscribe</button>
+          </div>
+        )}
 
         {isMobile && (
-          <button type="button" className={`tm__btn tm__filter-btn${sheet === 'filter' ? ' is-active' : ''}`} onClick={() => setSheet(sheet === 'filter' ? null : 'filter')} aria-expanded={sheet === 'filter'}>
-            <span aria-hidden="true">☰</span> Filter attacks
-          </button>
+          <div className="tm__mobile-top">
+            <Link className="tm__btn tm__btn--solid" to="/news">Latest breach news</Link>
+            <button type="button" className={`tm__btn tm__btn--ghost${sheet === 'filter' ? ' is-active' : ''}`} onClick={() => setSheet(sheet === 'filter' ? null : 'filter')} aria-expanded={sheet === 'filter'}>
+              <svg className="tm__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12M8 2v12M13 2v12" /><path d="M1.5 10h3M6.5 5h3M11.5 9h3" strokeWidth="2.2" /></svg> Filter attacks
+            </button>
+            {shareLinks}
+          </div>
         )}
 
         {typesPanel}
 
-        {!isMobile && (
-          <section className="tm__panel tm__alerts" aria-labelledby="tm-alerts-h">
-            <h2 id="tm-alerts-h" className="tm__panel-title">Threat alerts</h2>
+        <div className={`tm__alerts${sheet === 'alerts' ? ' is-open' : ''}`}>
+          <h2 className="tm__overlay-title" id="tm-alerts-h">Threat alerts</h2>
+          <section className="tm__box" aria-labelledby="tm-alerts-h">
             <ul>
               {alerts.map((a) => (
-                <li key={a.slug}><Link to={`/article/${a.slug}`}><span aria-hidden="true">↗</span> {a.title}</Link></li>
+                <li key={a.slug}><Link to={`/article/${a.slug}`}><span className="tm__ext" aria-hidden="true">↗</span>{a.title}</Link></li>
               ))}
             </ul>
           </section>
-        )}
+        </div>
 
         {!isMobile && !timelineOpen && (
-          <button type="button" className="tm__btn tm__btn--small tm__tl-show" onClick={() => setTimelineOpen(true)}>Show timeline</button>
+          <button type="button" className="tm__btn tm__btn--small tm__btn--ghost tm__tl-show" onClick={() => setTimelineOpen(true)}>Show timeline</button>
         )}
         {timelinePanel}
 
@@ -635,12 +811,19 @@ export default function ThreatMap() {
         {railPanel}
 
         {isMobile && (
-          <nav className="tm__mobile-bar" aria-label="Map panels">
-            <button type="button" className={sheet === 'timeline' ? 'is-active' : ''} onClick={() => setSheet(sheet === 'timeline' ? null : 'timeline')}>Timeline</button>
-            <button type="button" className={sheet === 'data' ? 'is-active' : ''} onClick={() => setSheet(sheet === 'data' ? null : 'data')}>Data</button>
-            <button type="button" onClick={() => setShowAbout(true)}>About</button>
-          </nav>
+          <div className="tm__mobile-bottom">
+            <div className="tm__mobile-row">
+              <button type="button" className={`tm__btn tm__btn--ghost${sheet === 'alerts' ? ' is-active' : ''}`} onClick={() => setSheet(sheet === 'alerts' ? null : 'alerts')}>Threat alerts</button>
+              <button type="button" className="tm__btn tm__btn--solid" onClick={subscribe}>Subscribe</button>
+            </div>
+            <div className="tm__mobile-row">
+              <button type="button" className={`tm__btn tm__btn--ghost${sheet === 'timeline' ? ' is-active' : ''}`} onClick={() => setSheet(sheet === 'timeline' ? null : 'timeline')}><svg className="tm__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 14h14M2 12l4-5 3 3 5-7" /></svg> Timeline</button>
+              <button type="button" className={`tm__btn tm__btn--ghost${sheet === 'data' ? ' is-active' : ''}`} onClick={() => setSheet(sheet === 'data' ? null : 'data')}><svg className="tm__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14V9M5 14V5M8 14V2M11 14V7M14 14V10" strokeWidth="1.8" /></svg> Data</button>
+            </div>
+            {linkRow}
+          </div>
         )}
+        {!isMobile && linkRow}
 
         {loadError && <p className="tm__error">Threat data could not be loaded ({loadError}). Retrying every 5 minutes.</p>}
 
@@ -648,11 +831,11 @@ export default function ThreatMap() {
           <div className="tm__modal" role="dialog" aria-modal="true" aria-labelledby="tm-about-h" onClick={() => setShowAbout(false)}>
             <div className="tm__modal-card" onClick={(e) => e.stopPropagation()}>
               <button type="button" className="tm__modal-close" onClick={() => setShowAbout(false)} aria-label="Close">✕</button>
-              <h2 id="tm-about-h" className="tm__panel-title">How this map works</h2>
-              <p>Each moving line is drawn from <a href="https://radar.cloudflare.com/security/application-layer" target="_blank" rel="noopener noreferrer">Cloudflare Radar</a>&rsquo;s published Layer 7 attack data: which countries attacks come from and go to, as shares of all mitigated attack traffic, and how the mix of attack types and overall volume change over time. Busier country pairs and types fire more often. Countries light up when a line lands.</p>
+              <h2 id="tm-about-h" className="tm__section-title">How this map works</h2>
+              <p>Each line is drawn from <a href="https://radar.cloudflare.com/security/application-layer" target="_blank" rel="noopener noreferrer">Cloudflare Radar</a>&rsquo;s published Layer 7 attack data: which countries attacks come from and go to, as shares of all mitigated attack traffic, and how the mix of attack types and overall volume change over time. Busier country pairs and types fire more often; line ends are spread across each country. Countries fill in when a line lands.</p>
               <p>The lines are a visualization of those aggregated shares, not a feed of individual attacks. Cloudflare publishes country pairs per type only for DDoS, so web, bot, blocked-source and API lines use the all-attack country pairs split by each type&rsquo;s share.</p>
-              <p>Line styles: web attacks solid white, DDoS heavy white, bots dashed, blocked sources dotted, API abuse dash-dot. Scanner rings are top scanning sources reported by <a href="https://isc.sans.edu/" target="_blank" rel="noopener noreferrer">SANS DShield</a> sensors; DShield publishes no targets, so they have no lines.</p>
-              <p>The site rebuilds with fresh data about every 30 minutes. Cloudflare&rsquo;s aggregates run an hour or two behind real time, and the freshness badges say how old each source is. LIVE means fetched in the last 45 minutes, RECENT within 3 hours, STALE beyond that.</p>
+              <p>Line styles: web attacks solid white, DDoS heavier light gray, bots dashed, blocked sources dotted, API abuse dash-dot. Scanner rings are top scanning sources reported by <a href="https://isc.sans.edu/" target="_blank" rel="noopener noreferrer">SANS DShield</a> sensors; DShield publishes no targets, so they have no lines.</p>
+              <p>Scroll to zoom and drag to move the map. The timeline shows relative volume per type (each row on its own scale); Replay steps through it and paces the lines to each period. The site rebuilds with fresh data about every 30 minutes. Cloudflare&rsquo;s aggregates run an hour or two behind real time; LIVE means fetched in the last 45 minutes, RECENT within 3 hours, STALE beyond that.</p>
             </div>
           </div>
         )}
@@ -667,14 +850,15 @@ export default function ThreatMap() {
           {' · '}<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV</a>
           {' · '}<a href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer">NIST NVD</a>
           {' · '}<a href="https://ipwho.is/" target="_blank" rel="noopener noreferrer">ipwho.is</a>
-          {' · '}DShield data: commercial use with attribution; not for resale. Arcs visualize aggregated shares, not individual attacks. ThreatFox and Recent Breaches are disabled pending licensing.
+          {' · '}DShield data: commercial use with attribution; not for resale. Lines visualize aggregated shares, not individual attacks. ThreatFox and Recent Breaches are disabled pending licensing.
         </p>
       </div>
     </div>
   )
 }
 
-function bumpHeat(e, id) {
+function bumpHeat(e, id, type) {
   if (!id) return
-  e.heat.set(id, Math.min(4, (e.heat.get(id) || 0) + 1))
+  const cur = e.heat.get(id)
+  e.heat.set(id, { v: Math.min(2.2, (cur?.v || 0) + 0.7), fill: (TYPE_STYLE[type] || TYPE_STYLE.web).fill })
 }

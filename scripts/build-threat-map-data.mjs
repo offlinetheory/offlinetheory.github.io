@@ -35,8 +35,8 @@ export const ATTACK_TYPES = [
 
 export const INTERVALS = [
   { key: '1h', label: '1 hour', hours: 1, agg: '15m' },
-  { key: '24h', label: '24 hours', hours: 24, agg: '1h' },
-  { key: '30d', label: '1 month', hours: 30 * 24, agg: '1d' },
+  { key: '24h', label: '24 hours', hours: 24, agg: '15m' },
+  { key: '30d', label: '1 month', hours: 30 * 24, agg: '1h' },
 ]
 
 const CWE_NAMES = {

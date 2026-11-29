@@ -39,3 +39,12 @@ test('rankFromPairs sums by side', () => {
   const rows = rankFromPairs([{ o: 'CN', on: 'China', t: 'US', tn: 'US', v: 2 }, { o: 'CN', on: 'China', t: 'CA', tn: 'CA', v: 3 }], 'origin')
   assert.deepEqual(rows, [{ code: 'CN', name: 'China', v: 5 }])
 })
+
+import { squarify } from '../src/pages/threatMapStream.js'
+test('squarify fills the box', () => {
+  const rects = squarify([{ value: 6 }, { value: 6 }, { value: 4 }, { value: 3 }, { value: 2 }, { value: 2 }, { value: 1 }], 600, 400)
+  assert.equal(rects.length, 7)
+  const area = rects.reduce((s, r) => s + r.w * r.h, 0)
+  assert.ok(Math.abs(area - 240000) < 1e-6)
+  for (const r of rects) assert.ok(r.x >= -1e-9 && r.y >= -1e-9 && r.x + r.w <= 600 + 1e-6 && r.y + r.h <= 400 + 1e-6)
+})
