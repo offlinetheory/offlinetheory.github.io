@@ -59,6 +59,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Cover collage in rust red, black and cream: the headline \u201c1Password Says a Hacked Employee GitHub Account Led to Stolen Customer Account Data,\u201d a padlock in front of an office building, a \u201cCustomer Data\u201d ID card, overlapping screens labeled 1Password and GitHub with a warning triangle, and cards for Account Details, Access Tokens and Customer Info, with a globe and red network lines in the background.',
   },
+  collegeBoard: {
+    filePrefix: 'cover-college-board-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Cover collage on aged ivory paper: a standardized-test answer sheet headed \u201cAnswer Sheet\u201d and \u201cUse a No. 2 pencil only,\u201d with mostly black filled bubbles and a few in rust, lies over a large cobalt circle and a torn halftone photo scrap. A rust No. 2 pencil rests across it. Below, a torn manila form titled \u201cFinancial Aid Application, Household information\u201d with blank fields is stamped \u201cTemporarily Unavailable\u201d in rust. At right, the headline \u201cCollege Board\u201d under the label \u201cData breach / Disclosed Nov. 27, 2026,\u201d a torn cobalt strip reading \u201cAccount details accessed. CSS Profile taken offline.\u201d and an open envelope labeled \u201cPassword Reset\u201d with a black skeleton key lying across it.',
+  },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
     width: 1536,
