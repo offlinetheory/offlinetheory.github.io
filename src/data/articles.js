@@ -1090,9 +1090,6 @@ export const ARTICLES = [
     section: 'news',
     category: 'News',
     placeholder: false,
-    // DRAFT: kept out of section lists and the homepage until Jamiah approves.
-    // The article URL works. Delete this line to list it under News and on the homepage.
-    hideFromSection: true,
     thumb: 'collegeBoard',
     caption: 'Illustration / OFFLINE THEORY',
     incident: {
@@ -1799,6 +1796,7 @@ export const homeNewsArticles = (count = HOME_NEWS_COUNT) =>
   articlesInSection('news').filter((a) => a.thumb).slice(0, count)
 // Homepage right column: a hand-picked list, in this order.
 export const FEATURED_SLUGS = [
+  'college-board-data-breach-css-profile-november-2026',
   'air-force-cloud-one-breach-november-2026',
   '1password-github-account-breach-customer-data-november-2026',
   'security-briefs-ep-002-the-voice-on-the-other-end',
