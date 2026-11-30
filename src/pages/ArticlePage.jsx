@@ -26,7 +26,7 @@ function inlineText(text) {
         href={part.href}
         target="_blank"
         rel={part.sponsored ? 'sponsored noopener' : 'noopener noreferrer'}
-        {...(part.sponsored ? { 'data-affiliate': 'TODO-AFFILIATE' } : {})}
+        {...(part.sponsored ? { 'data-affiliate': part.affiliate || 'TODO-AFFILIATE' } : {})}
       >
         {part.text}
       </a>

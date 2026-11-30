@@ -59,6 +59,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Cover collage in rust red, black and cream: the headline \u201c1Password Says a Hacked Employee GitHub Account Led to Stolen Customer Account Data,\u201d a padlock in front of an office building, a \u201cCustomer Data\u201d ID card, overlapping screens labeled 1Password and GitHub with a warning triangle, and cards for Account Details, Access Tokens and Customer Info, with a globe and red network lines in the background.',
   },
+  emailAliases: {
+    filePrefix: 'cover-email-aliases-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Cover collage on aged ivory paper: at left, a wall of twenty numbered post office boxes, 101 to 120, cut from gray halftone paper over a large rust circle. Two boxes are cobalt blue, and box 111 is black with a rust tag reading \u201cOFF.\u201d Small envelopes leave the wall along a dashed line toward a larger sealed envelope on a cobalt circle at lower right. At upper right, under the label \u201cTools / Email aliases / Guide,\u201d the headline reads \u201cOne site. One address.\u201d in black and rust condensed type, above a torn black strip reading \u201cSwitch off the one that leaks.\u201d',
+  },
   collegeBoard: {
     filePrefix: 'cover-college-board-1536',
     width: 1536,
