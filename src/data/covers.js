@@ -59,6 +59,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Cover collage in rust red, black and cream: the headline \u201c1Password Says a Hacked Employee GitHub Account Led to Stolen Customer Account Data,\u201d a padlock in front of an office building, a \u201cCustomer Data\u201d ID card, overlapping screens labeled 1Password and GitHub with a warning triangle, and cards for Account Details, Access Tokens and Customer Info, with a globe and red network lines in the background.',
   },
+  runescapeJagex: {
+    filePrefix: 'cover-runescape-jagex-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Cover collage on aged ivory paper: at left, the headline \u201cChange Your Password.\u201d in large black and rust condensed type under the label \u201cData breach / Jagex / Nov. 28, 2026,\u201d above a torn black strip reading \u201cEmails, hashed passwords and authenticator data may have been accessed.\u201d Below it, oversized halftone keyboard keys W, A, S and D, with the S in rust, and an Esc key sit on a torn gray halftone scrap. At right, a torn paper \u201cAccount Login\u201d card with email and password fields, a black Log In button and a rust \u201cReset\u201d stamp lies on a large cobalt circle, a black padlock with its shackle open overlaps its corner, and a torn rust strip below reads \u201cVerification code sent by email\u201d over six empty code boxes.',
+  },
   collegeBoard: {
     filePrefix: 'cover-college-board-1536',
     width: 1536,
