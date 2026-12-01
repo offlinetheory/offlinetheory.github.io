@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import { featuredArticles } from '../data/articles.js'
+import { latestArticles } from '../data/articles.js'
 import { Arrow } from './Icons.jsx'
 import './LatestList.css'
 
 export default function LatestList() {
-  const items = featuredArticles()
+  const items = latestArticles()
   return (
     <section className="latest" aria-labelledby="latest-heading">
       <h2 id="latest-heading" className="label col-label">Latest</h2>
