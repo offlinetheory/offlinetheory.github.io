@@ -33,6 +33,9 @@ import rsj1536 from '../assets/images/cover-runescape-jagex-1536.webp'
 import cb480 from '../assets/images/cover-college-board-480.webp'
 import cb960 from '../assets/images/cover-college-board-960.webp'
 import cb1536 from '../assets/images/cover-college-board-1536.webp'
+import cai480 from '../assets/images/cover-canada-ai-intrusion-480.webp'
+import cai960 from '../assets/images/cover-canada-ai-intrusion-960.webp'
+import cai1536 from '../assets/images/cover-canada-ai-intrusion-1536.webp'
 import afc480 from '../assets/images/cover-air-force-cloud-one-480.webp'
 import afc960 from '../assets/images/cover-air-force-cloud-one-960.webp'
 import afc1536 from '../assets/images/cover-air-force-cloud-one-1536.webp'
@@ -78,6 +81,7 @@ export const THUMBS = {
   emailAliases: { src: ea960, srcSet: `${ea480} 480w, ${ea960} 960w, ${ea1536} 1536w`, wide: true, width: SEO_COVERS.emailAliases.width, height: SEO_COVERS.emailAliases.height, alt: SEO_COVERS.emailAliases.alt },
   runescapeJagex: { src: rsj960, srcSet: `${rsj480} 480w, ${rsj960} 960w, ${rsj1536} 1536w`, wide: true, width: SEO_COVERS.runescapeJagex.width, height: SEO_COVERS.runescapeJagex.height, alt: SEO_COVERS.runescapeJagex.alt },
   collegeBoard: { src: cb960, srcSet: `${cb480} 480w, ${cb960} 960w, ${cb1536} 1536w`, wide: true, width: SEO_COVERS.collegeBoard.width, height: SEO_COVERS.collegeBoard.height, alt: SEO_COVERS.collegeBoard.alt },
+  canadaAiIntrusion: { src: cai960, srcSet: `${cai480} 480w, ${cai960} 960w, ${cai1536} 1536w`, wide: true, width: SEO_COVERS.canadaAiIntrusion.width, height: SEO_COVERS.canadaAiIntrusion.height, alt: SEO_COVERS.canadaAiIntrusion.alt },
   airForceCloudOne: { src: afc960, srcSet: `${afc480} 480w, ${afc960} 960w, ${afc1536} 1536w`, wide: true, width: SEO_COVERS.airForceCloudOne.width, height: SEO_COVERS.airForceCloudOne.height, alt: SEO_COVERS.airForceCloudOne.alt },
   bleuprint: { src: bleuprint960, srcSet: `${bleuprint480} 480w, ${bleuprint960} 960w, ${bleuprint1536} 1536w`, wide: true, width: SEO_COVERS.bleuprint.width, height: SEO_COVERS.bleuprint.height, alt: SEO_COVERS.bleuprint.alt },
   guidePhishing: { src: gph960, srcSet: `${gph480} 480w, ${gph960} 960w, ${gph1536} 1536w`, wide: true, width: SEO_COVERS.guidePhishing.width, height: SEO_COVERS.guidePhishing.height, alt: SEO_COVERS.guidePhishing.alt },

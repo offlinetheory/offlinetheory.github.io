@@ -80,6 +80,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Cover collage on aged ivory paper: a standardized-test answer sheet headed \u201cAnswer Sheet\u201d and \u201cUse a No. 2 pencil only,\u201d with mostly black filled bubbles and a few in rust, lies over a large cobalt circle and a torn halftone photo scrap. A rust No. 2 pencil rests across it. Below, a torn manila form titled \u201cFinancial Aid Application, Household information\u201d with blank fields is stamped \u201cTemporarily Unavailable\u201d in rust. At right, the headline \u201cCollege Board\u201d under the label \u201cData breach / Disclosed Nov. 27, 2026,\u201d a torn cobalt strip reading \u201cAccount details accessed. CSS Profile taken offline.\u201d and an open envelope labeled \u201cPassword Reset\u201d with a black skeleton key lying across it.',
   },
+  canadaAiIntrusion: {
+    filePrefix: 'cover-canada-ai-intrusion-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Cover collage on aged ivory paper: at left, a black halftone silhouette of a Gothic parliamentary clock tower and a long building block rises in front of a large rust half-circle and a torn gray halftone scrap. In the center, a fanned stack of paper forms is topped by a sheet headed \u201cExport Permit, Application / Web-based system\u201d with blank fields for applicant, description of goods, country of destination, consignee, quantity and signature, and a rust tag tied to it reads \u201cRestored, Nov. 28, 2026.\u201d A black power cable drops from the top edge and ends in an unplugged plug, short of a wall outlet on a torn cobalt panel at right. On the panel, under the label \u201cNews / Canada / Nov. 30, 2026,\u201d the headline reads \u201cOffline\u201d with \u201cas a precaution, while patches are applied.\u201d in serif type, above a black tape label reading \u201cAI-enabled tools suspected.\u201d',
+  },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
     width: 1536,
