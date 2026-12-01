@@ -2028,12 +2028,15 @@ export const ARTICLES = [
 
 export const getArticle = (slug) => ARTICLES.find((a) => a.slug === slug)
 export const journalIssues = () => ARTICLES.filter((a) => a.journal)
-// Homepage "Latest": the newest articles by date. On the same date, the one
-// added later to ARTICLES comes first, so new pieces always take slot 1.
-export const LATEST_COUNT = 3
+// Homepage right column ("Latest"): the newest listed articles by date, capped
+// at LATEST_COUNT (4). On the same date, the one added later to ARTICLES comes
+// first, so a new piece always takes slot 1 and the oldest drops off. Hidden
+// articles never appear here. Both homepage lists stay at 4.
+export const LATEST_COUNT = 4
 export const latestArticles = (count = LATEST_COUNT) =>
-  ARTICLES.map((a, i) => ({ a, i }))
-    .sort((x, y) => y.a.date.localeCompare(x.a.date) || y.i - x.i)
+  ARTICLES.filter((a) => !a.hideFromSection)
+    .map((a, i) => ({ a, i }))
+  .sort((x, y) => y.a.date.localeCompare(x.a.date) || y.i - x.i)
     .slice(0, count)
     .map(({ a }) => a)
 // hideFromSection: the article keeps its URL and stays in search, but is left out of
@@ -2045,22 +2048,6 @@ export const articlesInSection = (section) =>
 export const HOME_NEWS_COUNT = 4
 export const homeNewsArticles = (count = HOME_NEWS_COUNT) =>
   articlesInSection('news').filter((a) => a.thumb).slice(0, count)
-// Homepage right column: a hand-picked list, in this order.
-export const FEATURED_SLUGS = [
-  'runescape-jagex-data-breach-november-2026',
-  'email-aliases-guide-2026',
-  'college-board-data-breach-css-profile-november-2026',
-  'air-force-cloud-one-breach-november-2026',
-  '1password-github-account-breach-customer-data-november-2026',
-  'security-briefs-ep-002-the-voice-on-the-other-end',
-  'security-briefs-ep-001-phishing-the-hook-that-steals-your-data',
-  'bleuprint-the-metro-detroit-tool-for-getting-found-and-chosen',
-  'jonathan-james-c0mrade-nasa-pentagon-hacker',
-  'how-to-spot-a-phish-before-you-click',
-  'social-engineering-the-call-the-text-the-urgent-wire-request',
-  'ransomware-how-it-gets-in-and-how-to-stay-recoverable',
-]
-export const featuredArticles = () => FEATURED_SLUGS.map((slug) => ARTICLES.find((a) => a.slug === slug)).filter(Boolean)
 
 function collectText(value) {
   if (value == null) return ''
