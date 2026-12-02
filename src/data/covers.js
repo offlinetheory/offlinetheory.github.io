@@ -87,6 +87,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Cover collage on aged ivory paper: at left, a black halftone silhouette of a Gothic parliamentary clock tower and a long building block rises in front of a large rust half-circle and a torn gray halftone scrap. In the center, a fanned stack of paper forms is topped by a sheet headed \u201cExport Permit, Application / Web-based system\u201d with blank fields for applicant, description of goods, country of destination, consignee, quantity and signature, and a rust tag tied to it reads \u201cRestored, Nov. 28, 2026.\u201d A black power cable drops from the top edge and ends in an unplugged plug, short of a wall outlet on a torn cobalt panel at right. On the panel, under the label \u201cNews / Canada / Nov. 30, 2026,\u201d the headline reads \u201cOffline\u201d with \u201cas a precaution, while patches are applied.\u201d in serif type, above a black tape label reading \u201cAI-enabled tools suspected.\u201d',
   },
+  lifestanceHealth: {
+    filePrefix: 'cover-lifestance-health-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Cover collage on aged ivory paper: at left, an empty tufted wingback armchair in black halftone sits inside a large muted cobalt circle, beside a floor lamp, in front of a torn gray halftone scrap. At lower center, an open manila folder with a tab labeled \u201cPatient Records\u201d spills a cascade of blank appointment cards, each headed \u201cAppointment\u201d with empty lines for patient, provider, insurance, date and time, toward the right edge, past an open envelope labeled \u201cYour Data.\u201d At top right, under the label \u201cNews / Health Data / Dec. 2, 2026,\u201d the headline reads \u201cPatient Files\u201d with \u201cin the wrong inbox.\u201d in serif type on a torn rust strip, above a black tape label reading \u201cAs claimed by a ransomware gang.\u201d',
+  },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
     width: 1536,
