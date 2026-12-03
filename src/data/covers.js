@@ -73,6 +73,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Cover collage on aged ivory paper: at left, the headline \u201cChange Your Password.\u201d in large black and rust condensed type under the label \u201cData breach / Jagex / Nov. 28, 2026,\u201d above a torn black strip reading \u201cEmails, hashed passwords and authenticator data may have been accessed.\u201d Below it, oversized halftone keyboard keys W, A, S and D, with the S in rust, and an Esc key sit on a torn gray halftone scrap. At right, a torn paper \u201cAccount Login\u201d card with email and password fields, a black Log In button and a rust \u201cReset\u201d stamp lies on a large cobalt circle, a black padlock with its shackle open overlaps its corner, and a torn rust strip below reads \u201cVerification code sent by email\u201d over six empty code boxes.',
   },
+  dataRemoval: {
+    filePrefix: 'cover-data-removal-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Cover collage on aged ivory paper: over a large cobalt circle, a torn record card headed \u201cPublic Profile, Record No. 0417\u201d shows a black halftone fingerprint where a photo would be and fields for name, age, address, phone, email and relatives filled with black bars. A diagonal band has been rubbed out across the phone and email lines by a rust and cobalt eraser resting on the card, with rust crumbs scattered beside it. Two gray copies of the same card sit underneath, the card is stamped \u201cOpted Out\u201d in rust, and its footer reads \u201cSources: public records / retail / social\u201d and \u201cAvailable for purchase.\u201d At right, under the label \u201cTools / Data removal / Guide,\u201d the headline reads \u201cAsk them to forget you.\u201d in black and rust condensed type, above a torn black strip reading \u201cWhat they can erase. What they can\u2019t.\u201d At lower right, inside a thin black ring, a torn slip titled \u201cRemoval request\u201d lists Sent: yes, Status: pending, Relisted?: check again. A rust circle is cropped by the lower-left corner.',
+  },
   collegeBoard: {
     filePrefix: 'cover-college-board-1536',
     width: 1536,

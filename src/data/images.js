@@ -30,6 +30,9 @@ import ea1536 from '../assets/images/cover-email-aliases-1536.webp'
 import rsj480 from '../assets/images/cover-runescape-jagex-480.webp'
 import rsj960 from '../assets/images/cover-runescape-jagex-960.webp'
 import rsj1536 from '../assets/images/cover-runescape-jagex-1536.webp'
+import dr480 from '../assets/images/cover-data-removal-480.webp'
+import dr960 from '../assets/images/cover-data-removal-960.webp'
+import dr1536 from '../assets/images/cover-data-removal-1536.webp'
 import cb480 from '../assets/images/cover-college-board-480.webp'
 import cb960 from '../assets/images/cover-college-board-960.webp'
 import cb1536 from '../assets/images/cover-college-board-1536.webp'
@@ -79,6 +82,7 @@ export const THUMBS = {
   entraHealth: { src: entra960, srcSet: `${entra480} 480w, ${entra960} 960w, ${entra1536} 1536w`, wide: true, objectPosition: 'left center', width: SEO_COVERS.entraHealth.width, height: SEO_COVERS.entraHealth.height, alt: SEO_COVERS.entraHealth.alt },
   onePasswordIncident: { src: onep960, srcSet: `${onep480} 480w, ${onep960} 960w, ${onep1536} 1536w`, wide: true, width: SEO_COVERS.onePasswordIncident.width, height: SEO_COVERS.onePasswordIncident.height, alt: SEO_COVERS.onePasswordIncident.alt },
   emailAliases: { src: ea960, srcSet: `${ea480} 480w, ${ea960} 960w, ${ea1536} 1536w`, wide: true, width: SEO_COVERS.emailAliases.width, height: SEO_COVERS.emailAliases.height, alt: SEO_COVERS.emailAliases.alt },
+  dataRemoval: { src: dr960, srcSet: `${dr480} 480w, ${dr960} 960w, ${dr1536} 1536w`, wide: true, width: SEO_COVERS.dataRemoval.width, height: SEO_COVERS.dataRemoval.height, alt: SEO_COVERS.dataRemoval.alt },
   runescapeJagex: { src: rsj960, srcSet: `${rsj480} 480w, ${rsj960} 960w, ${rsj1536} 1536w`, wide: true, width: SEO_COVERS.runescapeJagex.width, height: SEO_COVERS.runescapeJagex.height, alt: SEO_COVERS.runescapeJagex.alt },
   collegeBoard: { src: cb960, srcSet: `${cb480} 480w, ${cb960} 960w, ${cb1536} 1536w`, wide: true, width: SEO_COVERS.collegeBoard.width, height: SEO_COVERS.collegeBoard.height, alt: SEO_COVERS.collegeBoard.alt },
   canadaAiIntrusion: { src: cai960, srcSet: `${cai480} 480w, ${cai960} 960w, ${cai1536} 1536w`, wide: true, width: SEO_COVERS.canadaAiIntrusion.width, height: SEO_COVERS.canadaAiIntrusion.height, alt: SEO_COVERS.canadaAiIntrusion.alt },
