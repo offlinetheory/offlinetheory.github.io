@@ -87,6 +87,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Cover collage on aged ivory paper: at left, a black halftone silhouette of a Gothic parliamentary clock tower and a long building block rises in front of a large rust half-circle and a torn gray halftone scrap. In the center, a fanned stack of paper forms is topped by a sheet headed \u201cExport Permit, Application / Web-based system\u201d with blank fields for applicant, description of goods, country of destination, consignee, quantity and signature, and a rust tag tied to it reads \u201cRestored, Nov. 28, 2026.\u201d A black power cable drops from the top edge and ends in an unplugged plug, short of a wall outlet on a torn cobalt panel at right. On the panel, under the label \u201cNews / Canada / Nov. 30, 2026,\u201d the headline reads \u201cOffline\u201d with \u201cas a precaution, while patches are applied.\u201d in serif type, above a black tape label reading \u201cAI-enabled tools suspected.\u201d',
   },
+  accentureFoxconn: {
+    filePrefix: 'cover-accenture-foxconn-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Cover collage on aged ivory paper: at upper left, the headline \u201cTWO BREACHES\u201d in bold black condensed type above a torn black strip reading \u201cone day, two statements.\u201d Below it stand three black halftone server racks with ivory rack units, small rust and cobalt indicator lights and a small black tape label reading \u201cSIZES ARE GANG CLAIMS.\u201d A cut cable with a rust plug dangles from the third rack toward a black halftone sawtooth-roof factory with two smokestacks, set against a large rust circle bleeding off the top right. In front, on a large cobalt half-circle, hang two paper luggage tags: one labeled \u201cACCENTURE\u201d and one labeled \u201cFOXCONN,\u201d each marked \u201cCLAIMED BY GANG\u201d with \u201c35 GB\u201d and \u201c55 GB\u201d.',
+  },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
     width: 1536,
