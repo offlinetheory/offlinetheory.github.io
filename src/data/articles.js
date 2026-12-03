@@ -1688,7 +1688,6 @@ export const ARTICLES = [
     placeholder: false,
     // DRAFT: kept out of section lists and the homepage until Jamiah approves.
     // The article URL works. Delete this line to list it under Tools and on the homepage.
-    hideFromSection: true,
     thumb: 'dataRemoval',
     caption: 'Illustration / OFFLINE THEORY',
     author: 'Jamiah McQuiller',
