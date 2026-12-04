@@ -55,9 +55,9 @@ export const SEO_COVERS = {
   onePasswordIncident: {
     filePrefix: 'cover-1password-incident-1536',
     width: 1536,
-    height: 865,
+    height: 1024,
     type: 'image/webp',
-    alt: 'Cover collage in rust red, black and cream: the headline \u201c1Password Says a Hacked Employee GitHub Account Led to Stolen Customer Account Data,\u201d a padlock in front of an office building, a \u201cCustomer Data\u201d ID card, overlapping screens labeled 1Password and GitHub with a warning triangle, and cards for Account Details, Access Tokens and Customer Info, with a globe and red network lines in the background.',
+    alt: 'Black-and-white flash photograph of a single padlock with a hard shadow under oversized serif type reading "1PASSWORD" and the line "Employee GitHub account, vaults never reachable," with a torn paper edge along the bottom.',
   },
   emailAliases: {
     filePrefix: 'cover-email-aliases-1536',
@@ -71,7 +71,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: 'Cover collage on aged ivory paper: at left, the headline \u201cChange Your Password.\u201d in large black and rust condensed type under the label \u201cData breach / Jagex / Nov. 28, 2026,\u201d above a torn black strip reading \u201cEmails, hashed passwords and authenticator data may have been accessed.\u201d Below it, oversized halftone keyboard keys W, A, S and D, with the S in rust, and an Esc key sit on a torn gray halftone scrap. At right, a torn paper \u201cAccount Login\u201d card with email and password fields, a black Log In button and a rust \u201cReset\u201d stamp lies on a large cobalt circle, a black padlock with its shackle open overlaps its corner, and a torn rust strip below reads \u201cVerification code sent by email\u201d over six empty code boxes.',
+    alt: 'Black-and-white flash photograph of a black computer keyboard with the W, A, S, and D keys visible under oversized serif type reading "CHANGE YOUR PASSWORD" and the line "Emails, hashed passwords, authenticator data," with a small torn paper corner.',
   },
   dataRemoval: {
     filePrefix: 'cover-data-removal-1536',
@@ -85,21 +85,21 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: 'Cover collage on aged ivory paper: a standardized-test answer sheet headed \u201cAnswer Sheet\u201d and \u201cUse a No. 2 pencil only,\u201d with mostly black filled bubbles and a few in rust, lies over a large cobalt circle and a torn halftone photo scrap. A rust No. 2 pencil rests across it. Below, a torn manila form titled \u201cFinancial Aid Application, Household information\u201d with blank fields is stamped \u201cTemporarily Unavailable\u201d in rust. At right, the headline \u201cCollege Board\u201d under the label \u201cData breach / Disclosed Nov. 27, 2026,\u201d a torn cobalt strip reading \u201cAccount details accessed. CSS Profile taken offline.\u201d and an open envelope labeled \u201cPassword Reset\u201d with a black skeleton key lying across it.',
+    alt: 'Black-and-white flash photograph of a No. 2 pencil resting across a standardized-test answer sheet with filled bubbles under oversized serif type reading "COLLEGE BOARD" and the line "CSS Profile offline, aid season."',
   },
   canadaAiIntrusion: {
     filePrefix: 'cover-canada-ai-intrusion-1536',
     width: 1536,
-    height: 865,
+    height: 1024,
     type: 'image/webp',
-    alt: 'Cover collage on cream paper: at top left, the Offline Theory wordmark with a plug icon and the label \u201cNews / Threats / Government / AI.\u201d The headline \u201cCanada Says Hackers Using AI-Enabled Tools Got Into Federal Networks.\u201d sits in large black condensed type, with the rust-orange subhead \u201cSome Government Web Pages May Go Offline.\u201d on a torn strip. Behind a rust-orange sun, the Parliament of Canada\u2019s Peace Tower flies a Canadian flag. At right, a hooded figure in a halftone texture has a rust \u201cAI\u201d label in targeting brackets over the face, against a dark background of code. In the foreground, a laptop shows a Government of Canada / Gouvernement du Canada page reading \u201cService Unavailable,\u201d with a warning triangle and a loading bar; a second browser window at lower left shows a globe icon crossed out.',
+    alt: 'Black-and-white flash photograph of an open server cabinet with cables pulled out under oversized serif type reading "CANADA" and the line "NEXCOL breached, taken offline and restored," with a small torn-paper halftone photograph of the Peace Tower at the upper right.',
   },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
     width: 1536,
-    height: 865,
+    height: 1024,
     type: 'image/webp',
-    alt: 'Cover collage in rust red, black and cream: the headline \u201cHackers Reportedly Breached the Air Force\u2019s Cloud One Platform.\u201d and, on a torn red strip, \u201cThe Pentagon Isn\u2019t Confirming It.\u201d A laptop shows the U.S. Air Force Cloud One logo and a warning triangle, a fighter jet, the Pentagon, a satellite dish, and a tag reading \u201cPentagon / No Confirmation,\u201d with a \u201cSecurity / Government / Cloud\u201d label.',
+    alt: 'Black-and-white flash photograph of a model fighter jet with a hard shadow under oversized serif type reading "CLOUD ONE" and the line "Reported breach, Pentagon not confirming."',
   },
   bleuprint: {
     filePrefix: 'cover-bleuprint-1536',
