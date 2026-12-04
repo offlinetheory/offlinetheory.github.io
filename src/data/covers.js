@@ -94,6 +94,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white flash photograph of an open server cabinet with cables pulled out under oversized serif type reading "CANADA" and the line "NEXCOL breached, taken offline and restored," with a small torn-paper halftone photograph of the Peace Tower at the upper right.',
   },
+  lifestanceHealth: {
+    filePrefix: 'cover-lifestance-health-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photo illustration of a smartphone cut out on a white ground, its screen showing a generic email inbox with the subject “LifeStance Health.” The headline “PATIENT EMAIL” sits in a large Didone serif across the bottom, and a small spaced-caps line reads “BREACH CONFIRMED · 2.1M RECORDS CLAIMED · DEC 2026.”',
+  },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
     width: 1536,
