@@ -2530,8 +2530,6 @@ export const ARTICLES = [
   },
   {
     slug: 'doordash-ai-assisted-data-breach-december-2026',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'DoorDash Says Attackers Used Automated AI Tools to Reach User Contact Data. Here Is What Customers and Dashers Should Do.',
     section: 'news',
     category: 'News',
