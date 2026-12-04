@@ -2532,7 +2532,7 @@ export const ARTICLES = [
     category: 'News',
     placeholder: false,
     thumb: 'doordashBreach',
-    caption: 'Illustration / OFFLINE THEORY',
+    caption: 'Photo: \u201cDoorDash App\u201d by ajay_suresh, CC BY 2.0 (cropped, converted to black and white) / OFFLINE THEORY',
     incident: {
       eyebrow: 'The incident',
       status: 'Confirmed, scope not disclosed',

@@ -113,7 +113,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: 'Collage on aged ivory paper: a cobalt-blue front door, a paper delivery bag on the doorstep with a "Deliver to" slip whose name, phone, email and address fields are blacked out, a rust circle, and a punch card labeled "Automated AI tools," under the headline DOORSTEP DATA and the line "Names, emails, phone numbers, delivery addresses."',
+    alt: 'Black-and-white photograph of a smartphone showing the DoorDash app sign-in screen, cut out on a white background, with DOORDASH in huge serif type and the line \'Automated AI tools, contact data, Dec 2026.\'',
   },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
