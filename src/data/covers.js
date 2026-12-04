@@ -108,6 +108,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of Accenture’s offices beside the Grand Canal in Dublin, with the company’s name visible on the brick facade, fading into a white sky, with the headline “Accenture” in a large Didone serif across the top and a small spaced-caps line at the bottom reading “AND FOXCONN · TWO GANGS · OVER 90 GB CLAIMED · DEC 2026.”',
   },
+  doordashBreach: {
+    filePrefix: 'cover-doordash-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Collage on aged ivory paper: a cobalt-blue front door, a paper delivery bag on the doorstep with a "Deliver to" slip whose name, phone, email and address fields are blacked out, a rust circle, and a punch card labeled "Automated AI tools," under the headline DOORSTEP DATA and the line "Names, emails, phone numbers, delivery addresses."',
+  },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
     width: 1536,

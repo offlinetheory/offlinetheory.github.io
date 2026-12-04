@@ -45,6 +45,9 @@ import lsh1536 from '../assets/images/cover-lifestance-health-1536.webp'
 import afx480 from '../assets/images/cover-accenture-foxconn-480.webp'
 import afx960 from '../assets/images/cover-accenture-foxconn-960.webp'
 import afx1536 from '../assets/images/cover-accenture-foxconn-1536.webp'
+import dd480 from '../assets/images/cover-doordash-480.webp'
+import dd960 from '../assets/images/cover-doordash-960.webp'
+import dd1536 from '../assets/images/cover-doordash-1536.webp'
 import afc480 from '../assets/images/cover-air-force-cloud-one-480.webp'
 import afc960 from '../assets/images/cover-air-force-cloud-one-960.webp'
 import afc1536 from '../assets/images/cover-air-force-cloud-one-1536.webp'
@@ -94,6 +97,7 @@ export const THUMBS = {
   canadaAiIntrusion: { src: cai960, srcSet: `${cai480} 480w, ${cai960} 960w, ${cai1536} 1536w`, wide: true, width: SEO_COVERS.canadaAiIntrusion.width, height: SEO_COVERS.canadaAiIntrusion.height, alt: SEO_COVERS.canadaAiIntrusion.alt },
   lifestanceHealth: { src: lsh960, srcSet: `${lsh480} 480w, ${lsh960} 960w, ${lsh1536} 1536w`, wide: true, width: SEO_COVERS.lifestanceHealth.width, height: SEO_COVERS.lifestanceHealth.height, alt: SEO_COVERS.lifestanceHealth.alt },
   accentureFoxconn: { src: afx960, srcSet: `${afx480} 480w, ${afx960} 960w, ${afx1536} 1536w`, wide: true, width: SEO_COVERS.accentureFoxconn.width, height: SEO_COVERS.accentureFoxconn.height, alt: SEO_COVERS.accentureFoxconn.alt },
+  doordashBreach: { src: dd960, srcSet: `${dd480} 480w, ${dd960} 960w, ${dd1536} 1536w`, wide: true, width: SEO_COVERS.doordashBreach.width, height: SEO_COVERS.doordashBreach.height, alt: SEO_COVERS.doordashBreach.alt },
   airForceCloudOne: { src: afc960, srcSet: `${afc480} 480w, ${afc960} 960w, ${afc1536} 1536w`, wide: true, width: SEO_COVERS.airForceCloudOne.width, height: SEO_COVERS.airForceCloudOne.height, alt: SEO_COVERS.airForceCloudOne.alt },
   bleuprint: { src: bleuprint960, srcSet: `${bleuprint480} 480w, ${bleuprint960} 960w, ${bleuprint1536} 1536w`, wide: true, width: SEO_COVERS.bleuprint.width, height: SEO_COVERS.bleuprint.height, alt: SEO_COVERS.bleuprint.alt },
   guidePhishing: { src: gph960, srcSet: `${gph480} 480w, ${gph960} 960w, ${gph1536} 1536w`, wide: true, width: SEO_COVERS.guidePhishing.width, height: SEO_COVERS.guidePhishing.height, alt: SEO_COVERS.guidePhishing.alt },
