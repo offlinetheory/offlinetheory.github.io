@@ -90,9 +90,9 @@ export const SEO_COVERS = {
   canadaAiIntrusion: {
     filePrefix: 'cover-canada-ai-intrusion-1536',
     width: 1536,
-    height: 1024,
+    height: 865,
     type: 'image/webp',
-    alt: 'Cover collage on aged ivory paper: at left, a black halftone silhouette of a Gothic parliamentary clock tower and a long building block rises in front of a large rust half-circle and a torn gray halftone scrap. In the center, a fanned stack of paper forms is topped by a sheet headed \u201cExport Permit, Application / Web-based system\u201d with blank fields for applicant, description of goods, country of destination, consignee, quantity and signature, and a rust tag tied to it reads \u201cRestored, Nov. 28, 2026.\u201d A black power cable drops from the top edge and ends in an unplugged plug, short of a wall outlet on a torn cobalt panel at right. On the panel, under the label \u201cNews / Canada / Nov. 30, 2026,\u201d the headline reads \u201cOffline\u201d with \u201cas a precaution, while patches are applied.\u201d in serif type, above a black tape label reading \u201cAI-enabled tools suspected.\u201d',
+    alt: 'Cover collage on cream paper: at top left, the Offline Theory wordmark with a plug icon and the label \u201cNews / Threats / Government / AI.\u201d The headline \u201cCanada Says Hackers Using AI-Enabled Tools Got Into Federal Networks.\u201d sits in large black condensed type, with the rust-orange subhead \u201cSome Government Web Pages May Go Offline.\u201d on a torn strip. Behind a rust-orange sun, the Parliament of Canada\u2019s Peace Tower flies a Canadian flag. At right, a hooded figure in a halftone texture has a rust \u201cAI\u201d label in targeting brackets over the face, against a dark background of code. In the foreground, a laptop shows a Government of Canada / Gouvernement du Canada page reading \u201cService Unavailable,\u201d with a warning triangle and a loading bar; a second browser window at lower left shows a globe icon crossed out.',
   },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
