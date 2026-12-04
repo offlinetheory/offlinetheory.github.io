@@ -201,7 +201,7 @@ export const ARTICLES = [
       { type: 'p', text: 'The free plan is also generous: unlimited logins, notes, cards, and devices, passkeys, and alerts for weak or reused passwords, with ten hide-my-email aliases and a cap of three built-in two-factor items. Pass Plus is the paid tier. As of mid-November 2026, Proton listed it at $1.99 a month for the first year when billed annually, or $23.88, then $35.88 a year. Plus lifts the alias and two-factor limits, and adds vault sharing, dark web monitoring, file attachments, emergency access, and a command-line tool. A Family plan covers up to six people; an Unlimited bundle layers Pass on top of Proton’s other apps.' },
       { type: 'p', text: [
         'Passkeys work in the browser extension and on current Android and iOS apps. You still cannot sign into Proton’s own apps with a passkey. If you already live in Proton Mail, this is the vault that fits. You can start with ',
-        { href: 'https://proton.me/pass', text: 'Proton Pass', sponsored: true },
+        { href: 'https://go.getproton.me/aff_c?offer_id=38&aff_id=21992', text: 'Proton Pass', sponsored: true, affiliate: 'proton-partners' },
         '. If you do not, Bitwarden’s free plan is the closer match for most people.',
       ] },
       { type: 'h2', text: 'NordPass' },
@@ -238,7 +238,7 @@ export const ARTICLES = [
       { type: 'p', text: 'If you want the best free plan, or you want software you can inspect and, if you choose, host yourself: Bitwarden. Pay for Premium if you want a built-in authenticator and emergency access. At $19.80 a year, that upgrade is still the cheapest paid option in this group.' },
       { type: 'p', text: [
         'If you already use Proton Mail or Proton VPN, and you want the vault under the same account: ',
-        { href: 'https://proton.me/pass', text: 'Proton Pass', sponsored: true },
+        { href: 'https://go.getproton.me/aff_c?offer_id=38&aff_id=21992', text: 'Proton Pass', sponsored: true, affiliate: 'proton-partners' },
         '. The free tier is strong enough to start. Plus is worth it when you need unlimited aliases, sharing, or emergency access.',
       ] },
       { type: 'p', text: [

@@ -151,6 +151,11 @@ function staticRoutes() {
         })),
         { route: 'about', title: 'About', desc: aboutDesc },
         { route: 'privacy', title: 'Privacy policy', desc: 'How OFFLINE THEORY collects and uses information, including the newsletter, hosting, and affiliate links.' },
+        // Support and Work-with-me stay noindex (out of the sitemap) until their
+        // account links in src/data/monetization.js are filled in and approved.
+        { route: 'support', title: 'Support', desc: 'How OFFLINE THEORY pays for itself, and the ways to support independent security reporting.', noindex: true },
+        { route: 'work-with-me', title: 'Work with me', desc: 'Technical writing and security documentation from the editor of OFFLINE THEORY.', noindex: true },
+        { route: 'disclosure', title: 'Affiliate and sponsorship disclosure', desc: 'How OFFLINE THEORY earns money, which links are affiliate links, and the editorial rules that apply to them.' },
         { route: 'search', title: 'Search', desc: searchDesc },
         { route: 'threat-map', title: 'Live Cyber Threat Map', desc: 'A live map of cyber threat reports, source addresses, targeted ports, breach targets and exploited vulnerabilities from public data feeds.' },
         ...ARTICLES.map((a) => {
