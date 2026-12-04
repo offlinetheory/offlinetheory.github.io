@@ -7,7 +7,7 @@
 .article__crumbs a:hover { color: var(--ink); }
 .article__cat { margin-top: 32px; }
 .article__title {
-  font-family: var(--font-didone); font-weight: 700;
+  font-family: var(--font-headline); font-weight: 700;
   font-size: clamp(38px, 6vw, 84px); line-height: 1.02; letter-spacing: -0.015em;
   margin: 16px auto 20px; max-width: 18ch;
 }
