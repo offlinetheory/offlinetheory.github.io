@@ -130,18 +130,18 @@ export const SEO_COVERS = {
     alt: 'Cover collage with the headline \u201cRansomware: How It Locks Your Data, Disrupts Operations, and Extorts a Payout,\u201d a rust-red padlock on an opened hard drive, a torn note reading \u201cYour data has been encrypted. Pay in 72 hours or lose access,\u201d office buildings, and a row of old computer monitors, one showing a warning triangle.',
   },
   securityBriefsEp001: {
-    filePrefix: 'cover-security-briefs-ep001-1536',
+    filePrefix: 'cover-security-briefs-ep001-v2-1536',
     width: 1536,
     height: 864,
     type: 'image/webp',
-    alt: 'Thumbnail for Offline Theory Security Briefs EP. 001 \u2014 Phishing: the headline \u201cThe Hook That Steals Your Data\u201d in black and rust-orange type on cream paper, beside a screen-print illustration of a fishing hook piercing a browser login window with an envelope icon, username and password fields and a sign-in button, rising out of black ink waves in front of a rust-orange sun.',
+    alt: 'Black-and-white flash photograph of a steel fishing hook piercing a torn paper envelope, with scattered paper and a windowed letter underneath, and oversized serif type reading \u201cEP. 001 \u2014 PHISHING\u201d and the line \u201cTHE HOOK THAT STEALS YOUR DATA.\u201d',
   },
   securityBriefsEp002: {
-    filePrefix: 'cover-security-briefs-ep002-1536',
+    filePrefix: 'cover-security-briefs-ep002-v2-1536',
     width: 1536,
     height: 864,
     type: 'image/webp',
-    alt: 'Thumbnail for Offline Theory Security Briefs EP. 002 \u2014 The Voice on the Other End: the headline in black serif type on cream paper with a rust-orange torn banner reading \u201cSocial Engineering, Fake IT Support, and AI Voice Cloning,\u201d a clipped checklist of impersonation calls, fake IT support and AI voice cloning, a halftone face speaking into sound waves, and an office desk phone showing an incoming call from \u201cIT Support (internal).\u201d',
+    alt: 'Black-and-white flash photograph of a telephone receiver suspended by its coiled cord, casting a hard shadow, with oversized serif type reading \u201cEP. 002 \u2014 SOCIAL ENGINEERING\u201d and the line \u201cTHE VOICE ON THE OTHER END.\u201d',
   },
 }
 

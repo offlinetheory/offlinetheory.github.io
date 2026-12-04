@@ -2155,6 +2155,7 @@ export const ARTICLES = [
       { type: 'downloads', label: 'Downloads', items: [
         { text: 'Vertical cut for Reels and TikTok (1080 \u00d7 1920, captions burned in, MP4)', href: 'media/security-briefs/ep001/ep001-the-hook-that-steals-your-data-vertical.mp4' },
         { text: 'Captions (WebVTT)', href: 'media/security-briefs/ep001/ep001-the-hook-that-steals-your-data.en.vtt' },
+        { text: 'Thumbnail (1920 \u00d7 1080, JPG)', href: 'media/security-briefs/ep001/ep001-the-hook-that-steals-your-data-thumbnail.jpg' },
       ] },
     ],
   },
@@ -2234,7 +2235,7 @@ export const ARTICLES = [
       { type: 'downloads', label: 'Downloads', items: [
         { text: 'Vertical cut for Reels and TikTok (1080 \u00d7 1920, captions burned in, MP4)', href: 'media/security-briefs/ep002/ep002-the-voice-on-the-other-end-vertical.mp4' },
         { text: 'Captions (WebVTT)', href: 'media/security-briefs/ep002/ep002-the-voice-on-the-other-end.en.vtt' },
-        { text: 'Thumbnail (1920 \u00d7 1080, JPG)', href: 'media/security-briefs/ep002/ep002-the-voice-on-the-other-end-thumbnail.jpg' },
+        { text: 'Thumbnail (1920 \u00d7 1080, JPG)', href: 'media/security-briefs/ep002/ep002-the-voice-on-the-other-end-thumbnail-v2.jpg' },
       ] },
     ],
   },
