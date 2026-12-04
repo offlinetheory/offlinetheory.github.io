@@ -8,7 +8,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: 'Oversized black serif text reading OUTAGE above a closed dark laptop on a white background, with the line Microsoft 365, a botched network change, not an attack.',
+    alt: 'Black-and-white photograph of Building 92 at Microsoft headquarters in Redmond, cut out on a white background, with OUTAGE in huge serif type and the line \'Outlook, Teams and Copilot dark for more than a day.\'',
   },
   genesee: {
     filePrefix: 'cover-genesee-1536',
