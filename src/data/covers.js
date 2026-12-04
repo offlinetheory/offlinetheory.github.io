@@ -92,7 +92,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: 'Cover collage on aged ivory paper: at upper left, the headline \u201cTWO BREACHES\u201d in bold black condensed type above a torn black strip reading \u201cone day, two statements.\u201d Below it stand three black halftone server racks with ivory rack units, small rust and cobalt indicator lights and a small black tape label reading \u201cSIZES ARE GANG CLAIMS.\u201d A cut cable with a rust plug dangles from the third rack toward a black halftone sawtooth-roof factory with two smokestacks, set against a large rust circle bleeding off the top right. In front, on a large cobalt half-circle, hang two paper luggage tags: one labeled \u201cACCENTURE\u201d and one labeled \u201cFOXCONN,\u201d each marked \u201cCLAIMED BY GANG\u201d with \u201c35 GB\u201d and \u201c55 GB\u201d.',
+    alt: 'Black-and-white photograph of a glass office tower seen from below, fading into a blown-out white sky, with the headline “Accenture” in a large Didone serif across the top and a small spaced-caps line at the bottom reading “AND FOXCONN · TWO GANGS · OVER 90 GB CLAIMED · DEC 2026.”',
   },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
