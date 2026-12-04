@@ -2248,7 +2248,7 @@ export const ARTICLES = [
     // The article URL works. Delete this line to list it under News and on the homepage.
     hideFromSection: true,
     thumb: 'accentureFoxconn',
-    caption: 'Illustration / OFFLINE THEORY',
+    caption: 'Photograph / OFFLINE THEORY. Accenture offices beside the Grand Canal, Dublin, by Chris Morgan, CC BY-SA 2.0',
     incident: {
       eyebrow: 'The incidents',
       status: 'Confirmed, scope unconfirmed',

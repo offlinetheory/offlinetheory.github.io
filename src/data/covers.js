@@ -99,7 +99,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: 'Black-and-white photograph of a glass office tower seen from below, fading into a blown-out white sky, with the headline “Accenture” in a large Didone serif across the top and a small spaced-caps line at the bottom reading “AND FOXCONN · TWO GANGS · OVER 90 GB CLAIMED · DEC 2026.”',
+    alt: 'Black-and-white photograph of Accenture’s offices beside the Grand Canal in Dublin, with the company’s name visible on the brick facade, fading into a white sky, with the headline “Accenture” in a large Didone serif across the top and a small spaced-caps line at the bottom reading “AND FOXCONN · TWO GANGS · OVER 90 GB CLAIMED · DEC 2026.”',
   },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
