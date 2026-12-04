@@ -101,6 +101,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photo illustration of a smartphone cut out on a white ground, its screen showing a generic email inbox with the subject “LifeStance Health.” The headline “PATIENT EMAIL” sits in a large Didone serif across the bottom, and a small spaced-caps line reads “BREACH CONFIRMED · 2.1M RECORDS CLAIMED · DEC 2026.”',
   },
+  accentureFoxconn: {
+    filePrefix: 'cover-accenture-foxconn-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of Accenture’s offices beside the Grand Canal in Dublin, with the company’s name visible on the brick facade, fading into a white sky, with the headline “Accenture” in a large Didone serif across the top and a small spaced-caps line at the bottom reading “AND FOXCONN · TWO GANGS · OVER 90 GB CLAIMED · DEC 2026.”',
+  },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
     width: 1536,
