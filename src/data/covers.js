@@ -36,7 +36,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: 'Oversized black serif text reading Vendor Breach above three blank unbranded payment cards fanned on a white background, with the line Chase, Visa, Mastercard and a torn paper edge on the left.',
+    alt: 'Three branded payment cards fanned out, Chase, Visa and Mastercard, with the headline VENDOR BREACH and the line Chase, Visa, Mastercard.',
   },
   fbiNcic: {
     filePrefix: 'cover-fbi-ncic-1536',
@@ -99,7 +99,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: 'Black-and-white flash photograph of a model fighter jet with a hard shadow under oversized serif type reading "CLOUD ONE" and the line "Reported breach, Pentagon not confirming."',
+    alt: 'Black-and-white flash photograph of the Pentagon building with a fighter jet flying above it, with CLOUD ONE in huge serif type and the line \'Reported breach · Pentagon not confirming.\'',
   },
   bleuprint: {
     filePrefix: 'cover-bleuprint-1536',
