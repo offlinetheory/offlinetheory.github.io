@@ -92,7 +92,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: 'Cover collage on aged ivory paper: at left, an empty tufted wingback armchair in black halftone sits inside a large muted cobalt circle, beside a floor lamp, in front of a torn gray halftone scrap. At lower center, an open manila folder with a tab labeled \u201cPatient Records\u201d spills a cascade of blank appointment cards, each headed \u201cAppointment\u201d with empty lines for patient, provider, insurance, date and time, toward the right edge, past an open envelope labeled \u201cYour Data.\u201d At top right, under the label \u201cNews / Health Data / Dec. 2, 2026,\u201d the headline reads \u201cPatient Files\u201d with \u201cin the wrong inbox.\u201d in serif type on a torn rust strip, above a black tape label reading \u201cAs claimed by a ransomware gang.\u201d',
+    alt: 'Black-and-white photograph of an empty modern armchair on a pale floor against a white wall, with the headline “LifeStance” in a large Didone serif across the top and a small spaced-caps line at the bottom reading “BREACH CONFIRMED · 2.1M RECORDS CLAIMED · DEC 2026.”',
   },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
