@@ -99,7 +99,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: 'Black-and-white photograph of an empty modern armchair on a pale floor against a white wall, with the headline “LifeStance” in a large Didone serif across the top and a small spaced-caps line at the bottom reading “BREACH CONFIRMED · 2.1M RECORDS CLAIMED · DEC 2026.”',
+    alt: 'Black-and-white photo illustration of a smartphone cut out on a white ground, its screen showing a generic email inbox with the subject “LifeStance Health.” The headline “PATIENT EMAIL” sits in a large Didone serif across the bottom, and a small spaced-caps line reads “BREACH CONFIRMED · 2.1M RECORDS CLAIMED · DEC 2026.”',
   },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',

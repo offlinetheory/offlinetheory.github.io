@@ -1474,7 +1474,7 @@ export const ARTICLES = [
     // The article URL works. Delete this line to list it under News and on the homepage.
     hideFromSection: true,
     thumb: 'lifestanceHealth',
-    caption: 'Photograph / OFFLINE THEORY',
+    caption: 'Photo illustration / OFFLINE THEORY',
     incident: {
       eyebrow: 'The incident',
       status: 'Confirmed',
