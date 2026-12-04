@@ -62,9 +62,9 @@ export const SEO_COVERS = {
   emailAliases: {
     filePrefix: 'cover-email-aliases-1536',
     width: 1536,
-    height: 1024,
+    height: 864,
     type: 'image/webp',
-    alt: 'Cover collage on aged ivory paper: at left, a wall of twenty numbered post office boxes, 101 to 120, cut from gray halftone paper over a large rust circle. Two boxes are cobalt blue, and box 111 is black with a rust tag reading \u201cOFF.\u201d Small envelopes leave the wall along a dashed line toward a larger sealed envelope on a cobalt circle at lower right. At upper right, under the label \u201cTools / Email aliases / Guide,\u201d the headline reads \u201cOne site. One address.\u201d in black and rust condensed type, above a torn black strip reading \u201cSwitch off the one that leaks.\u201d',
+    alt: 'Cover collage on cream paper: at top left, the Offline Theory wordmark with a plug icon and the label \u201cPrivacy / Email / Identity / Opsec.\u201d The headline \u201cEmail Aliases, Explained:\u201d sits in large black condensed type, with the rust-orange subhead \u201cGive Every Site Its Own Address and Switch Off the One That Leaks.\u201d on a torn strip. At right, an open metal mailbox against a rust-orange sun holds four address cards: shopping@alias.me, travel@alias.me, banking@alias.me and leaked@alias.me, the last struck through in rust. A Disable Alias toggle is switched on, with a cursor clicking it. A fingerprint and padlock sit on the mailbox, and a cropped halftone eye appears at the top right. At lower left, a small CRT-style screen lists Create Alias, Use for Each Site, Detect a Leak and Turn It Off.',
   },
   runescapeJagex: {
     filePrefix: 'cover-runescape-jagex-1536',
