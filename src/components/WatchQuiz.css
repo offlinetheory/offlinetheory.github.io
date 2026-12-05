@@ -31,12 +31,12 @@
 }
 .quiz__opt:hover { border-color: var(--ink); }
 .quiz__opt input { margin-top: 0.3em; accent-color: var(--ink); }
-.quiz__opt.is-correct { border-color: #2f6b3a; background: #e8efe4; }
-.quiz__opt.is-wrong { border-color: #b8462a; background: #f6e3dc; }
+.quiz__opt.is-correct { border-color: var(--quiz-ok-border); background: var(--quiz-ok-bg); }
+.quiz__opt.is-wrong { border-color: var(--quiz-bad-border); background: var(--quiz-bad-bg); }
 fieldset[disabled] .quiz__opt { cursor: default; }
 .quiz__feedback { margin: 0.4em 0 0; font-size: 0.92em; }
-.quiz__feedback.is-correct strong { color: #2f6b3a; }
-.quiz__feedback.is-wrong strong { color: #b8462a; }
+.quiz__feedback.is-correct strong { color: var(--quiz-ok-ink); }
+.quiz__feedback.is-wrong strong { color: var(--quiz-bad-ink); }
 .quiz__result { border-top: 1px solid var(--beige-dark); padding-top: 1em; }
 .quiz__result p { margin: 0 0 0.8em; }
 .quiz__score { font-family: var(--font-headline); font-weight: 700; font-size: 1.4em; }

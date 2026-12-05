@@ -13,10 +13,10 @@
   flex: none; border-radius: 999px; padding: 6px 13px;
   font: 600 12px/1 var(--font-sans); letter-spacing: 0.02em;
 }
-.incident__status--resolved { background: #DCEBDD; color: #2E6B3A; }
-.incident__status--ongoing { background: #F4DCD6; color: #9A3324; }
-.incident__status--investigating { background: #F3E6C6; color: #7A5A12; }
-.incident__status--monitoring { background: #DDE5EE; color: #2F4F73; }
+.incident__status--resolved { background: var(--status-resolved-bg); color: var(--status-resolved-ink); }
+.incident__status--ongoing { background: var(--status-ongoing-bg); color: var(--status-ongoing-ink); }
+.incident__status--investigating { background: var(--status-investigating-bg); color: var(--status-investigating-ink); }
+.incident__status--monitoring { background: var(--status-monitoring-bg); color: var(--status-monitoring-ink); }
 .incident__status--neutral { background: var(--beige); color: var(--ink); }
 
 .article__body .incident__title,

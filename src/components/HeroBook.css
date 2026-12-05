@@ -19,11 +19,14 @@
   line-height: 1.255;
   letter-spacing: 0.005em;
   text-transform: uppercase;
-  color: var(--ink);
+  /* Pinned dark: the text sits on the light book photograph in both modes,
+     so it must stay dark ink even in dark mode. */
+  color: #080808;
 }
 .hero-book__text span { display: block; }
 .hero-book__text hr {
   width: 24.5cqw; margin: 5.1cqw auto 0;
+  /* Pinned dark, like the text above: the rule sits on the light photo. */
   border: 0; border-top: 1px solid rgba(8, 8, 8, .55);
 }
 

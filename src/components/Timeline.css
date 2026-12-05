@@ -41,7 +41,7 @@
 .timeline__btn:hover .timeline__title { color: var(--ink); }
 .timeline__step.is-active .timeline__date { color: var(--ink); }
 .timeline__text {
-  margin: 12px 0 0 !important; font: italic 400 17px/1.5 var(--font-serif); color: #2d2b28;
+  margin: 12px 0 0 !important; font: italic 400 17px/1.5 var(--font-serif); color: var(--ink-soft);
   animation: timeline-in 0.25s ease;
 }
 .timeline__hint { margin-top: 20px !important; color: var(--gray-light); }

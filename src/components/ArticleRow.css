@@ -7,7 +7,7 @@
 .article-row__num { padding-top: 2px; font-size: 10px; }
 .article-row__body { display: flex; flex-direction: column; gap: 10px; }
 .article-row__title { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.12; max-width: 24ch; }
-.article-row__dek { font: 400 16px/1.5 var(--font-serif); color: #2d2b28; max-width: 62ch; }
+.article-row__dek { font: 400 16px/1.5 var(--font-serif); color: var(--ink-soft); max-width: 62ch; }
 .article-row__read { display: inline-flex; align-items: center; gap: 9px; margin-top: 4px; }
 .article-row__thumb { width: 160px; height: 128px; object-fit: cover; filter: grayscale(1); }
 /* Wide cover art (3:2, 16:9, 4:3) would lose its edges in the 5:4 thumb

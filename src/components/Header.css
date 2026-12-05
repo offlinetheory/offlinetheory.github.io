@@ -21,6 +21,13 @@
   background: none; border: 0; padding: 4px; cursor: pointer; color: var(--ink);
 }
 .icon-btn:hover { color: var(--gray); }
+/* Theme toggle: a small-caps text button in the header actions, like the
+   nav links. Shows the mode you would switch TO. */
+.theme-btn {
+  font: 500 11px/1 var(--font-sans);
+  letter-spacing: 0.27em; text-transform: uppercase;
+  padding: 6px 0; margin-right: 10px;
+}
 .menu-btn { display: none; width: 34px; height: 34px; }
 .menu-btn__lines, .menu-btn__lines::before, .menu-btn__lines::after {
   display: block; width: 22px; height: 1.4px; background: currentColor; position: relative;

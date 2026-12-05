@@ -5,7 +5,7 @@
   background: var(--bg); color: var(--ink);
   border: 1px solid var(--ink);
 }
-.search-dialog::backdrop { background: rgba(8, 8, 8, 0.35); }
+.search-dialog::backdrop { background: var(--backdrop); }
 .search-dialog__inner { padding: 22px 26px 26px; }
 .search-dialog__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .search-dialog__form { display: flex; gap: 10px; }

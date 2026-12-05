@@ -1,4 +1,11 @@
 .logo { display: block; line-height: 0; }
 .logo img { width: 338px; height: auto; }
+/* The wordmark is black line art loaded as an <img>, so currentColor inside
+   the SVG resolves to black, not the page ink. Invert it in dark mode so
+   the logo reads ivory on the dark ground. */
+@media (prefers-color-scheme: dark) {
+  .logo img { filter: invert(1); }
+}
+html[data-theme="dark"] .logo img { filter: invert(1); }
 @media (max-width: 900px) { .logo img { width: 270px; } }
 @media (max-width: 480px) { .logo img { width: 210px; } }
