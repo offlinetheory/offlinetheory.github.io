@@ -14,7 +14,7 @@ export default function WorkWithMePage() {
       <PageHeader kicker="Work with me" title="Work with me" />
       <div className="money__body">
         <p>
-          Jamiah McQuiller is the editor of OFFLINE THEORY, CompTIA Security+ certified, and finishing an M.S. in Cybersecurity at the University of Michigan-Flint. I take a small number of outside writing projects.
+          Jamiah McQuiller is the editor of OFFLINE THEORY, CompTIA Security+ certified, and finishing an M.S. in Cybersecurity at the University of Michigan-Flint.
         </p>
 
         <h2 className="label col-label">What I can write</h2>
@@ -27,7 +27,7 @@ export default function WorkWithMePage() {
 
         <h2 className="label col-label">How it works</h2>
         <p>
-          Send a short note on what you need, who it is for, and your deadline. I reply with a scope and a fixed price before any work starts. Everything I write is checked against primary sources, and I do not write vendor copy that I would not publish under my own name.
+          Email a short project brief and I’ll reply with availability and pricing. Include what you need, who it is for, and your deadline. Everything I write is checked against primary sources, and I do not write vendor copy that I would not publish under my own name.
         </p>
         <p>
           <a className="btn" href={`mailto:${HIRE_EMAIL}?subject=${subject}`}>Email a project brief</a>
