@@ -115,6 +115,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of a smartphone showing the DoorDash app sign-in screen, cut out on a white background, with DOORDASH in huge serif type and the line \'Automated AI tools, contact data, Dec 2026.\'',
   },
+  woolworthsBreach: {
+    filePrefix: 'cover-woolworths-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of a Woolworths supermarket in Queanbeyan, Australia, its tiled facade and Woolworths sign set against a white sky, with WOOLWORTHS in huge serif type across the bottom and the line \'Customer database, 14 million records, Dec 4, 2026.\'',
+  },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
     width: 1536,
