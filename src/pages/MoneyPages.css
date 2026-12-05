@@ -1,0 +1,15 @@
+.money__body { max-width: 42rem; padding: 26px 0 56px; }
+.money__body h2 { margin: 2em 0 0.75em; }
+.money__body p, .money__body li { font: 400 18px/1.6 var(--font-serif); }
+.money__body p + p { margin-top: 1em; }
+.money__body ul { list-style: none; padding: 0; margin: 0; }
+.money__body li { padding: 14px 0; border-top: 1px solid var(--ink); }
+.money__body li:last-child { border-bottom: 1px solid var(--ink); }
+.money__body li strong { font-family: var(--font-headline); font-weight: 700; }
+.money__body a { text-decoration: underline; text-underline-offset: 0.15em; }
+.money__body a.btn { text-decoration: none; margin-top: 4px; }
+.money__soon {
+  font: 500 10px/1.5 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray);
+  margin-top: 10px;
+}
+.money__block { padding: 6px 0 4px; }

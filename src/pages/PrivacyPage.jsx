@@ -53,7 +53,7 @@ export default function PrivacyPage() {
 
         <h2 className="label col-label">Advertising</h2>
         <p>
-          This site does not currently run display ads. If ads are added later, this policy will be updated before that happens, including which network is used and what data it may collect.
+          This site does not run display ads. If ads are added later, this policy will be updated before that happens, including which network is used and what data it may collect.
         </p>
 
         <h2 className="label col-label">External links</h2>
