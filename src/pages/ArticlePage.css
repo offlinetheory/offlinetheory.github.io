@@ -11,7 +11,7 @@
   font-size: clamp(38px, 6vw, 84px); line-height: 1.02; letter-spacing: -0.015em;
   margin: 16px auto 20px; max-width: 18ch;
 }
-.article__dek { font: italic 400 clamp(18px, 1.7vw, 22px)/1.45 var(--font-serif); max-width: 46ch; margin: 0 auto; color: #2d2b28; }
+.article__dek { font: italic 400 clamp(18px, 1.7vw, 22px)/1.45 var(--font-serif); max-width: 46ch; margin: 0 auto; color: var(--ink-soft); }
 .article__byline {
   display: flex; justify-content: center; gap: 28px; margin-top: 26px; padding: 12px 0;
   border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
@@ -56,7 +56,7 @@
   flex: 1; min-height: clamp(420px, 56vh, 640px); background: var(--beige);
   display: flex; align-items: center; justify-content: center; padding: clamp(32px, 5vw, 80px);
 }
-.article--inset .article__frame img { width: min(100%, 420px); height: auto; aspect-ratio: 1 / 1; box-shadow: 0 18px 40px rgba(8, 8, 8, 0.12); }
+.article--inset .article__frame img { width: min(100%, 420px); height: auto; aspect-ratio: 1 / 1; box-shadow: 0 18px 40px var(--shadow); }
 
 @media (max-width: 900px) {
   .article--hero .article__spread,
@@ -157,8 +157,9 @@
 }
 .article__table tbody th { font: 600 13px/1.35 var(--font-sans); }
 
-/* Video cover (Security Briefs episodes): fills the same frame as a cover image. */
-.article__frame .article__video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--ink); }
+/* Video cover (Security Briefs episodes): fills the same frame as a cover image.
+   Background stays near-black in both modes: it shows behind video letterboxing. */
+.article__frame .article__video { display: block; width: 100%; height: 100%; object-fit: cover; background: #080808; }
 /* Download links for static files (video cuts, captions). */
 .article__downloads {
   margin-top: 1.6em;
