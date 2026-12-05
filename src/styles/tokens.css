@@ -7,6 +7,33 @@
   --beige-dark: #CFC6B7;
   --rule: #080808;
 
+  /* Body/dek text that is a touch softer than full ink. */
+  --ink-soft: #2d2b28;
+  /* Shadows and scrims. */
+  --shadow: rgba(8, 8, 8, .12);
+  --backdrop: rgba(8, 8, 8, .35);
+  --btn-hover: #2a2a2a;
+
+  /* Incident status pills. */
+  --status-resolved-bg: #DCEBDD;
+  --status-resolved-ink: #2E6B3A;
+  --status-ongoing-bg: #F4DCD6;
+  --status-ongoing-ink: #9A3324;
+  --status-investigating-bg: #F3E6C6;
+  --status-investigating-ink: #7A5A12;
+  --status-monitoring-bg: #DDE5EE;
+  --status-monitoring-ink: #2F4F73;
+
+  /* Quiz correct / wrong states. */
+  --quiz-ok-border: #2f6b3a;
+  --quiz-ok-bg: #e8efe4;
+  --quiz-ok-ink: #2f6b3a;
+  --quiz-bad-border: #b8462a;
+  --quiz-bad-bg: #f6e3dc;
+  --quiz-bad-ink: #b8462a;
+
+  color-scheme: light;
+
   --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --font-didone: 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif;
 --font-headline: 'Newsreader', Georgia, serif;
@@ -19,6 +46,136 @@
   --track-wide: 0.26em;
   --track-mid: 0.18em;
   --hair: 1px;
+}
+
+/* Dark theme. Two ways in, same tokens:
+   1. Device default — prefers-color-scheme (applies when no manual choice).
+   2. Manual choice — html[data-theme="dark"] (wins over the device).
+   html[data-theme="light"] below re-asserts the light tokens so a manual
+   Light choice wins on a dark device. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141311;
+    --ink: #F7F5F0;
+    --gray: #B0ABA2;
+    --gray-light: #8F8A82;
+    --beige: #211E1B;
+    --beige-dark: #453F37;
+    --rule: #F7F5F0;
+
+    --ink-soft: #C9C4BB;
+    --shadow: rgba(0, 0, 0, .5);
+    --backdrop: rgba(0, 0, 0, .6);
+    --btn-hover: #E9E2D4;
+
+    --status-resolved-bg: #1E2E1B;
+    --status-resolved-ink: #9CCB8F;
+    --status-ongoing-bg: #33160F;
+    --status-ongoing-ink: #E8A08F;
+    --status-investigating-bg: #2E2410;
+    --status-investigating-ink: #E3C078;
+    --status-monitoring-bg: #16233A;
+    --status-monitoring-ink: #93B4D8;
+
+    --quiz-ok-border: #5A9E57;
+    --quiz-ok-bg: #1E2E1B;
+    --quiz-ok-ink: #9CCB8F;
+    --quiz-bad-border: #D06A4E;
+    --quiz-bad-bg: #33160F;
+    --quiz-bad-ink: #E8A08F;
+
+    color-scheme: dark;
+  }
+}
+
+html[data-theme="dark"] {
+  --bg: #141311;
+  --ink: #F7F5F0;
+  --gray: #B0ABA2;
+  --gray-light: #8F8A82;
+  --beige: #211E1B;
+  --beige-dark: #453F37;
+  --rule: #F7F5F0;
+
+  --ink-soft: #C9C4BB;
+  --shadow: rgba(0, 0, 0, .5);
+  --backdrop: rgba(0, 0, 0, .6);
+  --btn-hover: #E9E2D4;
+
+  --status-resolved-bg: #1E2E1B;
+  --status-resolved-ink: #9CCB8F;
+  --status-ongoing-bg: #33160F;
+  --status-ongoing-ink: #E8A08F;
+  --status-investigating-bg: #2E2410;
+  --status-investigating-ink: #E3C078;
+  --status-monitoring-bg: #16233A;
+  --status-monitoring-ink: #93B4D8;
+
+  --quiz-ok-border: #5A9E57;
+  --quiz-ok-bg: #1E2E1B;
+  --quiz-ok-ink: #9CCB8F;
+  --quiz-bad-border: #D06A4E;
+  --quiz-bad-bg: #33160F;
+  --quiz-bad-ink: #E8A08F;
+
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #F7F5F0;
+  --ink: #080808;
+  --gray: #6E6B66;
+  --gray-light: #A9A59E;
+  --beige: #E6DFD3;
+  --beige-dark: #CFC6B7;
+  --rule: #080808;
+
+  --ink-soft: #2d2b28;
+  --shadow: rgba(8, 8, 8, .12);
+  --backdrop: rgba(8, 8, 8, .35);
+  --btn-hover: #2a2a2a;
+
+  --status-resolved-bg: #DCEBDD;
+  --status-resolved-ink: #2E6B3A;
+  --status-ongoing-bg: #F4DCD6;
+  --status-ongoing-ink: #9A3324;
+  --status-investigating-bg: #F3E6C6;
+  --status-investigating-ink: #7A5A12;
+  --status-monitoring-bg: #DDE5EE;
+  --status-monitoring-ink: #2F4F73;
+
+  --quiz-ok-border: #2f6b3a;
+  --quiz-ok-bg: #e8efe4;
+  --quiz-ok-ink: #2f6b3a;
+  --quiz-bad-border: #b8462a;
+  --quiz-bad-bg: #f6e3dc;
+  --quiz-bad-ink: #b8462a;
+
+  color-scheme: light;
+}
+
+/* The About magazine is a light-only experience (its own photographic
+   pages, multiply blending, ivory ground). Keep its tokens light in
+   dark mode so a future restore renders exactly as designed. */
+@media (prefers-color-scheme: dark) {
+  :root .mag {
+    --bg: #F7F5F0;
+    --ink: #080808;
+    --gray: #6E6B66;
+    --gray-light: #A9A59E;
+    --beige: #E6DFD3;
+    --beige-dark: #CFC6B7;
+    --rule: #080808;
+  }
+}
+html[data-theme="dark"] .mag {
+  --bg: #F7F5F0;
+  --ink: #080808;
+  --gray: #6E6B66;
+  --gray-light: #A9A59E;
+  --beige: #E6DFD3;
+  --beige-dark: #CFC6B7;
+  --rule: #080808;
 }
 
 @media (max-width: 640px) {
