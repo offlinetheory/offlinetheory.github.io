@@ -78,6 +78,9 @@ import sb001_1536 from '../assets/images/cover-security-briefs-ep001-1536.webp'
 import sb002_480 from '../assets/images/cover-security-briefs-ep002-480.webp'
 import sb002_960 from '../assets/images/cover-security-briefs-ep002-960.webp'
 import sb002_1536 from '../assets/images/cover-security-briefs-ep002-1536.webp'
+import sb003_480 from '../assets/images/cover-security-briefs-ep003-480.webp'
+import sb003_960 from '../assets/images/cover-security-briefs-ep003-960.webp'
+import sb003_1536 from '../assets/images/cover-security-briefs-ep003-1536.webp'
 import gen480 from '../assets/images/cover-genesee-480.webp'
 import gen960 from '../assets/images/cover-genesee-960.webp'
 import gen1536 from '../assets/images/cover-genesee-1536.webp'
@@ -112,5 +115,6 @@ export const THUMBS = {
   guideSocialEngineering: { src: gse960, srcSet: `${gse480} 480w, ${gse960} 960w, ${gse1536} 1536w`, width: SEO_COVERS.guideSocialEngineering.width, height: SEO_COVERS.guideSocialEngineering.height, alt: SEO_COVERS.guideSocialEngineering.alt },
   securityBriefsEp001: { src: sb001_960, srcSet: `${sb001_480} 480w, ${sb001_960} 960w, ${sb001_1536} 1536w`, width: SEO_COVERS.securityBriefsEp001.width, height: SEO_COVERS.securityBriefsEp001.height, alt: SEO_COVERS.securityBriefsEp001.alt, poster: sb001_1536 },
   securityBriefsEp002: { src: sb002_960, srcSet: `${sb002_480} 480w, ${sb002_960} 960w, ${sb002_1536} 1536w`, width: SEO_COVERS.securityBriefsEp002.width, height: SEO_COVERS.securityBriefsEp002.height, alt: SEO_COVERS.securityBriefsEp002.alt, poster: sb002_1536 },
+  securityBriefsEp003: { src: sb003_960, srcSet: `${sb003_480} 480w, ${sb003_960} 960w, ${sb003_1536} 1536w`, width: SEO_COVERS.securityBriefsEp003.width, height: SEO_COVERS.securityBriefsEp003.height, alt: SEO_COVERS.securityBriefsEp003.alt, poster: sb003_1536 },
   guideRansomware: { src: grw960, srcSet: `${grw480} 480w, ${grw960} 960w, ${grw1536} 1536w`, width: SEO_COVERS.guideRansomware.width, height: SEO_COVERS.guideRansomware.height, alt: SEO_COVERS.guideRansomware.alt },
 }

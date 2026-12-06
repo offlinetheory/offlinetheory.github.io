@@ -131,7 +131,7 @@ export default function WatchQuiz({ quiz, unlocked, percent }) {
           ) : (
             <div className="quiz__result" role="status">
               <p className="quiz__score">You scored {score} / {qs.length}</p>
-              <p>{score === qs.length ? 'Perfect. A convincing voice is not proof of identity.' : 'Review the red flags above and try again.'}</p>
+              <p>{score === qs.length ? (quiz.perfect || 'Perfect. A convincing voice is not proof of identity.') : (quiz.retry || 'Review the red flags above and try again.')}</p>
               <button type="button" className="btn btn--ghost" onClick={() => { setPicks({}); setSubmitted(false) }}>Try again</button>
             </div>
           )}

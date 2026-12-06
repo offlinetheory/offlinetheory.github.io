@@ -2913,6 +2913,86 @@ export const ARTICLES = [
       ] },
     ],
   },
+  {
+    slug: 'security-briefs-ep-003-one-password-everything',
+    title: 'One Password. Everything.',
+    section: 'guides',
+    // Also listed in the Cybersecurity Awareness & Training section (see articlesInSection).
+    alsoIn: ['awareness-training'],
+    volume: 'Security Briefs EP. 003',
+    category: 'Password Reuse',
+    placeholder: false,
+    thumb: 'securityBriefsEp003',
+    caption: 'Security Briefs, Season 01 \u2014 The Human Element / EP. 003 Password Reuse / OFFLINE THEORY',
+    video: {
+      src: 'media/security-briefs/ep003/ep003-one-password-everything-1080p.mp4',
+      captions: 'media/security-briefs/ep003/ep003-one-password-everything.en.vtt',
+      label: 'Security Briefs EP. 003: One Password. Everything. (90 seconds, with English captions)',
+    },
+    // Knowledge check below the article. It stays locked until the full video has been watched.
+    quiz: {
+      title: 'Knowledge check',
+      perfect: 'Perfect. One password should open one door.',
+      retry: 'Review the points above and try again.',
+      questions: [
+        {
+          q: 'A site you use was breached. You reused that same password on your email and your bank. What should you do?',
+          options: ['Change the password on the breached site only', 'Change it everywhere you reused it, email first, with a unique password for each', 'Wait and see whether anything suspicious happens'],
+          answer: 1,
+          explain: 'A leaked password is tried everywhere. Email comes first because it controls your password resets.',
+        },
+        {
+          q: 'What is credential stuffing?',
+          options: ['Guessing a password one character at a time', 'Flooding a website with traffic until it goes offline', 'Automatically trying leaked email and password pairs on many other sites'],
+          answer: 2,
+          explain: 'Attackers don\u2019t guess. They take credentials from one breach and test them across thousands of sites at once.',
+        },
+        {
+          q: 'Which setup best protects your accounts?',
+          options: ['Unique passwords stored in a password manager, plus MFA or a security key', 'One long, complex password used everywhere', 'Passwords written on a note kept next to your computer'],
+          answer: 0,
+          explain: 'Unique passwords contain a breach to one account. MFA, especially a physical security key, means a stolen password alone isn\u2019t enough.',
+        },
+      ],
+    },
+    author: 'Jamiah McQuiller',
+    date: '2026-12-06',
+    readTime: 2,
+    dek: 'Offline Theory Security Briefs, Season 01 \u2014 The Human Element, Episode 003: why reusing one password turns a single breach into many, how credential stuffing works, and how unique passwords, a password manager and MFA keep a leak from spreading.',
+    tags: ['security briefs', 'password reuse', 'credential stuffing', 'password manager', 'mfa', 'video', 'awareness', 'training'],
+    body: [
+      { type: 'quote', text: 'One password should open one door.' },
+      { type: 'p', text: 'Episode 003 of Security Briefs, from Season 01 \u2014 The Human Element, is about the password you use everywhere. It feels efficient: one key, and every door opens. That convenience is exactly what attackers count on. Watch the 90-second brief, then take the short knowledge check at the end of this page.' },
+      { type: 'h2', text: 'How one password becomes many losses' },
+      { type: 'list', items: [
+        'When a company is breached, usernames, email addresses and passwords are copied, packaged and sold.',
+        'Attackers do not guess. They automate. Leaked email and password pairs are tried against thousands of other sites at once. That is credential stuffing.',
+        'If a password works in one place, it is tried everywhere.',
+        'Your email is the dangerous one: it unlocks your password resets, and those resets unlock everything else.',
+        'Nothing has to be hacked twice. The same key simply fits.',
+      ] },
+      { type: 'h2', text: 'Give every account its own key' },
+      { type: 'list', items: [
+        'Use a long, unique password for every account, generated and stored by a password manager, so you only remember one.',
+        'Turn on multi-factor authentication. Where you can, use a physical security key. A stolen password alone should never be enough.',
+        'If a site you use is breached, change that password everywhere you reused it, starting with email.',
+      ] },
+      { type: 'p', text: 'The login screens, company names and email addresses in the brief are fictional. They stand in for the many accounts a reused password can open; they are not real services.' },
+      { type: 'h2', text: 'Transcript' },
+      { type: 'p', text: 'Most people use one password. For email. For banking. For work. It feels efficient. One key, and every door opens. That convenience is exactly what attackers count on.' },
+      { type: 'p', text: 'Companies are breached every year. Usernames, email addresses and passwords are copied, packaged and sold. Your record may already be on a list you will never see.' },
+      { type: 'p', text: 'Attackers don\u2019t guess. They automate. Leaked credentials are tried against thousands of sites at once. This is credential stuffing. If a password works in one place, it is tried everywhere.' },
+      { type: 'p', text: 'One breach becomes many. Your email unlocks your password resets. Your resets unlock everything else. Nothing was hacked twice. The same key simply fit.' },
+      { type: 'p', text: 'The fix is quiet and simple. Give every account its own key. Long, unique passwords, generated and stored by a password manager, so you only remember one. Then add a second lock. Turn on multi-factor authentication. Where you can, use a physical security key. A stolen password alone should never be enough.' },
+      { type: 'p', text: 'One password should open one door. Stay offline. Stay informed.' },
+      { type: 'quote', text: 'Stay offline. Stay informed.' },
+      { type: 'downloads', label: 'Downloads', items: [
+        { text: 'Captions (WebVTT)', href: 'media/security-briefs/ep003/ep003-one-password-everything.en.vtt' },
+        { text: 'Thumbnail (1920 \u00d7 1080, JPG)', href: 'media/security-briefs/ep003/ep003-one-password-everything-thumbnail.jpg' },
+      ] },
+    ],
+  },
+
 ]
 
 export const getArticle = (slug) => ARTICLES.find((a) => a.slug === slug)

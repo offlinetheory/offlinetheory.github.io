@@ -178,6 +178,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white flash photograph of an office desk phone whose display reads IT Support, with oversized serif text reading THE VOICE and a small line reading EP. 002 FAKE IT SUPPORT AI VOICE CLONING.',
   },
+  securityBriefsEp003: {
+    filePrefix: 'cover-security-briefs-ep003-1536',
+    width: 1536,
+    height: 864,
+    type: 'image/webp',
+    alt: 'Black-and-white flash photograph of a single physical key standing among padlocks and chains, with oversized serif type reading \u201cEP. 003 \u2014 PASSWORD REUSE\u201d and the line \u201cONE PASSWORD. EVERYTHING.\u201d',
+  },
 }
 
 export function getSeoCover(thumbKey) {
