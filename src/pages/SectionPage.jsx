@@ -3,7 +3,8 @@ import { articlesInSection } from '../data/articles.js'
 import PageHeader from '../components/PageHeader.jsx'
 import ArticleRow from '../components/ArticleRow.jsx'
 import Newsletter from '../components/Newsletter.jsx'
-import { useMeta } from '../hooks/useMeta.js'
+import { useMeta, siteOrigin } from '../hooks/useMeta.js'
+import { collectionJsonLd, pageTitle } from '../data/seo.js'
 import './SectionPage.css'
 
 const TOOLKIT = [
@@ -17,7 +18,14 @@ const TOOLKIT = [
 export default function SectionPage({ slug }) {
   const section = getSection(slug)
   const items = articlesInSection(slug)
-  useMeta({ title: section.title, description: section.description })
+  const headTitle = section.seoTitle || section.title
+  const headDesc = section.seoDescription || section.description
+  const pageUrl = `${siteOrigin()}/${section.slug}/`
+  useMeta({
+    title: headTitle,
+    description: headDesc,
+    jsonLd: collectionJsonLd({ name: pageTitle(headTitle), description: headDesc, url: pageUrl }),
+  })
 
   return (
     <div className={`section-page section-page--${slug}`}>

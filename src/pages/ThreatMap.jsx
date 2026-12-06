@@ -169,7 +169,7 @@ export default function ThreatMap() {
   useMeta({
     title: 'Live Cyber Threat Map',
     description:
-      'Live Cyber Threat Map — attack activity between countries from Cloudflare Radar, plus scanning sources, scanned ports and exploited vulnerabilities, refreshed every 30 minutes.',
+      'A map of attack activity between countries from Cloudflare Radar, plus scanning sources, ports and exploited vulnerabilities, refreshed every 30 minutes.',
   })
 
   const isMobile = useIsMobile()

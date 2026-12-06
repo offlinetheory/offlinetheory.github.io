@@ -1,10 +1,9 @@
 export const SITE_NAME = 'Offline Theory'
 export const SITE_BRAND = 'OFFLINE THEORY'
 export const DEFAULT_DESC =
-  'Offline Theory is an independent publishing initiative exploring cybersecurity, technology, and the culture of the internet.'
-export const HOME_OG_TITLE = 'OFFLINE THEORY — The Digital Security Journal'
-export const HOME_OG_DESC =
-  'Independent perspectives on cybersecurity, technology, and internet culture.'
+  'Independent cybersecurity news, analysis and plain-language guides on breaches, privacy and the tools that protect you.'
+export const HOME_OG_TITLE = 'Offline Theory — Cybersecurity News and Guides'
+export const HOME_OG_DESC = DEFAULT_DESC
 
 export const DEFAULT_SOCIAL = {
   path: '/assets/offline-theory-social.png',
@@ -16,6 +15,26 @@ export const DEFAULT_SOCIAL = {
 
 export function pageTitle(title) {
   return title ? `${title} — ${SITE_NAME}` : HOME_OG_TITLE
+}
+
+/** Document title and meta description for an article. On-page headline and dek stay unchanged. */
+export function articleSeoTitle(a) {
+  return a.seoTitle || a.title
+}
+
+export function articleSeoDescription(a) {
+  return a.seoDescription || a.dek
+}
+
+export function collectionJsonLd({ name, description, url }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description,
+    url,
+    isPartOf: { '@type': 'WebSite', name: SITE_BRAND, url: url ? new URL('/', url).origin + '/' : undefined },
+  }
 }
 
 /** Pick the largest URL from a srcset string. */

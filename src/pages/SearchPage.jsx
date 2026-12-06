@@ -14,7 +14,7 @@ export default function SearchPage() {
   const [draft, setDraft] = useState(q)
   useEffect(() => setDraft(q), [q])
   const results = useMemo(() => searchArticles(q), [q])
-  useMeta({ title: q ? `Search: ${q}` : 'Search', description: 'Search every article in Offline Theory.' })
+  useMeta({ title: q ? `Search: ${q}` : 'Search Articles', description: 'Search every cybersecurity article, guide and briefing in Offline Theory.' })
 
   const submit = (e) => { e.preventDefault(); setParams(draft.trim() ? { q: draft.trim() } : {}) }
 

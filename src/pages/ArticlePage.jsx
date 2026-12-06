@@ -4,7 +4,7 @@ import { getArticle, articlesInSection, formatDate, listedArticles } from '../da
 import { getSection } from '../data/sections.js'
 import { THUMBS } from '../data/images.js'
 import { getSeoCover } from '../data/covers.js'
-import { articleJsonLd, largestSrc } from '../data/seo.js'
+import { articleJsonLd, articleSeoDescription, articleSeoTitle, largestSrc } from '../data/seo.js'
 import ArticleRow from '../components/ArticleRow.jsx'
 import Timeline from '../components/Timeline.jsx'
 import IncidentCard from '../components/IncidentCard.jsx'
@@ -93,8 +93,8 @@ export default function ArticlePage() {
     ? (shareImage.startsWith('http') ? shareImage : siteOrigin() + shareImage)
     : null
   useMeta(a ? {
-    title: a.title,
-    description: a.dek,
+    title: articleSeoTitle(a),
+    description: articleSeoDescription(a),
     type: 'article',
     image: shareImage || undefined,
     imageAlt: cover?.alt,
@@ -106,7 +106,7 @@ export default function ArticlePage() {
     noindex: a.placeholder !== false,
     jsonLd: articleJsonLd({
       title: a.title,
-      description: a.dek,
+      description: articleSeoDescription(a),
       url: pageUrl,
       image: imageAbs,
       date: a.date,
