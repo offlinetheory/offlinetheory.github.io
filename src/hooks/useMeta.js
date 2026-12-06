@@ -102,7 +102,7 @@ export function useMeta({
     setMeta('name', 'twitter:description', ogDesc)
     setMeta('name', 'twitter:image', social.url)
     setMeta('name', 'twitter:image:alt', social.alt)
-    setMeta('name', 'robots', noindex ? 'noindex' : '')
+    setMeta('name', 'robots', noindex ? (noindex === true ? 'noindex, follow' : String(noindex)) : '')
 
     let link = document.head.querySelector('link[rel="canonical"]')
     if (!link) {

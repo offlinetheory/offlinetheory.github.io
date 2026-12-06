@@ -103,7 +103,7 @@ export default function ArticlePage() {
     imageType: cover?.type,
     publishedTime: a.date,
     author: a.author,
-    noindex: a.placeholder !== false,
+    noindex: a.noindex || a.placeholder !== false,
     jsonLd: articleJsonLd({
       title: a.title,
       description: articleSeoDescription(a),

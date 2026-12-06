@@ -6,6 +6,7 @@ export const ARTICLES = [
   {
     slug: 'the-invisible-infrastructure-we-trust',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'The Invisible Infrastructure We Trust',
     seoTitle: 'DNS and Certificate Authorities, Explained',
@@ -35,6 +36,7 @@ export const ARTICLES = [
     slug: 'why-patching-still-matters',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'Why Patching Still Matters',
     seoTitle: 'Why Software Patching Still Matters',
     section: 'guides',
@@ -60,6 +62,7 @@ export const ARTICLES = [
   {
     slug: 'privacy-in-a-hyper-connected-world',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'Privacy in a Hyper-Connected World',
     seoTitle: 'Privacy in a Hyper-Connected World',
@@ -84,6 +87,7 @@ export const ARTICLES = [
   {
     slug: 'the-rise-of-everyday-surveillance',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'The Rise of Everyday Surveillance',
     seoTitle: 'The Rise of Everyday Surveillance',
@@ -109,6 +113,7 @@ export const ARTICLES = [
   {
     slug: 'a-closer-look-at-the-latest-zero-day',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'A Closer Look at the Latest Zero-Day',
     seoTitle: 'Image Parser Zero-Day: What to Do',
@@ -134,6 +139,7 @@ export const ARTICLES = [
     slug: 'open-source-security-tools-worth-using',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'Open-Source Security Tools Worth Using',
     seoTitle: 'Open-Source Security Tools Worth Using',
     section: 'tools',
@@ -155,6 +161,7 @@ export const ARTICLES = [
   {
     slug: 'the-real-cost-of-convenience',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'The Real Cost of Convenience',
     seoTitle: 'The Real Cost of Convenience',
@@ -186,7 +193,7 @@ export const ARTICLES = [
     section: 'tools',
     category: 'Tools',
     placeholder: false,
-    hideFromSection: true,
+    featureOnHome: true,
     author: 'Jamiah McQuiller',
     date: '2026-11-14',
     readTime: 8,
@@ -1994,6 +2001,7 @@ export const ARTICLES = [
   {
     slug: 'ransomware-groups-shift-to-data-extortion',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'Ransomware Groups Shift to Pure Data Extortion',
     seoTitle: 'Ransomware Groups Shift to Data Extortion',
@@ -2013,6 +2021,7 @@ export const ARTICLES = [
   {
     slug: 'passkeys-reach-the-mainstream',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'Passkeys Quietly Reach the Mainstream',
     seoTitle: 'Passkeys Reach the Mainstream',
@@ -2032,6 +2041,7 @@ export const ARTICLES = [
   {
     slug: 'regulators-target-data-brokers',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'Regulators Turn Their Attention to Data Brokers',
     seoTitle: 'Regulators Target Data Brokers',
@@ -2050,6 +2060,7 @@ export const ARTICLES = [
   {
     slug: 'threat-modeling-for-normal-people',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'Threat Modeling for Normal People',
     seoTitle: 'Threat Modeling for Normal People',
@@ -2071,6 +2082,7 @@ export const ARTICLES = [
     slug: 'review-hardware-security-keys-2026',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'Review: Hardware Security Keys in 2026',
     seoTitle: 'Hardware Security Keys, Reviewed 2026',
     section: 'tools',
@@ -2090,6 +2102,7 @@ export const ARTICLES = [
     slug: 'a-minimal-privacy-browser-setup',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'A Minimal Privacy Browser Setup',
     seoTitle: 'A Minimal Privacy Browser Setup',
     section: 'tools',
@@ -2108,6 +2121,7 @@ export const ARTICLES = [
     slug: 'how-to-audit-your-accounts-in-an-afternoon',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'How to Audit Your Accounts in an Afternoon',
     seoTitle: 'How to Audit Your Accounts in an Afternoon',
     section: 'guides',
@@ -2130,6 +2144,7 @@ export const ARTICLES = [
     slug: 'encrypting-your-backups',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'Encrypting Your Backups, Properly',
     seoTitle: 'Encrypting Your Backups',
     section: 'guides',
@@ -3130,12 +3145,24 @@ export const journalIssues = () => ARTICLES.filter((a) => a.journal)
 // first, so a new piece always takes slot 1 and the oldest drops off. Hidden
 // articles never appear here. Both homepage lists stay at 4.
 export const LATEST_COUNT = 4
-export const latestArticles = (count = LATEST_COUNT) =>
-  ARTICLES.filter((a) => !a.hideFromSection)
+export const latestArticles = (count = LATEST_COUNT) => {
+  const listed = ARTICLES
     .map((a, i) => ({ a, i }))
-  .sort((x, y) => y.a.date.localeCompare(x.a.date) || y.i - x.i)
-    .slice(0, count)
-    .map(({ a }) => a)
+    .filter(({ a }) => !a.hideFromSection)
+  const featured = listed.filter(({ a }) => a.featureOnHome)
+  const rest = listed
+    .filter(({ a }) => !a.featureOnHome)
+    .sort((x, y) => y.a.date.localeCompare(x.a.date) || y.i - x.i)
+  const seen = new Set()
+  const picked = []
+  for (const item of [...featured, ...rest]) {
+    if (seen.has(item.a.slug)) continue
+    seen.add(item.a.slug)
+    picked.push(item.a)
+    if (picked.length === count) break
+  }
+  return picked
+}
 // hideFromSection: the article keeps its URL and stays in search, but is left out of
 // section lists, the homepage and "Continue reading".
 export const listedArticles = () => ARTICLES.filter((a) => !a.hideFromSection)

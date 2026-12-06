@@ -124,7 +124,8 @@ function staticRoutes() {
         out = setAttr(out, /(<meta name="twitter:image" content=")[^"]*(")/, img.url, `<meta name="twitter:image" content="${esc(img.url)}" />`)
         out = setAttr(out, /(<meta name="twitter:image:alt" content=")[^"]*(")/, img.alt, `<meta name="twitter:image:alt" content="${esc(img.alt)}" />`)
         if (noindex) {
-          out = setAttr(out, /(<meta name="robots" content=")[^"]*(")/, 'noindex', `<meta name="robots" content="noindex" />`)
+          const robots = noindex === true ? 'noindex, follow' : String(noindex)
+          out = setAttr(out, /(<meta name="robots" content=")[^"]*(")/, robots, `<meta name="robots" content="${esc(robots)}" />`)
         }
         if (publishedTime) {
           out = setAttr(out, /(<meta property="article:published_time" content=")[^"]*(")/, publishedTime, `<meta property="article:published_time" content="${esc(publishedTime)}" />`)
@@ -197,7 +198,7 @@ function staticRoutes() {
             image,
             publishedTime: a.date,
             author: a.author,
-            noindex: a.placeholder !== false,
+            noindex: a.noindex || a.placeholder !== false,
             jsonLd: articleJsonLd({
               title: a.title,
               description: articleSeoDescription(a),
