@@ -11,6 +11,9 @@ import {
   HOME_OG_DESC,
   HOME_OG_TITLE,
   articleJsonLd,
+  articleSeoDescription,
+  articleSeoTitle,
+  collectionJsonLd,
   jsonLdScript,
   pageTitle,
   websiteJsonLd,
@@ -121,7 +124,8 @@ function staticRoutes() {
         out = setAttr(out, /(<meta name="twitter:image" content=")[^"]*(")/, img.url, `<meta name="twitter:image" content="${esc(img.url)}" />`)
         out = setAttr(out, /(<meta name="twitter:image:alt" content=")[^"]*(")/, img.alt, `<meta name="twitter:image:alt" content="${esc(img.alt)}" />`)
         if (noindex) {
-          out = setAttr(out, /(<meta name="robots" content=")[^"]*(")/, 'noindex', `<meta name="robots" content="noindex" />`)
+          const robots = noindex === true ? 'noindex, follow' : String(noindex)
+          out = setAttr(out, /(<meta name="robots" content=")[^"]*(")/, robots, `<meta name="robots" content="${esc(robots)}" />`)
         }
         if (publishedTime) {
           out = setAttr(out, /(<meta property="article:published_time" content=")[^"]*(")/, publishedTime, `<meta property="article:published_time" content="${esc(publishedTime)}" />`)
@@ -140,15 +144,30 @@ function staticRoutes() {
         return out
       }
 
-      const aboutDesc = 'The mission, principles and editor of Offline Theory, an independent publication on cybersecurity, technology and internet culture.'
-      const searchDesc = 'Search every article in Offline Theory.'
+      const aboutDesc = 'The mission, principles and editor of Offline Theory, an independent cybersecurity journal.'
+      const searchDesc = 'Search every cybersecurity article, guide and briefing in Offline Theory.'
+      const threatMapDesc = 'A map of attack activity between countries from Cloudflare Radar, plus scanning sources, ports and exploited vulnerabilities, refreshed every 30 minutes.'
+      const listed = ARTICLES.filter((a) => !a.hideFromSection)
+      const latestIn = (slug) => listed
+        .filter((a) => a.section === slug || (a.alsoIn || []).includes(slug))
+        .map((a) => a.date)
+        .sort()
+        .at(-1)
+      const latestAny = [...ARTICLES.map((a) => a.date)].sort().at(-1)
 
       const routes = [
-        ...SECTIONS.map((s) => ({
-          route: s.slug,
-          title: s.title,
-          desc: s.description,
-        })),
+        ...SECTIONS.map((s) => {
+          const title = s.seoTitle || s.title
+          const desc = s.seoDescription || s.description
+          const url = `${siteUrl}/${s.slug}/`
+          return {
+            route: s.slug,
+            title,
+            desc,
+            lastmod: latestIn(s.slug),
+            jsonLd: collectionJsonLd({ name: pageTitle(title), description: desc, url }),
+          }
+        }),
         { route: 'about', title: 'About', desc: aboutDesc },
         { route: 'privacy', title: 'Privacy policy', desc: 'How OFFLINE THEORY collects and uses information, including the newsletter, hosting, and affiliate links.' },
         // Support and Work-with-me stay noindex (out of the sitemap) until their
@@ -156,8 +175,8 @@ function staticRoutes() {
         { route: 'support', title: 'Support', desc: 'How OFFLINE THEORY pays for itself, and the ways to support independent security reporting.', noindex: true },
         { route: 'work-with-me', title: 'Work with me', desc: 'Technical writing and security documentation from the editor of OFFLINE THEORY.', noindex: true },
         { route: 'disclosure', title: 'Affiliate and sponsorship disclosure', desc: 'How OFFLINE THEORY earns money, which links are affiliate links, and the editorial rules that apply to them.' },
-        { route: 'search', title: 'Search', desc: searchDesc },
-        { route: 'threat-map', title: 'Live Cyber Threat Map', desc: 'A live map of cyber threat reports, source addresses, targeted ports, breach targets and exploited vulnerabilities from public data feeds.' },
+        { route: 'search', title: 'Search Articles', desc: searchDesc },
+        { route: 'threat-map', title: 'Live Cyber Threat Map', desc: threatMapDesc },
         ...ARTICLES.map((a) => {
           const cover = getSeoCover(a.thumb)
           const hashed = cover ? findHashedAsset(dist, cover.filePrefix) : null
@@ -173,16 +192,16 @@ function staticRoutes() {
           const url = `${siteUrl}/article/${a.slug}/`
           return {
             route: `article/${a.slug}`,
-            title: a.title,
-            desc: a.dek,
+            title: articleSeoTitle(a),
+            desc: articleSeoDescription(a),
             type: 'article',
             image,
             publishedTime: a.date,
             author: a.author,
-            noindex: a.placeholder !== false,
+            noindex: a.noindex || a.placeholder !== false,
             jsonLd: articleJsonLd({
               title: a.title,
-              description: a.dek,
+              description: articleSeoDescription(a),
               url,
               image: image?.url,
               date: a.date,
@@ -221,10 +240,11 @@ function staticRoutes() {
         .replace(/\s*<meta property="og:url" content="[^"]*" \/>/, '')
       fs.writeFileSync(path.join(dist, '404.html'), notFoundClean)
       const sitemapUrls = [
-        { loc: `${siteUrl}/` },
+        { loc: `${siteUrl}/`, lastmod: latestAny },
         ...routes.filter((r) => !r.noindex).map((r) => {
           const loc = `${siteUrl}/${r.route}/`
-          return r.publishedTime ? { loc, lastmod: r.publishedTime } : { loc }
+          const lastmod = r.publishedTime || r.lastmod
+          return lastmod ? { loc, lastmod } : { loc }
         }),
       ]
       fs.writeFileSync(

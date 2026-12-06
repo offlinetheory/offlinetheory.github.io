@@ -6,8 +6,10 @@ export const ARTICLES = [
   {
     slug: 'the-invisible-infrastructure-we-trust',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'The Invisible Infrastructure We Trust',
+    seoTitle: 'DNS and Certificate Authorities, Explained',
     section: 'analysis',
     volume: 'VOL. 001',
     thumb: 'infrastructure',
@@ -16,6 +18,7 @@ export const ARTICLES = [
     date: '2026-01-12',
     readTime: 12,
     dek: 'DNS, certificate authorities, undersea cables and package registries: the quiet systems underneath everything, and the handful of people who keep them standing.',
+    seoDescription: 'How DNS, certificate authorities, undersea cables and package registries quietly keep the internet running, and who keeps them standing.',
     tags: ['infrastructure', 'dns', 'supply chain', 'pki'],
     body: [
       { type: 'p', text: 'Every time you load a page, you extend trust to dozens of parties you will never meet. A resolver answers a question about a name. A certificate authority vouches for a key. A registry serves a package that a stranger published at two in the morning. None of it is visible, and that is precisely the point.' },
@@ -33,7 +36,9 @@ export const ARTICLES = [
     slug: 'why-patching-still-matters',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'Why Patching Still Matters',
+    seoTitle: 'Why Software Patching Still Matters',
     section: 'guides',
     volume: 'VOL. 002',
     thumb: 'patch',
@@ -42,6 +47,7 @@ export const ARTICLES = [
     date: '2026-02-09',
     readTime: 9,
     dek: 'The least exciting security control is still the most effective one. A field guide to keeping old machines, and old habits, up to date.',
+    seoDescription: 'Why installing updates is still the most effective security control, and a simple routine for keeping machines and habits up to date.',
     tags: ['patching', 'updates', 'vulnerability management'],
     body: [
       { type: 'p', text: 'Most breaches do not begin with a brilliant exploit. They begin with a known vulnerability, a published fix, and a machine that never received it.' },
@@ -56,8 +62,10 @@ export const ARTICLES = [
   {
     slug: 'privacy-in-a-hyper-connected-world',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'Privacy in a Hyper-Connected World',
+    seoTitle: 'Privacy in a Hyper-Connected World',
     section: 'analysis',
     volume: 'VOL. 003',
     thumb: 'privacy',
@@ -66,6 +74,7 @@ export const ARTICLES = [
     date: '2026-03-16',
     readTime: 14,
     dek: 'When every object has a network connection, privacy stops being a setting and becomes a design decision made long before you open the box.',
+    seoDescription: 'When every object has a network connection, privacy stops being a setting and becomes a design decision made before you open the box.',
     tags: ['privacy', 'iot', 'data brokers'],
     body: [
       { type: 'p', text: 'The thermostat knows when you are home. The television knows what you watch. The car knows where you went, how fast, and with which phone paired to it. Individually, each disclosure seems trivial. Together, they form a detailed biography.' },
@@ -78,8 +87,10 @@ export const ARTICLES = [
   {
     slug: 'the-rise-of-everyday-surveillance',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'The Rise of Everyday Surveillance',
+    seoTitle: 'The Rise of Everyday Surveillance',
     section: 'analysis',
     volume: 'VOL. 004',
     thumb: 'surveillance',
@@ -88,6 +99,7 @@ export const ARTICLES = [
     date: '2026-04-20',
     readTime: 11,
     dek: 'Doorbell cameras, license plate readers and loyalty cards: surveillance did not arrive with a bang. It arrived as a convenience.',
+    seoDescription: 'Doorbell cameras, license plate readers and loyalty cards: how surveillance arrived as a convenience, not a single dramatic turn.',
     tags: ['surveillance', 'privacy', 'policy'],
     body: [
       { type: 'p', text: 'Surveillance used to require an institution. Now it requires a subscription. The infrastructure of observation has been distributed into doorbells, dashboards and point-of-sale terminals, and most of it is owned by people who would never describe themselves as watching anyone.' },
@@ -101,14 +113,17 @@ export const ARTICLES = [
   {
     slug: 'a-closer-look-at-the-latest-zero-day',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'A Closer Look at the Latest Zero-Day',
+    seoTitle: 'Image Parser Zero-Day: What to Do',
     section: 'news',
     category: 'Security',
     author: 'Theo Barrow',
     date: '2026-11-10',
     readTime: 8,
     dek: 'A memory-safety flaw in a widely used image parser was exploited before a fix existed. Here is what happened, who is affected, and what to do now.',
+    seoDescription: 'A memory-safety flaw in a widely used image parser was exploited before a fix existed. What happened, who is affected, and what to do now.',
     tags: ['zero-day', 'vulnerability', 'incident', 'browser'],
     body: [
       { type: 'p', text: 'A zero-day is a vulnerability that defenders learn about at the same moment as everyone else: after it has already been used. This week\u2019s example, a heap overflow in a common image decoding library, followed a familiar pattern. A crafted file, a parser that trusted its input, and a payload delivered through a message preview that required no click at all.' },
@@ -124,13 +139,16 @@ export const ARTICLES = [
     slug: 'open-source-security-tools-worth-using',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'Open-Source Security Tools Worth Using',
+    seoTitle: 'Open-Source Security Tools Worth Using',
     section: 'tools',
     category: 'Tools',
     author: 'Ines Okafor',
     date: '2026-11-06',
     readTime: 6,
     dek: 'A short, opinionated list of free tools that earn their place on a working machine, from password managers to network inspectors.',
+    seoDescription: 'A short, opinionated list of free security tools that earn a place on a working machine, from password managers to network inspectors.',
     tags: ['open source', 'tools', 'password manager', 'review'],
     body: [
       { type: 'p', text: 'Good security tooling should be boring to use and easy to verify. Open-source software is not automatically safer, but it is inspectable, and the best projects have years of public scrutiny behind them.' },
@@ -143,14 +161,17 @@ export const ARTICLES = [
   {
     slug: 'the-real-cost-of-convenience',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'The Real Cost of Convenience',
+    seoTitle: 'The Real Cost of Convenience',
     section: 'analysis',
     category: 'Analysis',
     author: 'Mara Ellison',
     date: '2026-11-02',
     readTime: 10,
     dek: 'Single sign-on, smart homes and one-tap payments save seconds. What they cost is harder to see, and it is usually paid later.',
+    seoDescription: 'Single sign-on, smart homes and one-tap payments save seconds. What they cost is harder to see, and it is usually paid later.',
     tags: ['convenience', 'privacy', 'identity', 'design'],
     body: [
       { type: 'p', text: 'Convenience is the most persuasive product feature ever invented. It is also, reliably, where security budgets go to die. Every removed step is a removed check.' },
@@ -168,14 +189,16 @@ export const ARTICLES = [
   {
     slug: 'password-managers-compared-2026',
     title: 'Password Managers, Compared Without the Hype',
+    seoTitle: 'Password Managers Compared, 2026',
     section: 'tools',
     category: 'Tools',
     placeholder: false,
-    hideFromSection: true,
+    featureOnHome: true,
     author: 'Jamiah McQuiller',
     date: '2026-11-14',
     readTime: 8,
     dek: 'Four popular vaults, lined up on encryption, audits, price, and whether the free plan is actually usable. A researched comparison, not a lab test.',
+    seoDescription: 'A researched comparison of Bitwarden, Proton Pass, NordPass and 1Password on encryption, audits, price and whether the free plan is actually usable.',
     tags: ['password manager', 'passkeys', 'tools', 'privacy', 'bitwarden', 'proton pass'],
     body: [
       { type: 'disclosure', text: 'OFFLINE THEORY may earn a commission if you buy through links in this article. It doesn’t affect our recommendations.' },
@@ -256,12 +279,17 @@ export const ARTICLES = [
         'Import into the new vault and spot-check a dozen important logins, including email, banking, and your Apple or Google account.',
         'Keep the old vault read-only for a few weeks. Sign into sites from the new manager as you go. When you are sure everything works, change the passwords that still feel important, then delete the old account and any leftover export files.',
       ] },
-      { type: 'p', text: 'A password manager only works if you use it. Pick one, put your real logins in it, and stop repeating the same password.' },
+      { type: 'p', text: [
+        'A password manager only works if you use it. Pick one, put your real logins in it, and stop repeating the same password. If you also want addresses that keep your real inbox off signup forms, see our guide to ',
+        { href: '/article/email-aliases-guide-2026/', text: 'email aliases' },
+        '.',
+      ] },
     ],
   },
   {
     slug: 'microsoft-365-outage-november-2026',
     title: 'What the Microsoft 365 Outage Actually Broke, and What to Do Now',
+    seoTitle: 'Microsoft 365 Outage of November 2026',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -290,6 +318,7 @@ export const ARTICLES = [
     date: '2026-11-14',
     readTime: 6,
     dek: 'Outlook, Teams and Copilot went dark for more than a day across dozens of countries. Microsoft says it was a botched network change, not an attack. Here is what is confirmed, what is not, and what to check before Monday.',
+    seoDescription: 'Outlook, Teams and Copilot went dark for more than a day. Microsoft says a botched network change, not an attack, caused it. What to check now.',
     tags: ['microsoft', 'outage', 'outlook', 'microsoft 365', 'phishing', 'resilience', 'incident'],
     body: [
       { type: 'p', text: 'On Thursday afternoon, people across the Americas found they could not open their Outlook mailboxes. Within hours the problem had spread around the world. By the time Microsoft said it was finished early Saturday morning, the outage had run for well over 24 hours and reached governments, courts, hospitals, airlines, banks and anyone whose day runs through Microsoft 365.' },
@@ -317,7 +346,7 @@ export const ARTICLES = [
       ] },
       { type: 'h2', text: 'What to do now' },
       { type: 'list', items: [
-        'Treat outage-themed email with suspicion. A security expert warned the BBC during the outage that fake support messages about it could be used to \u201cextract passwords from people and install malware.\u201d Do not sign in through a link in any email or text about the outage. Type the address yourself, or open the app you already use.',
+        ['Treat outage-themed email with suspicion. A security expert warned the BBC during the outage that fake support messages about it could be used to \u201cextract passwords from people and install malware.\u201d Do not sign in through a link in any email or text about the outage. Type the address yourself, or open the app you already use. For a fuller checklist, see ', { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'how to spot a phish before you click' }, '.'],
         'Check your status page, not your inbox. Microsoft posts consumer and business updates at status.cloud.microsoft, and admins can see incident details in the Microsoft 365 admin center under Service health.',
         'Chase anything time-sensitive you sent on Thursday or Friday. Invoices, contracts and calendar invites may have arrived late or not at all. Confirm with the other person.',
         'Look for Friday\u2019s mail among Saturday\u2019s. Delayed messages are stamped when they arrived, so sort by sender or search for what you were expecting.',
@@ -341,6 +370,7 @@ export const ARTICLES = [
   {
     slug: 'genesee-county-2019-ransomware-attack-analysis',
     title: 'When County Government Goes Dark',
+    seoTitle: 'Genesee County 2019 Ransomware Attack',
     section: 'analysis',
     category: 'Analysis',
     placeholder: false,
@@ -350,6 +380,7 @@ export const ARTICLES = [
     date: '2026-11-22',
     readTime: 6,
     dek: 'Inside Genesee County\u2019s 2019 ransomware attack, and the cybersecurity investments shaping its defenses today.',
+    seoDescription: 'What happened when ransomware hit Genesee County\'s computers in April 2019, and the cybersecurity investments in the public record since then.',
     tags: ['ransomware', 'local government', 'genesee county', 'flint', 'public records', 'backups', 'analysis'],
     body: [
       { type: 'p', text: 'On Tuesday, April 2, 2019, Genesee County government lost most of its computer network to ransomware. County offices put signs on their doors saying they could not take payments. Email went down. For days, the only way to reach the county was by phone. Seven years later it is easy to forget, but it remains one of the clearest local examples of what happens when a government that runs on computers suddenly cannot use them.' },
@@ -431,6 +462,7 @@ export const ARTICLES = [
   {
     slug: 'mclaren-ransomware-attacks-flint-analysis',
     title: 'Two Ransomware Attacks in a Year: What McLaren\u2019s Breaches Mean for Flint',
+    seoTitle: 'McLaren Ransomware Attacks, 2023 and 2024',
     section: 'analysis',
     category: 'Analysis',
     placeholder: false,
@@ -440,6 +472,7 @@ export const ARTICLES = [
     date: '2026-11-22',
     readTime: 6,
     dek: 'McLaren Health Care, the Grand Blanc health system behind McLaren Flint, was hit by ransomware in 2023 and again in 2024. Together the two attacks exposed data on more than 2.8 million people and sent hospitals back to paper charts. Here is what happened, what it cost, and what it should teach every organization that holds our health data.',
+    seoDescription: 'McLaren Health Care was hit by ransomware in 2023 and 2024, exposing data on more than 2.8 million people, including patients at McLaren Flint.',
     tags: ['ransomware', 'healthcare', 'mclaren', 'flint', 'genesee county', 'data breach', 'alphv', 'blackcat', 'inc ransom', 'analysis'],
     body: [
       { type: 'p', text: 'McLaren Health Care is headquartered in Grand Blanc, a few miles from McLaren Flint. If you live in Genesee County, there is a good chance you, a parent or a neighbor have been a McLaren patient. Over twelve months in 2023 and 2024, the health system was hit by ransomware twice. The first attack exposed data on about 2.1 million people. The second shut down systems at all 13 of its hospitals for about three weeks and exposed data on 743,131 more.' },
@@ -476,6 +509,13 @@ export const ARTICLES = [
         ' covers the defenses in more detail.',
       ] },
       { type: 'p', text: 'McLaren kept its doors open both times, and that matters. But a second attack within a year is a pattern, not bad luck. For a community that relies on one health system as much as Flint does, the security of that system is part of public health.' },
+      { type: 'p', text: [
+        'For the messages a health-care breach often invites, see ',
+        { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'how to spot a phish before you click' },
+        '. To shrink what people-search sites still sell about you, see our guide to ',
+        { href: '/article/data-removal-services-guide-2026/', text: 'data removal services' },
+        '.',
+      ] },
       { type: 'h2', text: 'Sources' },
       { type: 'list', items: [
         [{ href: 'https://oag.ca.gov/system/files/McLaren%20-%20Notice%20of%20Data%20Breach%20-%20CA_0.pdf', text: 'McLaren Health Care: Notice of Data Breach, 2023 incident (filed with the California Attorney General)' }],
@@ -500,6 +540,7 @@ export const ARTICLES = [
   {
     slug: 'jonathan-james-c0mrade-nasa-pentagon-hacker',
     title: 'c0mrade: The Teenager Who Broke Into NASA and the Pentagon',
+    seoTitle: 'c0mrade: NASA and Pentagon Hacker',
     section: 'analysis',
     category: 'History',
     placeholder: false,
@@ -532,6 +573,7 @@ export const ARTICLES = [
     date: '2026-11-16',
     readTime: 8,
     dek: 'In 1999, a 15-year-old in suburban Miami got inside NASA and a Pentagon agency. He became the first juvenile hacker in the U.S. sentenced to serve time. His story ended nine years later, in the shadow of a breach he said he had nothing to do with.',
+    seoDescription: 'The story of Jonathan James, known as c0mrade, the teenager who broke into NASA and Pentagon systems, and what the public record shows.',
     tags: ['jonathan james', 'c0mrade', 'nasa', 'dtra', 'hacking history', 'tjx', 'juvenile justice'],
     body: [
       { type: 'p', text: 'In the summer of 1999, a 15-year-old in Pinecrest, a leafy suburb south of Miami, was spending his nights inside other people\u2019s computers. Some belonged to NASA. Others carried email for a Defense Department agency that tracks nuclear, biological and chemical threats. Online he went by \u201cc0mrade.\u201d His name was Jonathan James.' },
@@ -588,6 +630,7 @@ export const ARTICLES = [
   {
     slug: 'chase-visa-mastercard-vendor-data-leak-november-2026',
     title: 'Chase, Visa and Mastercard Data Leaked Through Their Vendors',
+    seoTitle: 'Chase, Visa and Mastercard Vendor Leak',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -619,6 +662,7 @@ export const ARTICLES = [
     date: '2026-11-20',
     readTime: 6,
     dek: 'A new extortion group says it hacked marketing vendors working for JPMorgan Chase, Visa and Mastercard, and has published the files. All three confirm vendor incidents. Here is what is confirmed, what is only claimed, and what to watch for if you hold one of their premium cards.',
+    seoDescription: 'A vendor used by Chase, Visa and Mastercard leaked customer data. What is confirmed about the November 2026 incident, and what cardholders should do.',
     tags: ['data breach', 'jpmorgan chase', 'visa', 'mastercard', 'n0n', 'third-party risk', 'phishing', 'incident'],
     body: [
       { type: 'p', text: 'On Thursday, Nov. 19, JPMorgan Chase, Visa and Mastercard each acknowledged a security incident at an outside company they work with. The admissions came after an extortion group calling itself n0n published files it says it stole from marketing vendors serving all three.' },
@@ -663,6 +707,15 @@ export const ARTICLES = [
         'If you run a business, list the marketing, CRM and email vendors that hold your customers\u2019 details, and ask each one how they protect it. Your own systems can be locked down and your customers can still be exposed through a supplier.',
       ] },
       { type: 'p', text: 'This leak does not appear to put anyone\u2019s money directly at risk. What it gives criminals is context: who has a premium card, what they book, and where to reach them. The best defence is a habit, not a product. When a message about your money arrives, go to the source yourself.' },
+      { type: 'p', text: [
+        'For spotting the messages this kind of leak invites, see ',
+        { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'how to spot a phish before you click' },
+        ' and ',
+        { href: '/article/social-engineering-the-call-the-text-the-urgent-wire-request/', text: 'Social Engineering: The Call, the Text, the \u2018Urgent\u2019 Wire Request' },
+        '. To shrink what people-search sites still sell about you, see our guide to ',
+        { href: '/article/data-removal-services-guide-2026/', text: 'data removal services' },
+        '.',
+      ] },
       { type: 'h2', text: 'Sources' },
       { type: 'list', items: [
         [{ href: 'https://www.securityweek.com/jpmorgan-visa-mastercard-cite-third-party-incidents-amid-data-leak/', text: 'SecurityWeek: JPMorgan, Visa, Mastercard Cite Third-Party Incidents Amid Data Leak (Nov. 20, 2026)' }],
@@ -676,6 +729,7 @@ export const ARTICLES = [
   {
     slug: 'fbi-ncic-crime-database-breach-november-2026',
     title: 'The FBI Is Investigating a Reported Breach of Its National Crime Database',
+    seoTitle: 'FBI NCIC Crime Database Breach, 2026',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -709,6 +763,7 @@ export const ARTICLES = [
     date: '2026-11-21',
     readTime: 6,
     dek: 'Two outlets say the FBI is investigating an apparent breach of NCIC, the database police across the country use to check warrants and criminal histories. The FBI has not confirmed it. Here is what is reported, what is unknown, and what readers and agencies should do now.',
+    seoDescription: 'What is confirmed, and what is still unconfirmed, about a reported breach of the FBI\'s NCIC crime database in November 2026.',
     tags: ['data breach', 'fbi', 'ncic', 'cjis', 'law enforcement', 'government', 'phishing', 'incident'],
     body: [
       { type: 'p', text: 'On Friday evening, Nov. 20, CNN reported that the FBI is investigating an apparent breach of the National Crime Information Center, the nationwide database that links federal, state and local law enforcement. CNN cited two people briefed on the investigation. Later that night, NBC News reported the same thing from two people briefed on the matter.' },
@@ -767,6 +822,7 @@ export const ARTICLES = [
   {
     slug: 'microsoft-entra-connect-health-breach-november-2026',
     title: 'Microsoft Says an Entra Connect Health Flaw Exposed Admin Emails and Tenant Data',
+    seoTitle: 'Microsoft Entra Connect Health Breach',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -800,6 +856,7 @@ export const ARTICLES = [
     date: '2026-11-22',
     readTime: 6,
     dek: 'A bug that sat for almost four months in the cloud service that watches over companies\u2019 identity systems let someone read administrator email addresses and tenant details. Microsoft has fixed it and says no passwords or tokens were exposed. Here is what is confirmed, what is not, and what admins should do now.',
+    seoDescription: 'What Microsoft has said about a November 2026 incident involving Entra Connect Health, who is affected, and what administrators should do.',
     tags: ['data breach', 'microsoft', 'entra id', 'entra connect health', 'identity', 'azure', 'phishing', 'incident'],
     body: [
       { type: 'p', text: 'On Friday, Nov. 20, Microsoft began telling some customers that a flaw in Microsoft Entra Connect Health had been used to read information about their organizations. The notice, which administrators shared on Reddit and BleepingComputer reported on Saturday, says the exposed data includes the email addresses of tenant administrators and technical contacts, plus a set of details describing how each tenant is set up.' },
@@ -843,7 +900,13 @@ export const ARTICLES = [
         'If you want to see what kind of data was involved, Microsoft has published read-only PowerShell scripts at aka.ms/ConnectHealth/scripts. They show your current values, not what was actually read during the incident.',
         'No patch is needed. Microsoft says the fix was made on its side and customers do not need to install anything.',
       ] },
-      { type: 'p', text: 'A bug in a monitoring service is not the same as a stolen password. But identity is the front door to everything else in a Microsoft shop, and the people who hold its keys are now easier to find. The sensible response is not panic. It is to assume the next \u201curgent message from Microsoft\u201d your admins receive might be a test, and make sure their sign-ins can survive it.' },
+      { type: 'p', text: [
+        'A bug in a monitoring service is not the same as a stolen password. But identity is the front door to everything else in a Microsoft shop, and the people who hold its keys are now easier to find. The sensible response is not panic. It is to assume the next \u201curgent message from Microsoft\u201d your admins receive might be a test, and make sure their sign-ins can survive it. For the patterns those messages follow, see ',
+        { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'how to spot a phish before you click' },
+        ' and ',
+        { href: '/article/social-engineering-the-call-the-text-the-urgent-wire-request/', text: 'Social Engineering: The Call, the Text, the \u2018Urgent\u2019 Wire Request' },
+        '.',
+      ] },
       { type: 'h2', text: 'Sources' },
       { type: 'list', items: [
         [{ href: 'https://www.bleepingcomputer.com/news/security/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/', text: 'BleepingComputer: Microsoft Entra Connect Health flaw exploited to steal tenant data (Nov. 21, 2026)' }],
@@ -858,6 +921,7 @@ export const ARTICLES = [
   {
     slug: '1password-github-account-breach-customer-data-november-2026',
     title: '1Password Says a Hacked Employee GitHub Account Led to Stolen Customer Account Data',
+    seoTitle: '1Password GitHub Account Breach, 2026',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -892,6 +956,7 @@ export const ARTICLES = [
     date: '2026-11-27',
     readTime: 6,
     dek: 'An attacker got into a 1Password employee\u2019s corporate GitHub account, pushed malicious code to the company\u2019s backend and walked off with names, email addresses and other account records for an undisclosed number of customers. 1Password says vaults were never reachable. Here is what is confirmed, what is not, and what to do.',
+    seoDescription: '1Password said a GitHub account was breached in November 2026. What customer data was involved, what was not, and what users should do.',
     tags: ['data breach', '1password', 'password manager', 'github', 'source code', 'ci/cd', 'phishing', 'incident'],
     body: [
       { type: 'p', text: 'On Wednesday, Nov. 25, 1Password disclosed that an attacker had broken into some of its backend systems and copied account information belonging to a subset of its customers, including the names and email addresses they use to sign in. The way in, the company says, was an employee\u2019s corporate GitHub account.' },
@@ -950,7 +1015,9 @@ export const ARTICLES = [
         { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'How to Spot a Phish Before You Click' },
         '. If you are weighing password managers in general, our ',
         { href: '/article/password-managers-compared-2026/', text: 'password manager comparison' },
-        ' covers how the major options handle encryption and audits.',
+        ' covers how the major options handle encryption and audits. To shrink what people-search sites still sell about you, see our guide to ',
+        { href: '/article/data-removal-services-guide-2026/', text: 'data removal services' },
+        '.',
       ] },
       { type: 'h2', text: 'Sources' },
       { type: 'list', items: [
@@ -966,6 +1033,7 @@ export const ARTICLES = [
   {
     slug: 'air-force-cloud-one-breach-november-2026',
     title: 'Hackers Reportedly Breached the Air Force\u2019s Cloud One Platform. The Pentagon Isn\u2019t Confirming It.',
+    seoTitle: 'Air Force Cloud One Breach, November 2026',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -1001,6 +1069,7 @@ export const ARTICLES = [
     date: '2026-11-28',
     readTime: 6,
     dek: 'Reuters, NBC News and Federal News Network say hackers got into Cloud One, the cloud platform behind Air Force personnel, pay, logistics and some combat support systems. The Air Force and the Pentagon have not confirmed it. Here is what is reported, what is unknown, and what service members and contractors should do now.',
+    seoDescription: 'What has been reported about a November 2026 breach involving the Air Force Cloud One environment, what is confirmed, and what is not.',
     tags: ['data breach', 'air force', 'cloud one', 'department of defense', 'military', 'cloud security', 'government', 'phishing', 'incident'],
     body: [
       { type: 'p', text: [
@@ -1085,6 +1154,7 @@ export const ARTICLES = [
   {
     slug: 'runescape-jagex-data-breach-november-2026',
     title: 'RuneScape Maker Jagex Says Hackers May Have Accessed Player Emails and Hashed Passwords. Here Is What Players Should Do.',
+    seoTitle: 'RuneScape and Jagex Data Breach, 2026',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -1123,6 +1193,7 @@ export const ARTICLES = [
     date: '2026-11-30',
     readTime: 5,
     dek: 'Jagex, the studio behind RuneScape and Old School RuneScape, took its login servers offline on Saturday after detecting unauthorized access. It says player email addresses, hashed passwords and authenticator token information may have been accessed, and it wants players to change their passwords. Here is what is confirmed, what is not, and what to do now.',
+    seoDescription: 'Jagex said RuneScape player data was taken in a November 2026 breach. What was exposed, what was not, and what players should do.',
     tags: ['data breach', 'jagex', 'runescape', 'old school runescape', 'gaming', 'passwords', 'mfa', 'phishing', 'incident'],
     body: [
       { type: 'p', text: [
@@ -1190,6 +1261,8 @@ export const ARTICLES = [
         { href: '/article/password-managers-compared-2026/', text: 'Password Managers, Compared Without the Hype' },
         '. For spotting the messages this breach invites, see ',
         { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'How to Spot a Phish Before You Click' },
+        '. To shrink what people-search sites still sell about you, see our guide to ',
+        { href: '/article/data-removal-services-guide-2026/', text: 'data removal services' },
         '. We will update this story as Jagex shares more.',
       ] },
       { type: 'h2', text: 'Sources' },
@@ -1206,6 +1279,7 @@ export const ARTICLES = [
   {
     slug: 'college-board-data-breach-css-profile-november-2026',
     title: 'College Board Says Hackers Got Into Its Account and Financial Aid Systems. Here Is What Families Should Do.',
+    seoTitle: 'College Board CSS Profile Data Breach',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -1245,6 +1319,7 @@ export const ARTICLES = [
     date: '2026-11-29',
     readTime: 6,
     dek: 'College Board, which runs the SAT, AP exams and the CSS Profile financial aid form, says attackers reached the systems used to create accounts and file CSS Profile applications, saw basic account details for some users and reset some passwords. CSS Profile is offline in the middle of aid season. Here is what is confirmed, what is not, and what students, parents and counselors should do now.',
+    seoDescription: 'College Board reported a breach involving its CSS Profile application. What student data was involved, and what families should do next.',
     tags: ['data breach', 'college board', 'css profile', 'sat', 'financial aid', 'students', 'education', 'ai', 'passwords', 'phishing', 'incident'],
     body: [
       { type: 'p', text: [
@@ -1319,6 +1394,8 @@ export const ARTICLES = [
       { type: 'p', text: [
         'For a refresher on spotting the kind of message this story invites, see ',
         { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'How to Spot a Phish Before You Click' },
+        '. To shrink what people-search sites still sell about you, see our guide to ',
+        { href: '/article/data-removal-services-guide-2026/', text: 'data removal services' },
         '. We will update this story as College Board says more.',
       ] },
       { type: 'h2', text: 'Sources' },
@@ -1334,6 +1411,7 @@ export const ARTICLES = [
   {
     slug: 'canada-government-ai-enabled-cyber-intrusion-nexcol-december-2026',
     title: 'Canada Says Hackers Using AI-Enabled Tools Got Into Federal Networks. Some Government Web Pages May Go Offline.',
+    seoTitle: 'Canada Government Cyber Intrusion, 2026',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -1372,6 +1450,7 @@ export const ARTICLES = [
     date: '2026-12-01',
     readTime: 6,
     dek: 'The Government of Canada says it found unauthorized activity in its networks over the past several weeks that appears to be the work of hackers using AI-enabled tools. The first system named is the export permit platform NEXCOL, which was breached, taken offline and restored. More pages may go dark as patches roll out. Here is what is confirmed, what is not, and what to do.',
+    seoDescription: 'What is known about a reported AI-enabled cyber intrusion affecting the Canadian government in December 2026, and what officials have confirmed.',
     tags: ['canada', 'government', 'nexcol', 'global affairs canada', 'export controls', 'ai', 'cyber attack', 'phishing', 'incident'],
     body: [
       { type: 'p', text: [
@@ -1465,6 +1544,7 @@ export const ARTICLES = [
   {
     slug: 'lifestance-health-data-leak-ransomware-claim-december-2026',
     title: 'LifeStance Confirms a Breach After a Ransomware Gang Says It Leaked Records on 2 Million Patients and Emailed Them the Link. Here Is What Patients Should Do.',
+    seoTitle: 'LifeStance Health Data Leak, December 2026',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -1506,6 +1586,7 @@ export const ARTICLES = [
     date: '2026-12-02',
     readTime: 6,
     dek: 'A ransomware gang called Redwire says it has published 2.5 GB of data taken from LifeStance Health, one of the largest outpatient mental health providers in the U.S., including records on about 2.1 million patients, and then emailed patients a link to their own data. LifeStance has confirmed a breach through an external vendor. It says names, phone numbers, email addresses and other limited data were affected, and that it has no indication Social Security numbers, insurance policy numbers, financial information or electronic health records were accessed. The 2.1 million figure remains the gang\u2019s claim. Here is what is confirmed, what is only claimed, and what patients should do.',
+    seoDescription: 'LifeStance Health said patient data was involved in a December 2026 incident, and a ransomware group later claimed it. What is confirmed and what to do.',
     tags: ['data breach', 'lifestance health', 'mental health', 'healthcare', 'ransomware', 'redwire', 'extortion', 'phishing', 'hipaa', 'michigan', 'incident'],
     body: [
       { type: 'p', text: [
@@ -1595,6 +1676,8 @@ export const ARTICLES = [
         { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'How to Spot a Phish Before You Click' },
         ' and ',
         { href: '/article/ransomware-how-it-gets-in-and-how-to-stay-recoverable/', text: 'Ransomware: How It Gets In and How to Stay Recoverable' },
+        '. To shrink what people-search sites still sell about you, see our guide to ',
+        { href: '/article/data-removal-services-guide-2026/', text: 'data removal services' },
         '. We will update this story as LifeStance says more.',
       ] },
       { type: 'h2', text: 'Sources' },
@@ -1617,6 +1700,7 @@ export const ARTICLES = [
   {
     slug: 'bleuprint-the-metro-detroit-tool-for-getting-found-and-chosen',
     title: 'Bleuprint: The Metro Detroit Tool for Getting Found and Chosen',
+    seoTitle: 'Bleuprint: Metro Detroit Marketing Tool',
     section: 'tools',
     category: 'Tools',
     placeholder: false,
@@ -1626,6 +1710,7 @@ export const ARTICLES = [
     date: '2026-11-21',
     readTime: 7,
     dek: 'Kalena Waters-Gardner built Bleuprint to help Metro Detroit small business owners get found and chosen, starting with a free 15-minute social media audit. Here is what she offers.',
+    seoDescription: 'What Bleuprint is, who it is for in Metro Detroit, and how the local marketing tool is meant to help small businesses get found and chosen.',
     tags: ['bleuprint', 'small business', 'metro detroit', 'tools', 'marketing'],
     body: [
       { type: 'p', text: [
@@ -1702,6 +1787,7 @@ export const ARTICLES = [
   {
     slug: 'email-aliases-guide-2026',
     title: 'Email Aliases, Explained: Give Every Site Its Own Address and Switch Off the One That Leaks',
+    seoTitle: 'How to Set Up Email Aliases',
     section: 'tools',
     category: 'Tools',
     placeholder: false,
@@ -1711,6 +1797,7 @@ export const ARTICLES = [
     date: '2026-11-30',
     readTime: 8,
     dek: 'Four of the breaches we covered in November exposed email addresses. An alias will not stop the next breach, but it can make the leaked address worthless. How aliases work, five ways to get them, and where they fall short.',
+    seoDescription: 'How email aliases hide your real address, and how Proton Pass, SimpleLogin, Apple Hide My Email and other options compare for everyday use.',
     tags: ['email aliases', 'privacy', 'tools', 'phishing', 'proton pass', 'simplelogin', 'hide my email'],
     body: [
       { type: 'disclosure', text: 'OFFLINE THEORY may earn a commission if you buy through links in this article. It doesn’t affect our recommendations.' },
@@ -1832,6 +1919,7 @@ export const ARTICLES = [
   {
     slug: 'data-removal-services-guide-2026',
     title: 'Data Removal Services, Explained: What Incogni, DeleteMe and Optery Can Take Down, and What They Can’t',
+    seoTitle: 'Data Removal Services Compared, 2026',
     section: 'tools',
     category: 'Tools',
     placeholder: false,
@@ -1843,6 +1931,7 @@ export const ARTICLES = [
     date: '2026-12-03',
     readTime: 10,
     dek: 'People-search sites sell your address, phone number and relatives’ names to anyone who pays. Removal services will ask them to stop, for a fee. What independent testing found, what four services cost, what none of them can touch, and how to do most of it yourself for free.',
+    seoDescription: 'What Incogni, DeleteMe, Optery and EasyOptOuts can take down from people-search sites, what they cannot, and how to do much of the work yourself.',
     tags: ['data brokers', 'people search', 'data removal', 'privacy', 'tools', 'incogni', 'deleteme', 'optery'],
     body: [
       { type: 'disclosure', text: 'OFFLINE THEORY may earn a commission if you subscribe to Proton Pass through a link in this article. We earn nothing from Incogni, DeleteMe, Optery or EasyOptOuts. It doesn’t affect our recommendations.' },
@@ -1912,14 +2001,17 @@ export const ARTICLES = [
   {
     slug: 'ransomware-groups-shift-to-data-extortion',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'Ransomware Groups Shift to Pure Data Extortion',
+    seoTitle: 'Ransomware Groups Shift to Data Extortion',
     section: 'news',
     category: 'Threats',
     author: 'Theo Barrow',
     date: '2026-10-28',
     readTime: 5,
     dek: 'Fewer encrypted servers, more stolen archives: why criminal crews are skipping the encryption step entirely.',
+    seoDescription: 'Why some ransomware groups now steal data and threaten to leak it, even when they never encrypt a file, and what that change means.',
     tags: ['ransomware', 'extortion', 'threats'],
     body: [
       { type: 'p', text: 'Encryption was always the noisy part of ransomware. It triggered alarms, broke systems and invited law enforcement attention. Increasingly, groups are skipping it, stealing data quietly and negotiating over the threat of publication alone.' },
@@ -1929,14 +2021,17 @@ export const ARTICLES = [
   {
     slug: 'passkeys-reach-the-mainstream',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'Passkeys Quietly Reach the Mainstream',
+    seoTitle: 'Passkeys Reach the Mainstream',
     section: 'news',
     category: 'Identity',
     author: 'Ines Okafor',
     date: '2026-10-19',
     readTime: 4,
     dek: 'Major platforms now default to passkeys for new accounts. Passwords are not gone, but they are finally optional.',
+    seoDescription: 'Passkeys are showing up in everyday accounts. What they replace, where they already work, and what still depends on a password.',
     tags: ['passkeys', 'identity', 'authentication', 'webauthn'],
     body: [
       { type: 'p', text: 'Passkeys replace a shared secret with a key pair bound to a specific site. There is nothing to phish because there is nothing to type. This autumn, several of the largest consumer platforms made them the default sign-in for new accounts.' },
@@ -1946,14 +2041,17 @@ export const ARTICLES = [
   {
     slug: 'regulators-target-data-brokers',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'Regulators Turn Their Attention to Data Brokers',
+    seoTitle: 'Regulators Target Data Brokers',
     section: 'news',
     category: 'Policy',
     author: 'Mara Ellison',
     date: '2026-10-07',
     readTime: 6,
     dek: 'New rules would require brokers to register, disclose their sources and honour deletion requests within thirty days.',
+    seoDescription: 'How regulators are starting to treat data-broker and people-search businesses, and what that could change for personal information sold online.',
     tags: ['policy', 'data brokers', 'privacy', 'regulation'],
     body: [
       { type: 'p', text: 'Data brokers sit in the least visible corner of the information economy, buying and selling location trails and purchase histories assembled from apps and loyalty programmes. A proposed set of rules would, for the first time, require them to say where their data comes from.' },
@@ -1962,14 +2060,17 @@ export const ARTICLES = [
   {
     slug: 'threat-modeling-for-normal-people',
     hideFromSection: true,
+    noindex: true,
       placeholder: false,
     title: 'Threat Modeling for Normal People',
+    seoTitle: 'Threat Modeling for Normal People',
     section: 'analysis',
     category: 'Commentary',
     author: 'Theo Barrow',
     date: '2026-09-22',
     readTime: 13,
     dek: 'Security advice fails when it ignores who you are. Four questions that make every other decision easier.',
+    seoDescription: 'A plain way to decide which security steps actually matter for you, without treating every risk as equally urgent.',
     tags: ['threat modeling', 'personal security', 'commentary'],
     body: [
       { type: 'p', text: 'Threat modeling sounds like something done in a conference room with a whiteboard. In practice it is four plain questions: what do I have, who might want it, how bad would losing it be, and how much effort am I willing to spend protecting it?' },
@@ -1981,13 +2082,16 @@ export const ARTICLES = [
     slug: 'review-hardware-security-keys-2026',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'Review: Hardware Security Keys in 2026',
+    seoTitle: 'Hardware Security Keys, Reviewed 2026',
     section: 'tools',
     category: 'Review',
     author: 'Ines Okafor',
     date: '2026-09-30',
     readTime: 7,
     dek: 'We carried five FIDO2 keys for a month. The best one is the one you will actually keep on your keyring.',
+    seoDescription: 'What hardware security keys do that an authenticator app cannot, and how to choose one for the accounts you already have.',
     tags: ['hardware keys', 'fido2', 'review', 'authentication'],
     body: [
       { type: 'p', text: 'Hardware keys remain the strongest protection most people can add to an account. The differences between them are smaller than marketing suggests: connector type, durability and whether they store passkeys on the device.' },
@@ -1998,13 +2102,16 @@ export const ARTICLES = [
     slug: 'a-minimal-privacy-browser-setup',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'A Minimal Privacy Browser Setup',
+    seoTitle: 'A Minimal Privacy Browser Setup',
     section: 'tools',
     category: 'Recommendations',
     author: 'Theo Barrow',
     date: '2026-08-18',
     readTime: 5,
     dek: 'Three settings and one extension that do more than a dozen add-ons ever will.',
+    seoDescription: 'A simple browser setup that cuts tracking without turning everyday browsing into a project.',
     tags: ['browser', 'privacy', 'extensions', 'tools'],
     body: [
       { type: 'p', text: 'Every extension you install is code with access to your browsing. The best privacy setup is short: block third-party cookies, enable HTTPS-only mode, use a reputable content blocker, and stop there.' },
@@ -2014,13 +2121,16 @@ export const ARTICLES = [
     slug: 'how-to-audit-your-accounts-in-an-afternoon',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'How to Audit Your Accounts in an Afternoon',
+    seoTitle: 'How to Audit Your Accounts in an Afternoon',
     section: 'guides',
     category: 'Tutorial',
     author: 'Mara Ellison',
     date: '2026-10-12',
     readTime: 15,
     dek: 'A step-by-step walkthrough for finding forgotten accounts, rotating weak passwords and turning on two-factor where it counts.',
+    seoDescription: 'A short checklist for reviewing the accounts you already have: old logins, recovery options, and the access you no longer need.',
     tags: ['tutorial', 'accounts', 'passwords', '2fa'],
     body: [
       { type: 'p', text: 'Set aside three hours, a cup of something warm and your password manager. By the end you will know where your important accounts are and how they are protected.' },
@@ -2034,13 +2144,16 @@ export const ARTICLES = [
     slug: 'encrypting-your-backups',
       placeholder: false,
     hideFromSection: true,
+    noindex: true,
     title: 'Encrypting Your Backups, Properly',
+    seoTitle: 'Encrypting Your Backups',
     section: 'guides',
     category: 'Tutorial',
     author: 'Theo Barrow',
     date: '2026-07-27',
     readTime: 11,
     dek: 'Backups are only half a plan if anyone who finds the drive can read them.',
+    seoDescription: 'Why a backup is not a backup if anyone with the file can read it, and how to encrypt copies you actually store.',
     tags: ['backups', 'encryption', 'tutorial'],
     body: [
       { type: 'p', text: 'A backup protects you from loss. An encrypted backup also protects you from theft. The extra step costs a few minutes and one password you must not forget.' },
@@ -2050,6 +2163,7 @@ export const ARTICLES = [
   {
     slug: 'how-to-spot-a-phish-before-you-click',
     title: 'How to Spot a Phish Before You Click',
+    seoTitle: 'How to Spot a Phish Before You Click',
     section: 'guides',
     category: 'Awareness',
     placeholder: false,
@@ -2059,6 +2173,7 @@ export const ARTICLES = [
     date: '2026-11-21',
     readTime: 5,
     dek: 'Phishing is the most reported cybercrime in the FBI\u2019s latest annual numbers. Here are the signs to look for in email and text, what to do when something feels off, what to do if you already clicked, and the setting that protects you when you miss one.',
+    seoDescription: 'How to recognize phishing emails, texts and QR codes, and what to do if you already clicked, without the usual scare tactics.',
     tags: ['phishing', 'smishing', 'vishing', 'awareness', 'training', 'mfa', 'email security'],
     body: [
       { type: 'p', text: 'Phishing is when someone pretends to be a person or company you trust so you will click a link, open an attachment or hand over information. CISA, the U.S. Cybersecurity and Infrastructure Security Agency, says the bait usually arrives as an email, a text, a direct message on social media or a phone call, and is designed to look like it came from someone you would answer.' },
@@ -2122,6 +2237,7 @@ export const ARTICLES = [
   {
     slug: 'social-engineering-the-call-the-text-the-urgent-wire-request',
     title: 'Social Engineering: The Call, the Text, the \u2018Urgent\u2019 Wire Request',
+    seoTitle: 'Social Engineering: Calls, Texts, Wires',
     section: 'guides',
     category: 'Awareness',
     placeholder: false,
@@ -2131,6 +2247,7 @@ export const ARTICLES = [
     date: '2026-11-21',
     readTime: 5,
     dek: 'Attackers do not always break in. Often they ask, politely and urgently, and someone says yes. How business email compromise, fake help-desk calls and AI voice scams work, and the habit that stops most of them: check another way.',
+    seoDescription: 'How social engineering works on a call, in a text, or as an urgent wire request, and the habits that stop you from going along with it.',
     tags: ['social engineering', 'business email compromise', 'vishing', 'smishing', 'help desk', 'awareness', 'training'],
     body: [
       { type: 'p', text: 'CISA defines a social engineering attack as one where the attacker uses human interaction, meaning social skills, to get or compromise information about an organization or its systems. The attacker may seem respectable. They might claim to be a new employee, a repair person or a researcher, and even offer credentials to back it up. If one person will not give them enough, they ask someone else and use what the first person said to sound more believable.' },
@@ -2186,6 +2303,7 @@ export const ARTICLES = [
   {
     slug: 'ransomware-how-it-gets-in-and-how-to-stay-recoverable',
     title: 'Ransomware: How It Gets In and How to Stay Recoverable',
+    seoTitle: 'How Ransomware Gets In, and Recovery',
     section: 'guides',
     category: 'Awareness',
     placeholder: false,
@@ -2195,6 +2313,7 @@ export const ARTICLES = [
     date: '2026-11-21',
     readTime: 4,
     dek: 'Ransomware rarely comes out of nowhere. It gets in through a phishing email, a stolen password or a system that never got patched. How it gets in, what the FBI and CISA say to do first, and how to make sure you can recover without paying.',
+    seoDescription: 'How ransomware usually gets into a network, what to do if it does, and the backups and habits that make recovery possible without paying.',
     tags: ['ransomware', 'patching', 'vulnerability management', 'backups', 'incident response', 'awareness', 'training'],
     body: [
       { type: 'p', text: 'NIST defines ransomware as an attack where criminals encrypt an organization\u2019s data and demand payment to restore access. Many now steal the data first and demand a second payment not to publish it. CISA notes that attackers often exfiltrate data and threaten to release it before ransoming the network, to pile on pressure.' },
@@ -2262,6 +2381,7 @@ export const ARTICLES = [
   {
     slug: 'security-briefs-ep-001-phishing-the-hook-that-steals-your-data',
     title: 'The Hook That Steals Your Data',
+    seoTitle: 'Phishing: The Hook That Steals Your Data',
     section: 'guides',
     // Also listed in the Cybersecurity Awareness & Training section (see articlesInSection).
     alsoIn: ['awareness-training'],
@@ -2279,6 +2399,7 @@ export const ARTICLES = [
     date: '2026-11-22',
     readTime: 2,
     dek: 'The first Offline Theory Security Brief: a 90-second investigative short on phishing, how one convincing message turns into a stolen account, the four warning signs to watch for, and what to do instead of clicking.',
+    seoDescription: 'Offline Theory Security Briefs, Episode 001: how a convincing message steals logins, the warning signs to watch for, and how not to take the bait.',
     tags: ['security briefs', 'phishing', 'video', 'awareness', 'training', 'credential theft', 'mfa'],
     body: [
       { type: 'quote', text: 'You don\u2019t have to be hacked to lose control of your account. Sometimes, all it takes is one convincing message.' },
@@ -2299,7 +2420,7 @@ export const ARTICLES = [
         'Use multifactor authentication, so a stolen password alone is not enough.',
         'Report suspicious messages to your IT or security team.',
       ] },
-      { type: 'p', text: ['For the longer version, with texts, calls, QR codes and what to do if you already clicked, read ', { text: 'How to Spot a Phish Before You Click', href: '/article/how-to-spot-a-phish-before-you-click' }, '.'] },
+      { type: 'p', text: ['For the longer version, with texts, calls, QR codes and what to do if you already clicked, read ', { text: 'How to Spot a Phish Before You Click', href: '/article/how-to-spot-a-phish-before-you-click/' }, '.'] },
       { type: 'quote', text: 'Stay offline. Stay informed.' },
       { type: 'downloads', label: 'Downloads', items: [
         { text: 'Vertical cut for Reels and TikTok (1080 \u00d7 1920, captions burned in, MP4)', href: 'media/security-briefs/ep001/ep001-the-hook-that-steals-your-data-vertical.mp4' },
@@ -2311,6 +2432,7 @@ export const ARTICLES = [
   {
     slug: 'security-briefs-ep-002-the-voice-on-the-other-end',
     title: 'The Voice on the Other End',
+    seoTitle: 'AI Voice Cloning and Fake IT Support',
     section: 'guides',
     // Also listed in the Cybersecurity Awareness & Training section (see articlesInSection).
     alsoIn: ['awareness-training'],
@@ -2352,6 +2474,7 @@ export const ARTICLES = [
     date: '2026-11-28',
     readTime: 3,
     dek: 'Offline Theory Security Briefs, Episode 002: how attackers use phone calls, fake IT support and AI voice cloning to get past people instead of systems, the red flags to listen for, and how to verify before you act.',
+    seoDescription: 'Offline Theory Security Briefs, Episode 002: how a voice on the phone can impersonate IT support, and how to verify the call another way.',
     tags: ['security briefs', 'social engineering', 'vishing', 'ai voice cloning', 'video', 'awareness', 'training', 'mfa'],
     body: [
       { type: 'quote', text: 'A convincing voice is not proof of identity.' },
@@ -2372,7 +2495,7 @@ export const ARTICLES = [
         'Follow your organization\u2019s verification procedures.',
         'Report suspicious calls to your IT or security team.',
       ] },
-      { type: 'p', text: ['For more on pretexting, urgent wire requests and fake texts, read ', { text: 'Social Engineering: The Call, the Text, the Urgent Wire Request', href: '/article/social-engineering-the-call-the-text-the-urgent-wire-request' }, '.'] },
+      { type: 'p', text: ['For more on pretexting, urgent wire requests and fake texts, read ', { text: 'Social Engineering: The Call, the Text, the Urgent Wire Request', href: '/article/social-engineering-the-call-the-text-the-urgent-wire-request/' }, '.'] },
       { type: 'h2', text: 'Transcript' },
       { type: 'p', text: 'Your phone rings. The person on the other end sounds confident. They know your name. They know where you work. And they say there\u2019s a problem that needs your attention immediately. They claim to be from IT. They need your password. Your verification code. Or access to your computer. Would you know something was wrong?' },
       { type: 'p', text: 'This is social engineering. Instead of breaking through a technical security system, attackers target the person behind it. They create urgency. They impersonate trusted employees. They pretend to be technical support, executives, vendors, or even someone you know. The goal is simple: get you to do something you normally wouldn\u2019t.' },
@@ -2391,6 +2514,7 @@ export const ARTICLES = [
   {
     slug: 'accenture-foxconn-ransomware-claims-december-2026',
     title: 'Accenture and Foxconn Confirm Security Incidents After Ransomware Gangs Claim Stolen Data. Here Is What Employees, Clients and Suppliers Should Do.',
+    seoTitle: 'Accenture and Foxconn Ransomware Claims',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -2427,6 +2551,7 @@ export const ARTICLES = [
     date: '2026-12-03',
     readTime: 6,
     dek: 'Foxconn, the world\u2019s largest contract electronics maker, told regulators on Wednesday that certain Group systems were hit by a cyberattack, after the WhiteArmor gang claimed 55 GB of data and a $15 million ransom. Accenture says it is investigating claims by INC Ransom and that the matter is limited to a single environment. Neither has confirmed data theft. Here is what is confirmed, what is only claimed, and what to do.',
+    seoDescription: 'What a ransomware group has claimed about Accenture and Foxconn in December 2026, what the companies have said, and what remains unconfirmed.',
     tags: ['data breach', 'accenture', 'foxconn', 'hon hai', 'ransomware', 'whitearmor', 'inc ransom', 'extortion', 'supply chain', 'phishing', 'incident'],
     body: [
       { type: 'p', text: [
@@ -2511,6 +2636,8 @@ export const ARTICLES = [
       { type: 'p', text: [
         'For spotting the messages these incidents invite, see ',
         { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'How to Spot a Phish Before You Click' },
+        '. For how ransomware usually gets in, see ',
+        { href: '/article/ransomware-how-it-gets-in-and-how-to-stay-recoverable/', text: 'Ransomware: How It Gets In, and How to Stay Recoverable' },
         '. We will update this story if either company says more or if the gangs publish anything.',
       ] },
       { type: 'h2', text: 'Sources' },
@@ -2528,6 +2655,7 @@ export const ARTICLES = [
   {
     slug: 'doordash-ai-assisted-data-breach-december-2026',
     title: 'DoorDash Says Attackers Used Automated AI Tools to Reach User Contact Data. Here Is What Customers and Dashers Should Do.',
+    seoTitle: 'DoorDash Data Breach, December 2026',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -2568,6 +2696,7 @@ export const ARTICLES = [
     date: '2026-12-04',
     readTime: 6,
     dek: 'DoorDash told users on Thursday that in November it discovered unauthorized actors had used automated AI tools to reach information about its users, mostly names, emails, phone numbers and delivery addresses. It says no passwords, full bank details or payment card information were accessed, but has not said how many people were affected or who was behind it. Here is what is confirmed, what is still unknown, and what to do.',
+    seoDescription: 'DoorDash said attackers used automated AI tools to reach user contact data. What was accessed, what was not, and what customers and Dashers should do.',
     tags: ['data breach', 'doordash', 'ai', 'automated attack', 'dashers', 'phishing', 'personal data', 'incident'],
     body: [
       { type: 'p', text: [
@@ -2640,6 +2769,8 @@ export const ARTICLES = [
         { href: '/article/password-managers-compared-2026/', text: 'Password Managers, Compared Without the Hype' },
         '. For spotting the messages this breach invites, see ',
         { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'How to Spot a Phish Before You Click' },
+        '. To shrink what people-search sites still sell about you, see our guide to ',
+        { href: '/article/data-removal-services-guide-2026/', text: 'data removal services' },
         '. We will update this story as DoorDash shares more.',
       ] },
       { type: 'h2', text: 'Sources' },
@@ -2654,6 +2785,7 @@ export const ARTICLES = [
   {
     slug: 'woolworths-data-breach-december-2026',
     title: 'Woolworths Says Cybercriminals Got Into a Database of 14 Million Customer Records. Here Is What to Do.',
+    seoTitle: 'Woolworths Data Breach, December 2026',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -2694,6 +2826,7 @@ export const ARTICLES = [
     date: '2026-12-05',
     readTime: 6,
     dek: 'Australia\u2019s biggest grocer says cybercriminals got into the customer database behind its Everyday Rewards program, a database of about 14 million Australian records. Names, birth dates, addresses, emails, phone numbers and loyalty card numbers were taken. Cards, bank details and passwords were not. Here is what is confirmed, what is not, and what to do.',
+    seoDescription: 'Woolworths said cybercriminals got into a customer database of about 14 million records. What data was taken, what was not, and what customers should do.',
     tags: ['data breach', 'woolworths', 'everyday rewards', 'australia', 'loyalty program', 'phishing', 'scams', 'personal data', 'incident'],
     body: [
       { type: 'p', text: [
@@ -2766,6 +2899,8 @@ export const ARTICLES = [
         { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'How to Spot a Phish Before You Click' },
         ' and ',
         { href: '/article/social-engineering-the-call-the-text-the-urgent-wire-request/', text: 'Social Engineering: The Call, the Text, the \u2018Urgent\u2019 Wire Request' },
+        '. To shrink what people-search sites still sell about you, see our guide to ',
+        { href: '/article/data-removal-services-guide-2026/', text: 'data removal services' },
         '. We will update this story as Woolworths shares more.',
       ] },
       { type: 'h2', text: 'Sources' },
@@ -2782,6 +2917,7 @@ export const ARTICLES = [
   {
     slug: 'lg-energy-solution-cyberattack-december-2026',
     title: 'LG Energy Solution Shuts Down Its Systems Worldwide After a Cyberattack',
+    seoTitle: 'LG Energy Solution Cyberattack, 2026',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -2821,6 +2957,7 @@ export const ARTICLES = [
     date: '2026-12-06',
     readTime: 6,
     dek: 'One of the world\u2019s largest battery makers says it found an external cyberattack and shut down its systems in Korea and overseas to stop it spreading. Industry sources suspect ransomware. The company has not said what was taken or whether its plants, including the ones in Michigan, are affected. Here is what is confirmed, what is not, and what to do.',
+    seoDescription: 'LG Energy Solution shut down systems worldwide after a cyberattack. What the company has confirmed, what remains unknown, and why it matters in Michigan.',
     tags: ['cyberattack', 'ransomware', 'lg energy solution', 'ev batteries', 'manufacturing', 'south korea', 'michigan', 'phishing', 'incident'],
     body: [
       { type: 'p', text: [
@@ -2916,6 +3053,7 @@ export const ARTICLES = [
   {
     slug: 'security-briefs-ep-003-one-password-everything',
     title: 'One Password. Everything.',
+    seoTitle: 'Password Reuse: One Password, Everything',
     section: 'guides',
     // Also listed in the Cybersecurity Awareness & Training section (see articlesInSection).
     alsoIn: ['awareness-training'],
@@ -2959,6 +3097,7 @@ export const ARTICLES = [
     date: '2026-12-06',
     readTime: 2,
     dek: 'Offline Theory Security Briefs, Season 01 \u2014 The Human Element, Episode 003: why reusing one password turns a single breach into many, how credential stuffing works, and how unique passwords, a password manager and MFA keep a leak from spreading.',
+    seoDescription: 'Security Briefs, Episode 003: why reusing one password turns a single breach into many, and how a password manager and MFA stop it from spreading.',
     tags: ['security briefs', 'password reuse', 'credential stuffing', 'password manager', 'mfa', 'video', 'awareness', 'training'],
     body: [
       { type: 'quote', text: 'One password should open one door.' },
@@ -2983,7 +3122,11 @@ export const ARTICLES = [
       { type: 'p', text: 'Companies are breached every year. Usernames, email addresses and passwords are copied, packaged and sold. Your record may already be on a list you will never see.' },
       { type: 'p', text: 'Attackers don\u2019t guess. They automate. Leaked credentials are tried against thousands of sites at once. This is credential stuffing. If a password works in one place, it is tried everywhere.' },
       { type: 'p', text: 'One breach becomes many. Your email unlocks your password resets. Your resets unlock everything else. Nothing was hacked twice. The same key simply fit.' },
-      { type: 'p', text: 'The fix is quiet and simple. Give every account its own key. Long, unique passwords, generated and stored by a password manager, so you only remember one. Then add a second lock. Turn on multi-factor authentication. Where you can, use a physical security key. A stolen password alone should never be enough.' },
+      { type: 'p', text: [
+        'The fix is quiet and simple. Give every account its own key. Long, unique passwords, generated and stored by a ',
+        { href: '/article/password-managers-compared-2026/', text: 'password manager' },
+        ', so you only remember one. Then add a second lock. Turn on multi-factor authentication. Where you can, use a physical security key. A stolen password alone should never be enough.',
+      ] },
       { type: 'p', text: 'One password should open one door. Stay offline. Stay informed.' },
       { type: 'quote', text: 'Stay offline. Stay informed.' },
       { type: 'downloads', label: 'Downloads', items: [
@@ -3002,12 +3145,24 @@ export const journalIssues = () => ARTICLES.filter((a) => a.journal)
 // first, so a new piece always takes slot 1 and the oldest drops off. Hidden
 // articles never appear here. Both homepage lists stay at 4.
 export const LATEST_COUNT = 4
-export const latestArticles = (count = LATEST_COUNT) =>
-  ARTICLES.filter((a) => !a.hideFromSection)
+export const latestArticles = (count = LATEST_COUNT) => {
+  const listed = ARTICLES
     .map((a, i) => ({ a, i }))
-  .sort((x, y) => y.a.date.localeCompare(x.a.date) || y.i - x.i)
-    .slice(0, count)
-    .map(({ a }) => a)
+    .filter(({ a }) => !a.hideFromSection)
+  const featured = listed.filter(({ a }) => a.featureOnHome)
+  const rest = listed
+    .filter(({ a }) => !a.featureOnHome)
+    .sort((x, y) => y.a.date.localeCompare(x.a.date) || y.i - x.i)
+  const seen = new Set()
+  const picked = []
+  for (const item of [...featured, ...rest]) {
+    if (seen.has(item.a.slug)) continue
+    seen.add(item.a.slug)
+    picked.push(item.a)
+    if (picked.length === count) break
+  }
+  return picked
+}
 // hideFromSection: the article keeps its URL and stays in search, but is left out of
 // section lists, the homepage and "Continue reading".
 export const listedArticles = () => ARTICLES.filter((a) => !a.hideFromSection)
