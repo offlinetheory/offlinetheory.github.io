@@ -122,6 +122,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of a Woolworths supermarket in Queanbeyan, Australia, its tiled facade and Woolworths sign set against a white sky, with WOOLWORTHS in huge serif type across the bottom and the line \'Customer database, 14 million records, Dec 4, 2026.\'',
   },
+  lgEnergySolution: {
+    filePrefix: 'cover-lg-energy-solution-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of an LG-branded lithium-ion phone battery, labeled Li-ion Battery 2460 mAh, cut out on a white background, with LG ENERGY SOLUTION in huge serif type across the bottom and the line \'Cyberattack confirmed, IT systems shut down, Dec 2026.\'',
+  },
   airForceCloudOne: {
     filePrefix: 'cover-air-force-cloud-one-1536',
     width: 1536,
