@@ -76,9 +76,9 @@ export const SEO_COVERS = {
   dataRemoval: {
     filePrefix: 'cover-data-removal-1536',
     width: 1536,
-    height: 864,
+    height: 1024,
     type: 'image/webp',
-    alt: 'Cover collage on cream paper: at top left, the Offline Theory wordmark with a plug icon and the label \u201cPrivacy / Data / Tools.\u201d The headline \u201cData Removal Services, Explained:\u201d sits in large black condensed type, with the rust-orange subhead \u201cWhat Incogni, DeleteMe and Optery Can Take Down, and What They Can\u2019t\u201d on a torn strip. At center, a rust-orange sun sits behind a fingerprint and a classical stone bust with a rust bar across the eyes. Three stacked browser windows list Incogni, DeleteMe and Optery, with a cursor pointing at Optery. At right, a \u201cCan remove\u201d checklist (people-search listings, data-broker profiles, contact details, some marketing and background-site data) sits above a \u201cCan\u2019t remove\u201d list (government records, court and criminal records, credit reports, your own online posts, data already shared publicly). A torn identification card with a silhouetted portrait is at lower left, two surveillance cameras are at upper right, and at lower right a crosswalk of silhouettes has one figure boxed in rust orange.',
+    alt: 'Black-and-white flash photograph of a filing cabinet drawer full of folders with a hand pulling one out, under oversized serif type reading "DATA REMOVAL" and the line "INCOGNI · DELETEME · OPTERY."',
   },
   collegeBoard: {
     filePrefix: 'cover-college-board-1536',
