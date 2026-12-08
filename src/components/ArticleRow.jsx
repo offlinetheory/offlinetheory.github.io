@@ -10,7 +10,7 @@ export default function ArticleRow({ article: a, index, headingLevel = 3 }) {
   const H = `h${headingLevel}`
   const t = a.thumb && THUMBS[a.thumb]
   return (
-    <article className={`article-row ${t ? 'has-thumb' : ''}`}>
+    <article className={`article-row ${t ? 'has-thumb' : ''} ${index != null ? 'has-num' : ''}`}>
       <Link to={`/article/${a.slug}`} className="article-row__link">
         {index != null && <span className="article-row__num meta">{String(index).padStart(2, '0')}</span>}
         <span className="article-row__body">
@@ -21,7 +21,7 @@ export default function ArticleRow({ article: a, index, headingLevel = 3 }) {
           <p className="article-row__dek">{a.dek}</p>
           <span className="meta article-row__read">{a.readTime} min read <Arrow /></span>
         </span>
-        {t && <img className={`article-row__thumb${t.wide ? ' article-row__thumb--wide' : ''}`} style={t.objectPosition ? { objectPosition: t.objectPosition } : undefined} src={t.src} srcSet={t.srcSet} sizes="160px" width="160" height="128" alt={t.alt || ''} loading="lazy" decoding="async" />}
+        {t && <img className="article-row__thumb" src={t.listSrc || t.src} srcSet={t.listSrcSet || t.srcSet} sizes="160px" width="160" height="90" alt="" loading="lazy" decoding="async" />}
       </Link>
     </article>
   )

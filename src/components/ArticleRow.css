@@ -1,25 +1,29 @@
 .article-row { border-top: 1px solid var(--ink); }
 .section-page__list .article-row:first-child { border-top: 0; }
-.article-row__link { display: grid; grid-template-columns: 1fr; gap: 0 28px; padding: 22px 0 24px; }
-.article-row.has-thumb .article-row__link { grid-template-columns: 1fr 160px; }
-.article-row__link:has(.article-row__num) { grid-template-columns: 48px 1fr; }
-.article-row.has-thumb .article-row__link:has(.article-row__num) { grid-template-columns: 48px 1fr 160px; }
-.article-row__num { padding-top: 2px; font-size: 10px; }
-.article-row__body { display: flex; flex-direction: column; gap: 10px; }
+/* Grid uses explicit has-thumb / has-num classes, never :has(), so the
+ * columns are identical in every browser and webview. The text column is
+ * minmax(0, 1fr) so it can shrink instead of being squeezed out, and each
+ * child is placed in its own column so auto-placement can never move it. */
+.article-row__link { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 28px; padding: 22px 0 24px; }
+.article-row.has-thumb .article-row__link { grid-template-columns: minmax(0, 1fr) 160px; }
+.article-row.has-num .article-row__link { grid-template-columns: 48px minmax(0, 1fr); }
+.article-row.has-thumb.has-num .article-row__link { grid-template-columns: 48px minmax(0, 1fr) 160px; }
+.article-row__num { grid-column: 1; padding-top: 2px; font-size: 10px; }
+.article-row__body { grid-column: 2; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.article-row:not(.has-num) .article-row__body { grid-column: 1; }
+.article-row__thumb { grid-column: 3; width: 160px; aspect-ratio: 16 / 9; height: auto; object-fit: cover; filter: grayscale(1); align-self: center; }
+.article-row.has-thumb:not(.has-num) .article-row__thumb { grid-column: 2; }
 .article-row__title { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.12; max-width: 24ch; }
-.article-row__dek { font: 400 16px/1.5 var(--font-serif); color: var(--ink-soft); max-width: 62ch; }
+.article-row__dek { font: 400 16px/1.5 var(--font-serif); color: #2d2b28; max-width: 62ch; }
 .article-row__read { display: inline-flex; align-items: center; gap: 9px; margin-top: 4px; }
-.article-row__thumb { width: 160px; height: 128px; object-fit: cover; filter: grayscale(1); }
-/* Wide cover art (3:2, 16:9, 4:3) would lose its edges in the 5:4 thumb
-   box under cover — the Bleuprint title was cut off. Show the whole
-   cover instead; the letterbox blends into the page ground. */
-.article-row__thumb--wide { object-fit: contain; }
 .article-row__link:hover .article-row__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 @media (max-width: 640px) {
   .article-row.has-thumb .article-row__link,
-  .article-row.has-thumb .article-row__link:has(.article-row__num) { grid-template-columns: 1fr 88px; }
-  .article-row__link:has(.article-row__num) { grid-template-columns: 1fr; }
+  .article-row.has-thumb.has-num .article-row__link { grid-template-columns: minmax(0, 1fr) 88px; }
+  .article-row.has-num:not(.has-thumb) .article-row__link { grid-template-columns: minmax(0, 1fr); }
   .article-row__num { display: none; }
-  .article-row__thumb { width: 88px; height: 72px; }
+  /* Number is hidden on mobile, so body takes column 1 and thumb column 2. */
+  .article-row__body { grid-column: 1; }
+  .article-row__thumb { grid-column: 2; width: 88px; }
   .article-row__dek { font-size: 15px; }
 }
