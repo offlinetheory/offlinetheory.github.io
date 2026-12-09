@@ -12,39 +12,8 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
   const location = useLocation()
 
-  // Theme: a saved manual choice wins; otherwise follow the device setting
-  // (CSS prefers-color-scheme). null = System.
-  const [theme, setTheme] = useState(() => {
-    try {
-      const saved = localStorage.getItem('offline-theory-theme')
-      if (saved === 'dark' || saved === 'light') return saved
-    } catch (e) {}
-    return null
-  })
-  const [systemDark, setSystemDark] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches,
-  )
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = (e) => setSystemDark(e.matches)
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
-
-  const effective = theme ?? (systemDark ? 'dark' : 'light')
-
-  useEffect(() => {
-    const root = document.documentElement
-    if (theme) {
-      root.setAttribute('data-theme', theme)
-      try { localStorage.setItem('offline-theory-theme', theme) } catch (e) {}
-    } else {
-      root.removeAttribute('data-theme')
-    }
-    const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', effective === 'dark' ? '#141311' : '#F7F5F0')
-  }, [theme, effective])
+  // Theme follows the device system setting only (CSS prefers-color-scheme).
+  // There is no manual toggle: nothing here sets data-theme or localStorage.
 
   useEffect(() => { setMenuOpen(false); setSearchOpen(false) }, [location.pathname, location.search])
 
@@ -78,15 +47,6 @@ export default function Header() {
           </ul>
         </nav>
         <div className="site-header__actions">
-          <button
-            type="button"
-            className="icon-btn theme-btn"
-            onClick={() => setTheme(effective === 'dark' ? 'light' : 'dark')}
-            aria-label={effective === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            aria-pressed={effective === 'dark'}
-          >
-            {effective === 'dark' ? 'Light' : 'Dark'}
-          </button>
           <button type="button" className="icon-btn search-btn" onClick={() => setSearchOpen(true)} aria-label="Search" aria-haspopup="dialog">
             <SearchIcon />
           </button>
