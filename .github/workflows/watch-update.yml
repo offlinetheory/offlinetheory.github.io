@@ -1,0 +1,52 @@
+# Hourly update for THE WATCH.
+#
+# Fetches the CISA KEV catalog, enriches a bounded batch of advisories with
+# NVD CVSS data, rebuilds public/watch/advisories.json and
+# public/watch/daily-signal.json, and commits the result back to main only
+# when the data actually changed.
+#
+# The workflow needs write access to the repository contents so it can push
+# the updated JSON. That comes from the repository's own GITHUB_TOKEN with
+# contents: write; no extra secret is required.
+#
+# First-run verification: after this file lands on main, check the Actions
+# tab for the first scheduled run. It should complete in a few minutes and
+# either commit an update or report "no changes". If the NVD enrichment
+# hits the unauthenticated rate limit (5 requests per 30 seconds), the
+# script logs a warning and leaves those entries unenriched for a later run.
+
+name: Update The Watch
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the feed
+        run: node scripts/build-watch.mjs --enrich 30
+      - name: Commit updated feed
+        run: |
+          git config user.name "Offline Theory Watch"
+          git config user.email "watch@offlinetheory.github.io"
+          git add public/watch/advisories.json public/watch/daily-signal.json
+          if git diff --cached --quiet; then
+            echo "No changes to the feed."
+          else
+            git commit -m "The Watch: hourly feed update"
+            git push
+          fi
