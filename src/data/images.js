@@ -9,6 +9,9 @@ import surveillance480 from '../assets/images/thumb-surveillance-480.webp'
 import msOutage480 from '../assets/images/cover-microsoft-outage-480.webp'
 import msOutage960 from '../assets/images/cover-microsoft-outage-960.webp'
 import msOutage1536 from '../assets/images/cover-microsoft-outage-1536.webp'
+import passwordManagers480 from '../assets/images/cover-password-managers-480.webp'
+import passwordManagers960 from '../assets/images/cover-password-managers-960.webp'
+import passwordManagers1536 from '../assets/images/cover-password-managers-1536.webp'
 import briefEp001480 from '../assets/images/cover-security-briefs-ep001-480.webp'
 import briefEp001960 from '../assets/images/cover-security-briefs-ep001-960.webp'
 import briefEp0011320 from '../assets/images/cover-security-briefs-ep001-1320.webp'
@@ -26,6 +29,7 @@ export const THUMBS = {
   privacy: { src: privacy240, srcSet: `${privacy240} 240w, ${privacy480} 480w`, alt: 'Halftone illustration of a person wearing headphones beside a wall-mounted CCTV camera, framed by red corner brackets' },
   surveillance: { src: surveillance240, srcSet: `${surveillance240} 240w, ${surveillance480} 480w`, alt: 'Halftone illustration of CCTV cameras mounted on a pole above a building, beneath a large red sun' },
   msOutage: { src: msOutage960, srcSet: `${msOutage480} 480w, ${msOutage960} 960w, ${msOutage1536} 1536w`, wide: true, width: SEO_COVERS.msOutage.width, height: SEO_COVERS.msOutage.height, alt: SEO_COVERS.msOutage.alt },
+  passwordManagers: { src: passwordManagers960, srcSet: `${passwordManagers480} 480w, ${passwordManagers960} 960w, ${passwordManagers1536} 1536w`, wide: true, width: SEO_COVERS.passwordManagers.width, height: SEO_COVERS.passwordManagers.height, alt: SEO_COVERS.passwordManagers.alt },
   // Security Briefs title cards are 16:9 video frames. List rows use the
   // same 16:9 image at a 16:9 thumb size, so the full card fits with no
   // bars and no crop. (An earlier 5:4 letterboxed list thumb was removed:

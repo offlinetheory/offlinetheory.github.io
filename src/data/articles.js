@@ -193,6 +193,8 @@ export const ARTICLES = [
     section: 'tools',
     category: 'Tools',
     placeholder: false,
+    thumb: 'passwordManagers',
+    caption: 'Illustration / OFFLINE THEORY',
     featureOnHome: true,
     author: 'Jamiah McQuiller',
     date: '2026-11-14',

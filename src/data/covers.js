@@ -3,6 +3,13 @@
 // emitted file in dist/assets for Open Graph / Twitter / JSON-LD tags.
 
 export const SEO_COVERS = {
+  passwordManagers: {
+    filePrefix: 'cover-password-managers-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white flash photograph: a smartphone stands upright on white, its screen showing a password vault with Social, Email, Banking and Work entries, each with a lock icon and masked dots. Below, PASSWORD MANAGERS in oversized serif, with the line FOUR VAULTS, COMPARED · 2026.',
+  },
   msOutage: {
     filePrefix: 'cover-microsoft-outage-1536',
     width: 1536,
