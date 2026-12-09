@@ -12,6 +12,6 @@
  *   SPONSOR_KIT   - optional link to a one-page media kit PDF (only when real numbers exist)
  */
 export const TIP_JAR_URL = ''
-export const SHOP_URL = ''
+export const SHOP_URL = 'https://theoryjournal.gumroad.com/'
 export const HIRE_EMAIL = 'offlinetheory@proton.me'
 export const SPONSOR_KIT = ''
