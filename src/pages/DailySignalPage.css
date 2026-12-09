@@ -1,0 +1,21 @@
+.signal-page { padding-bottom: 8px; }
+.signal-page__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.signal-date { color: var(--gray); padding: 16px 0 0; }
+.signal-section { padding: 22px 0; border-bottom: 1px solid var(--ink); }
+.signal-section h2 { margin-bottom: 14px; color: var(--gray); }
+.signal-empty { font: italic 400 17px/1.5 var(--font-serif); color: var(--gray); max-width: 56ch; }
+.signal-list { margin-top: 4px; }
+
+.signal-actions__list { display: flex; flex-direction: column; gap: 0; counter-reset: action; }
+.signal-actions__list li {
+  display: flex; flex-direction: column; gap: 5px;
+  border-top: 1px solid var(--ink); padding: 18px 0;
+}
+.signal-actions__list li:first-child { border-top: 0; padding-top: 4px; }
+.signal-actions__cve { font-family: var(--font-mono); font-size: 14px; font-weight: 600; }
+.signal-actions__cve:hover { text-decoration: underline; text-underline-offset: 3px; }
+.signal-actions__who { font-size: 15px; color: var(--gray); }
+.signal-actions__action { font-size: 16px; line-height: 1.55; max-width: 72ch; }
+.signal-actions__links { display: flex; gap: 18px; }
+.signal-actions__links a { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.signal-page__newsletter { margin-top: 18px; }
