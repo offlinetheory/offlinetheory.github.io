@@ -4,20 +4,9 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F7F5F0" />
-    <!-- Theme: a saved manual choice wins; otherwise follow the device setting.
-         Runs before paint so a saved dark choice never flashes light. -->
-    <script>
-      try {
-        var t = localStorage.getItem('offline-theory-theme');
-        if (t === 'dark' || t === 'light') {
-          document.documentElement.setAttribute('data-theme', t);
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#141311' : '#F7F5F0');
-        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#141311');
-        }
-      } catch (e) {}
-    </script>
+    <!-- Theme color follows the device system setting, same as the site theme. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F0" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141311" />
     <title>OFFLINE THEORY — The Digital Security Journal</title>
     <meta name="description" content="Offline Theory is an independent publishing initiative exploring cybersecurity, technology, and the culture of the internet." />
     <link rel="canonical" href="https://offlinetheory.github.io/" />
@@ -36,6 +25,7 @@
     <meta name="twitter:description" content="Independent perspectives on cybersecurity, technology, and internet culture." />
     <meta name="twitter:image" content="https://offlinetheory.github.io/assets/offline-theory-social.png" />
     <meta name="twitter:image:alt" content="OFFLINE THEORY — The Digital Security Journal" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6102144316838785" crossorigin="anonymous"></script>
   </head>
   <body>
     <div id="root"></div>

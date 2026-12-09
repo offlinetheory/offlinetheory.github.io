@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# The Watch: local NVD response cache (rebuilt by scripts/build-watch.mjs)
+scripts/.nvd-cache/
