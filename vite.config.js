@@ -11,9 +11,6 @@ import {
   HOME_OG_DESC,
   HOME_OG_TITLE,
   articleJsonLd,
-  articleSeoDescription,
-  articleSeoTitle,
-  collectionJsonLd,
   jsonLdScript,
   pageTitle,
   websiteJsonLd,
@@ -26,6 +23,105 @@ const base = process.env.BASE_PATH || '/'
 const siteUrl = (process.env.VITE_SITE_URL || 'https://offlinetheory.github.io' + base).replace(/\/$/, '')
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+/** Escape for HTML body text: & and < are enough to prevent tag injection, > is escaped for safety. */
+const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const escAttr = (s) => escHtml(s).replace(/"/g, '&quot;')
+
+/**
+ * Render an article's inline text (plain string, or an array of strings and
+ * { href, text, sponsored } link parts) to static HTML, mirroring
+ * ArticlePage.jsx's inlineText. Link hrefs are reproduced exactly.
+ */
+function renderInline(parts) {
+  if (parts == null) return ''
+  if (typeof parts === 'string') return escHtml(parts)
+  return parts
+    .map((part) => {
+      if (typeof part === 'string') return escHtml(part)
+      const rel = part.sponsored ? 'sponsored noopener' : 'noopener noreferrer'
+      return `<a href="${escAttr(part.href)}" target="_blank" rel="${rel}">${escHtml(part.text)}</a>`
+    })
+    .join('')
+}
+
+/** Render one article body block to static HTML, mirroring ArticlePage.jsx's Block. */
+function renderArticleBlock(block) {
+  switch (block.type) {
+    case 'h2':
+      return `<h2>${renderInline(block.text)}</h2>`
+    case 'quote':
+      return `<blockquote><p>${renderInline(block.text)}</p></blockquote>`
+    case 'code':
+      return `<pre><code>${renderInline(block.text)}</code></pre>`
+    case 'list':
+      return `<ul>${block.items.map((item) => `<li>${renderInline(item)}</li>`).join('')}</ul>`
+    case 'disclosure':
+      return `<aside>${renderInline(block.text)}</aside>`
+    case 'downloads':
+      return `<section><h2>${escHtml(block.label || 'Downloads')}</h2><ul>${block.items
+        .map((item) => `<li><a href="${escAttr(item.href)}">${escHtml(item.text)}</a></li>`)
+        .join('')}</ul></section>`
+    case 'table': {
+      const caption = block.caption ? `<caption>${escHtml(block.caption)}</caption>` : ''
+      const head = `<thead><tr>${block.headers.map((h) => `<th scope="col">${escHtml(h)}</th>`).join('')}</tr></thead>`
+      const rows = block.rows
+        .map(
+          (row) =>
+            `<tr>${row
+              .map((cell, j) =>
+                j === 0 ? `<th scope="row">${renderInline(cell)}</th>` : `<td>${renderInline(cell)}</td>`,
+              )
+              .join('')}</tr>`,
+        )
+        .join('')
+      return `<table>${caption}${head}<tbody>${rows}</tbody></table>`
+    }
+    default:
+      return `<p>${renderInline(block.text)}</p>`
+  }
+}
+
+/**
+ * Render an article's full text as a <noscript> block, so the text is present
+ * in the served HTML and readable without JavaScript. The content is the same
+ * article data React renders (title, dek, byline, incident, timeline, body,
+ * tags); with JavaScript enabled the browser ignores the block and React
+ * hydrates #root normally, so nothing is shown twice.
+ */
+function renderArticleNoscript(a) {
+  const parts = []
+  parts.push(`<h1>${escHtml(a.title)}</h1>`)
+  if (a.dek) parts.push(`<p>${escHtml(a.dek)}</p>`)
+  parts.push(`<p>By ${escHtml(a.author)} — ${escHtml(a.date)}</p>`)
+  if (a.incident) {
+    const inc = a.incident
+    const facts = (inc.facts || [])
+      .map((f) => `<li>${escHtml(f.label)}: ${escHtml(f.value)}</li>`)
+      .join('')
+    const services = (inc.services || []).length
+      ? `<p>Services: ${inc.services.map(escHtml).join(', ')}</p>`
+      : ''
+    parts.push(
+      `<section><h2>${escHtml(inc.eyebrow || 'The incident')}</h2><p>${escHtml(inc.title)} — ${escHtml(inc.subtitle || '')}</p><ul>${facts}</ul>${services}${inc.note ? `<p>${escHtml(inc.note)}</p>` : ''}</section>`,
+    )
+  }
+  if (a.timeline?.length) {
+    parts.push(
+      `<section><h2>${escHtml(a.timelineLabel || 'Timeline')}</h2><ol>${a.timeline
+        .map((s) => `<li><strong>${escHtml(s.date)} — ${escHtml(s.title)}</strong> ${escHtml(s.text)}</li>`)
+        .join('')}</ol></section>`,
+    )
+  }
+  for (const b of a.body) parts.push(renderArticleBlock(b))
+  if (a.placeholder !== false) {
+    parts.push('<p>Editorial placeholder: this article is sample copy for the Offline Theory site build.</p>')
+  }
+  if (a.tags?.length) {
+    parts.push(`<p>Tags: ${a.tags.map(escHtml).join(', ')}</p>`)
+  }
+  return `<noscript>\n${parts.join('\n')}\n    </noscript>`
+}
 
 /**
  * Static hosts without SPA rewrites (GitHub Pages) return 404 for deep links.
@@ -93,7 +189,7 @@ function staticRoutes() {
       const setAttr = (doc, pattern, value, tag) =>
         setOrInsert(doc, pattern, `$1${esc(value)}$2`, tag)
 
-      const page = ({ title, desc, ogDesc, route, type = 'website', image, publishedTime, author, jsonLd, noindex = false }) => {
+      const page = ({ title, desc, ogDesc, route, type = 'website', image, publishedTime, author, jsonLd, noindex = false, article = null }) => {
         const full = title ? pageTitle(title) : HOME_OG_TITLE
         const url = route == null ? null : `${siteUrl}/${route ? route + '/' : ''}`
         const socialDesc = ogDesc || desc
@@ -124,8 +220,7 @@ function staticRoutes() {
         out = setAttr(out, /(<meta name="twitter:image" content=")[^"]*(")/, img.url, `<meta name="twitter:image" content="${esc(img.url)}" />`)
         out = setAttr(out, /(<meta name="twitter:image:alt" content=")[^"]*(")/, img.alt, `<meta name="twitter:image:alt" content="${esc(img.alt)}" />`)
         if (noindex) {
-          const robots = noindex === true ? 'noindex, follow' : String(noindex)
-          out = setAttr(out, /(<meta name="robots" content=")[^"]*(")/, robots, `<meta name="robots" content="${esc(robots)}" />`)
+          out = setAttr(out, /(<meta name="robots" content=")[^"]*(")/, 'noindex', `<meta name="robots" content="noindex" />`)
         }
         if (publishedTime) {
           out = setAttr(out, /(<meta property="article:published_time" content=")[^"]*(")/, publishedTime, `<meta property="article:published_time" content="${esc(publishedTime)}" />`)
@@ -141,42 +236,28 @@ function staticRoutes() {
             out = out.replace('</head>', `    ${script}\n  </head>`)
           }
         }
+        if (article) {
+          // Replace the generic "requires JavaScript" noscript with the
+          // article's full text, so the served HTML carries the article
+          // without JavaScript. The replacer function avoids `$` in article
+          // text being treated as a replacement pattern.
+          out = out.replace(/<noscript>[\s\S]*?<\/noscript>/, () => renderArticleNoscript(article))
+        }
         return out
       }
 
-      const aboutDesc = 'The mission, principles and editor of Offline Theory, an independent cybersecurity journal.'
-      const searchDesc = 'Search every cybersecurity article, guide and briefing in Offline Theory.'
-      const threatMapDesc = 'A map of attack activity between countries from Cloudflare Radar, plus scanning sources, ports and exploited vulnerabilities, refreshed every 30 minutes.'
-      const listed = ARTICLES.filter((a) => !a.hideFromSection)
-      const latestIn = (slug) => listed
-        .filter((a) => a.section === slug || (a.alsoIn || []).includes(slug))
-        .map((a) => a.date)
-        .sort()
-        .at(-1)
-      const latestAny = [...ARTICLES.map((a) => a.date)].sort().at(-1)
+      const aboutDesc = 'The mission, principles and editor of Offline Theory, an independent publication on cybersecurity, technology and internet culture.'
+      const searchDesc = 'Search every article in Offline Theory.'
 
       const routes = [
-        ...SECTIONS.map((s) => {
-          const title = s.seoTitle || s.title
-          const desc = s.seoDescription || s.description
-          const url = `${siteUrl}/${s.slug}/`
-          return {
-            route: s.slug,
-            title,
-            desc,
-            lastmod: latestIn(s.slug),
-            jsonLd: collectionJsonLd({ name: pageTitle(title), description: desc, url }),
-          }
-        }),
+        ...SECTIONS.map((s) => ({
+          route: s.slug,
+          title: s.title,
+          desc: s.description,
+        })),
         { route: 'about', title: 'About', desc: aboutDesc },
         { route: 'privacy', title: 'Privacy policy', desc: 'How OFFLINE THEORY collects and uses information, including the newsletter, hosting, and affiliate links.' },
-        // Support and Work-with-me stay noindex (out of the sitemap) until their
-        // account links in src/data/monetization.js are filled in and approved.
-        { route: 'support', title: 'Support', desc: 'How OFFLINE THEORY pays for itself, and the ways to support independent security reporting.', noindex: true },
-        { route: 'work-with-me', title: 'Work with me', desc: 'Technical writing and security documentation from the editor of OFFLINE THEORY.', noindex: true },
-        { route: 'disclosure', title: 'Affiliate and sponsorship disclosure', desc: 'How OFFLINE THEORY earns money, which links are affiliate links, and the editorial rules that apply to them.' },
-        { route: 'search', title: 'Search Articles', desc: searchDesc },
-        { route: 'threat-map', title: 'Live Cyber Threat Map', desc: threatMapDesc },
+        { route: 'search', title: 'Search', desc: searchDesc },
         ...ARTICLES.map((a) => {
           const cover = getSeoCover(a.thumb)
           const hashed = cover ? findHashedAsset(dist, cover.filePrefix) : null
@@ -192,16 +273,17 @@ function staticRoutes() {
           const url = `${siteUrl}/article/${a.slug}/`
           return {
             route: `article/${a.slug}`,
-            title: articleSeoTitle(a),
-            desc: articleSeoDescription(a),
+            title: a.title,
+            desc: a.dek,
             type: 'article',
+            article: a,
             image,
             publishedTime: a.date,
             author: a.author,
-            noindex: a.noindex || a.placeholder !== false,
+            noindex: a.placeholder !== false,
             jsonLd: articleJsonLd({
               title: a.title,
-              description: articleSeoDescription(a),
+              description: a.dek,
               url,
               image: image?.url,
               date: a.date,
@@ -240,11 +322,10 @@ function staticRoutes() {
         .replace(/\s*<meta property="og:url" content="[^"]*" \/>/, '')
       fs.writeFileSync(path.join(dist, '404.html'), notFoundClean)
       const sitemapUrls = [
-        { loc: `${siteUrl}/`, lastmod: latestAny },
+        { loc: `${siteUrl}/` },
         ...routes.filter((r) => !r.noindex).map((r) => {
           const loc = `${siteUrl}/${r.route}/`
-          const lastmod = r.publishedTime || r.lastmod
-          return lastmod ? { loc, lastmod } : { loc }
+          return r.publishedTime ? { loc, lastmod: r.publishedTime } : { loc }
         }),
       ]
       fs.writeFileSync(
