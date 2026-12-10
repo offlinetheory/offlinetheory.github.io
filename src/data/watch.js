@@ -31,6 +31,15 @@ export function severityOf(a) {
   return a.cvss.baseSeverity || 'Not scored'
 }
 
+// Human label for an advisory's exploitation status. 'known-exploited' is
+// reserved for CISA KEV members; 'exploited-reported' means the vendor has
+// confirmed exploit attempts but the CVE is not in KEV yet.
+export function exploitationLabel(a) {
+  if (a.exploitationStatus === 'known-exploited') return 'Known exploited (CISA KEV)'
+  if (a.exploitationStatus === 'exploited-reported') return 'Exploitation reported by vendor (not yet in CISA KEV)'
+  return 'Exploitation status not stated'
+}
+
 export function severityRank(a) {
   const order = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3, NONE: 4, 'Not scored': 5 }
   return order[severityOf(a)] ?? 5
