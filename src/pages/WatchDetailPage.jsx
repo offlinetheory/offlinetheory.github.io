@@ -4,6 +4,7 @@ import Newsletter from '../components/Newsletter.jsx'
 import { useMeta } from '../hooks/useMeta.js'
 import {
   WATCH_FEED_URL,
+  exploitationLabel,
   formatDate,
   formatDateTime,
   severityOf,
@@ -19,7 +20,7 @@ export default function WatchDetailPage() {
   useMeta({
     title: advisory ? `${advisory.cveId} / ${advisory.vendor || ''} ${advisory.product || ''}`.trim() : 'Advisory',
     description: advisory
-      ? `${advisory.cveId}: ${advisory.vulnerabilityName || ''} Known exploited vulnerability tracked by The Watch.`
+      ? `${advisory.cveId}: ${advisory.vulnerabilityName || ''} ${exploitationLabel(advisory)} — tracked by The Watch.`
       : 'An advisory tracked by The Watch.',
   })
 
@@ -79,7 +80,7 @@ export default function WatchDetailPage() {
               <dd>
                 {advisory.cvss
                   ? `${advisory.cvss.baseScore} (${advisory.cvss.baseSeverity})`
-                  : 'Not available from NVD yet'}
+                  : 'Not available yet'}
               </dd>
             </div>
             <div>
@@ -88,7 +89,7 @@ export default function WatchDetailPage() {
             </div>
             <div>
               <dt className="label">Exploitation status</dt>
-              <dd>Known exploited (CISA KEV)</dd>
+              <dd>{exploitationLabel(advisory)}</dd>
             </div>
             <div>
               <dt className="label">Known ransomware use</dt>
@@ -134,11 +135,15 @@ export default function WatchDetailPage() {
 
           <section className="watch-detail__section">
             <h2 className="label col-label">Deployment risk</h2>
-            <p>
-              Deployment risk not stated in the source advisory. Before applying the fix, confirm the
-              affected product and version in your environment, test the update where you can, and watch
-              for the vendor guidance linked below. Nothing here guesses at what the update might break.
-            </p>
+            {advisory.deploymentRisks?.length > 0 ? (
+              advisory.deploymentRisks.map((r) => <p key={r}>{r}</p>)
+            ) : (
+              <p>
+                Deployment risk not stated in the source advisory. Before applying the fix, confirm the
+                affected product and version in your environment, test the update where you can, and watch
+                for the vendor guidance linked below. Nothing here guesses at what the update might break.
+              </p>
+            )}
           </section>
 
           <section className="watch-detail__section">
@@ -148,7 +153,9 @@ export default function WatchDetailPage() {
                 <li><a href={advisory.vendorSourceUrl} target="_blank" rel="noreferrer">Vendor advisory</a></li>
               )}
               <li><a href={advisory.nvdUrl} target="_blank" rel="noreferrer">NVD entry for {advisory.cveId}</a></li>
-              <li><a href={advisory.cisaCatalogUrl} target="_blank" rel="noreferrer">CISA Known Exploited Vulnerabilities catalog</a></li>
+              {advisory.cisaCatalogUrl && (
+                <li><a href={advisory.cisaCatalogUrl} target="_blank" rel="noreferrer">CISA Known Exploited Vulnerabilities catalog</a></li>
+              )}
               {advisory.sourceUrls.filter((u) => u !== advisory.vendorSourceUrl).map((u) => (
                 <li key={u}><a href={u} target="_blank" rel="noreferrer">{u}</a></li>
               ))}

@@ -113,7 +113,8 @@ export default function DailySignalPage() {
           <SignalList title="Fix due soon" items={signal.dueSoon} empty="No tracked fixes are due in the next 7 days." />
 
           <p className="watch-source">
-            Source: CISA Known Exploited Vulnerabilities catalog, enriched with NVD CVSS data where available.
+            Source: CISA Known Exploited Vulnerabilities catalog and curated vendor advisories,
+            enriched with NVD CVSS data where available.
             This briefing is generated from the feed, not written by hand. Full feed: The Watch.
           </p>
         </>

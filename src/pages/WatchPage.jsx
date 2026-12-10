@@ -30,7 +30,7 @@ export default function WatchPage() {
 
   useMeta({
     title: 'The Watch',
-    description: 'A cybersecurity intelligence feed of known exploited vulnerabilities, with CVSS scores, fixes, and official sources. Updated hourly from the CISA KEV catalog.',
+    description: 'A cybersecurity intelligence feed of known exploited vulnerabilities, with CVSS scores, fixes, and official sources. Updated hourly from the CISA KEV catalog and curated vendor advisories.',
   })
 
   const advisories = useMemo(() => feed?.advisories || [], [feed])
@@ -59,7 +59,7 @@ export default function WatchPage() {
       <PageHeader
         kicker="Intelligence feed"
         title="The Watch"
-        description="Known exploited vulnerabilities, tracked as they happen. Every entry comes from the CISA Known Exploited Vulnerabilities catalog, with CVSS scores from NVD where available. Nothing here is invented."
+        description="Known exploited vulnerabilities, tracked as they happen. Most entries come from the CISA Known Exploited Vulnerabilities catalog, with CVSS scores from NVD where available. A small number of curated vendor advisories cover critical or exploited vulnerabilities not yet in the catalog. Nothing here is invented."
       >
         <p className="watch-page__links">
           <Link className="btn btn--ghost" to="/watch/daily-signal">Read The Daily Signal</Link>
@@ -195,7 +195,8 @@ export default function WatchPage() {
 
           <p className="watch-source">
             Source: CISA Known Exploited Vulnerabilities catalog ({feed.catalogVersion || 'version not stated'}),
-            released {formatDateTime(feed.catalogDateReleased)}. CVSS scores from NVD where available.
+            released {formatDateTime(feed.catalogDateReleased)}, plus curated vendor advisories for critical or
+            exploited vulnerabilities not yet in the catalog. CVSS scores from NVD where available.
             Entries without a score were not yet enriched, never estimated. Feed generated {formatDateTime(feed.generatedAt)}.
           </p>
         </>
