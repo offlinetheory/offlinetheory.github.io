@@ -1,23 +1,32 @@
 // build-watch.mjs — builds THE WATCH advisory feed from the CISA Known
-// Exploited Vulnerabilities (KEV) catalog, enriched with CVSS data from NVD.
+// Exploited Vulnerabilities (KEV) catalog, enriched with CVSS data from NVD,
+// plus curated vendor advisories from scripts/curated-advisories.json for
+// critical or exploited vulnerabilities not yet in KEV.
 //
 // What it does:
 //   1. Fetches the KEV catalog (authoritative, public).
-//   2. Merges it with the existing local feed, deduplicating by CVE ID.
-//      Each advisory keeps a firstSeen date; lastUpdated only moves when the
-//      source data actually changed; a revision counter bumps on each change.
-//   3. Enriches a bounded batch of advisories with CVSS scores and affected
+//   2. Loads curated non-KEV advisories from scripts/curated-advisories.json.
+//      Curated entries are merged alongside KEV, deduplicated by CVE ID. If
+//      a curated CVE later lands in KEV, the KEV entry takes over, so there
+//      is never a duplicate and a hand-added entry is never wiped by the
+//      hourly rebuild.
+//   3. Merges both sources with the existing local feed, deduplicating by
+//      CVE ID. Each advisory keeps a firstSeen date; lastUpdated only moves
+//      when the source data actually changed; a revision counter bumps on
+//      each change.
+//   4. Enriches a bounded batch of advisories with CVSS scores and affected
 //      versions from the NVD API (no key; 5 requests per 30 seconds, so we
 //      wait 6.5s between calls and cache every response). Entries that cannot
 //      be enriched keep cvss: null and are marked not available; nothing is
 //      invented.
-//   4. Writes public/watch/advisories.json (the full feed) and
+//   5. Writes public/watch/advisories.json (the full feed) and
 //      public/watch/daily-signal.json (the Daily Signal briefing for today).
 //
 // Usage:
 //   node scripts/build-watch.mjs [--enrich N] [--kev-url URL]
 //   Defaults: --enrich 30. Pass --enrich 0 to skip NVD entirely.
-//   Exits non-zero and writes nothing if the KEV fetch fails.
+//   Exits non-zero and writes nothing if the KEV fetch fails or the curated
+//   file is malformed.
 //
 // Only Node standard library plus global fetch. No other dependencies.
 
@@ -31,6 +40,7 @@ const ROOT = join(__dirname, '..')
 const OUT_DIR = join(ROOT, 'public', 'watch')
 const CACHE_DIR = join(__dirname, '.nvd-cache')
 const KEV_URL = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'
+const CURATED_PATH = join(__dirname, 'curated-advisories.json')
 const NVD_URL = 'https://services.nvd.nist.gov/rest/json/cves/2.0?cveId='
 const NVD_DELAY_MS = 6500
 const FEED_VERSION = '1.0.0'
@@ -90,6 +100,10 @@ function kevToAdvisory(entry, existing) {
     exploitationStatus: 'known-exploited',
     cvss: existing?.cvss ?? null,
     affectedVersions: existing?.affectedVersions ?? null,
+    // Deployment risks are not part of the KEV catalog. A CVE that was
+    // curated first keeps the vendor-stated risks when the KEV entry takes
+    // over; otherwise this is null.
+    deploymentRisks: existing?.deploymentRisks ?? null,
     firstSeen: existing?.firstSeen ?? today(),
     lastUpdated: existing?.lastUpdated ?? today(),
     revision: existing?.revision ?? 1,
@@ -107,9 +121,103 @@ function kevToAdvisory(entry, existing) {
   return advisory
 }
 
+// Curated non-KEV advisories, from scripts/curated-advisories.json.
+// The hash covers the authored source fields, so a change to the curated
+// file bumps the revision exactly like a KEV source change does. It is a
+// separate hash from sourceHash on purpose: the KEV hash must not change,
+// or all 1,815 KEV revisions would bump on the next run.
+function curatedSourceHash(a) {
+  const h = createHash('sha256')
+  h.update(JSON.stringify([
+    a.vendor, a.product, a.vulnerabilityName, a.description, a.requiredAction,
+    a.dueDate, a.dateAdded, a.knownRansomwareCampaignUse, a.cwes, a.notes,
+    a.exploitationStatus, a.vendorSourceUrl, a.deploymentRisks,
+  ]))
+  return h.digest('hex').slice(0, 16)
+}
+
+// Builds a feed-schema advisory from a curated file entry. Tracking fields
+// (firstSeen, lastUpdated, revision) carry forward from the existing feed
+// entry when the content is unchanged, and seed from the file on first run.
+// cvss and affectedVersions come from the file; the NVD enrichment and
+// reconcile steps below may fill them in later for entries that lack them.
+function curatedToAdvisory(entry, existing) {
+  const advisory = {
+    cveId: entry.cveId,
+    vendor: entry.vendor || null,
+    product: entry.product || null,
+    vulnerabilityName: entry.vulnerabilityName || null,
+    description: entry.description || null,
+    requiredAction: entry.requiredAction || null,
+    dueDate: entry.dueDate || null,
+    dateAdded: entry.dateAdded || null,
+    knownRansomwareCampaignUse: entry.knownRansomwareCampaignUse === true,
+    forensicTriage: entry.forensicTriage === true,
+    cwes: Array.isArray(entry.cwes) ? entry.cwes : null,
+    notes: entry.notes || null,
+    sourceUrls: Array.isArray(entry.sourceUrls) ? entry.sourceUrls : [],
+    vendorSourceUrl: entry.vendorSourceUrl || null,
+    nvdUrl: entry.nvdUrl || `https://nvd.nist.gov/vuln/detail/${entry.cveId}`,
+    cisaCatalogUrl: entry.cisaCatalogUrl || null,
+    exploitationStatus: entry.exploitationStatus || 'exploited-reported',
+    cvss: entry.cvss || existing?.cvss || null,
+    affectedVersions: entry.affectedVersions ?? existing?.affectedVersions ?? null,
+    deploymentRisks: entry.deploymentRisks ?? existing?.deploymentRisks ?? null,
+    firstSeen: existing?.firstSeen ?? entry.firstSeen ?? today(),
+    lastUpdated: existing?.lastUpdated ?? entry.lastUpdated ?? today(),
+    revision: existing?.revision ?? entry.revision ?? 1,
+  }
+  if (existing) {
+    const changed = curatedSourceHash(advisory) !== curatedSourceHash(existing)
+    if (changed) {
+      advisory.lastUpdated = today()
+      advisory.revision = (existing.revision || 1) + 1
+    } else {
+      advisory.lastUpdated = existing.lastUpdated
+      advisory.revision = existing.revision || 1
+    }
+  }
+  return advisory
+}
+
+// Loads the curated advisories file. A missing file means zero curated
+// entries (the feed stays KEV-only); a malformed file is a hard failure so
+// a bad edit can never silently drop curated entries from the feed.
+function loadCurated() {
+  if (!existsSync(CURATED_PATH)) {
+    console.warn(`No curated advisories file at ${CURATED_PATH}, continuing with KEV only`)
+    return []
+  }
+  let data
+  try {
+    data = JSON.parse(readFileSync(CURATED_PATH, 'utf8'))
+  } catch (e) {
+    console.error(`Curated advisories file is malformed JSON, aborting: ${e.message}`)
+    process.exit(1)
+  }
+  const entries = Array.isArray(data?.advisories) ? data.advisories : []
+  const valid = []
+  for (const entry of entries) {
+    if (!entry?.cveId) {
+      console.warn('Skipping curated entry with no cveId')
+      continue
+    }
+    if (entry.exploitationStatus === 'known-exploited') {
+      // 'known-exploited' is reserved for CISA KEV members. A curated entry
+      // claiming it is a data error; the KEV entry takes over if the CVE is
+      // really in the catalog, so the curated copy must not claim the status.
+      console.warn(`Skipping curated entry ${entry.cveId}: exploitationStatus 'known-exploited' is reserved for KEV members`)
+      continue
+    }
+    valid.push(entry)
+  }
+  console.log(`Loaded ${valid.length} curated advisories (${entries.length - valid.length} skipped)`)
+  return valid
+}
+
 function pickCvss(cve) {
   const metrics = cve.metrics || {}
-  for (const key of ['cvssMetricV31', 'cvssMetricV30', 'cvssMetricV2']) {
+  for (const key of ['cvssMetricV40', 'cvssMetricV31', 'cvssMetricV30', 'cvssMetricV2']) {
     const list = metrics[key]
     if (!Array.isArray(list) || list.length === 0) continue
     const primary = list.find((m) => m.type === 'Primary') || list[0]
@@ -138,7 +246,13 @@ function pickAffectedVersions(cve) {
       const name = (product.toLowerCase().startsWith(vendor.toLowerCase() + ' ') && vendor)
         ? product.slice(vendor.length + 1)
         : product
-      const versions = Array.isArray(item.versions) ? item.versions : []
+      // Only versions the source marks affected. NVD records also list
+      // products that are explicitly unaffected (for example, Cloud NGFW
+      // for CVE-2026-0342, where the vendor advisory says it is not
+      // affected); those must never appear as affected versions. Entries
+      // with no status field predate the field and are kept.
+      const rawVersions = Array.isArray(item.versions) ? item.versions : []
+      const versions = rawVersions.filter((v) => !v.status || v.status === 'affected')
       for (const v of versions) {
         const ver = (v.version || '').trim()
         if (!ver || ver === '-') continue
@@ -146,7 +260,7 @@ function pickAffectedVersions(cve) {
         if (label && !out.includes(label)) out.push(label)
         if (out.length >= 10) return out
       }
-      if (versions.length === 0 && name) {
+      if (rawVersions.length === 0 && name) {
         if (!out.includes(name)) out.push(name)
       } else if (versions.length > 0 && !versions.some((v) => (v.version || '').trim() && v.version !== '-')) {
         if (name && !out.includes(name)) out.push(name)
@@ -196,7 +310,9 @@ function buildDailySignal(advisories, generatedAt) {
     const diff = new Date(a.dueDate + 'T00:00:00Z').getTime() - now
     return diff >= -dayMs && diff <= 7 * dayMs
   }
-  const isUrgent = (a) => dueSoon(a) || a.knownRansomwareCampaignUse || (a.cvss?.baseScore ?? 0) >= 9.0
+  // 'exploited-reported' counts as urgent: the vendor has confirmed exploit
+  // attempts, and these entries have no KEV due date to trigger urgency.
+  const isUrgent = (a) => dueSoon(a) || a.knownRansomwareCampaignUse || (a.cvss?.baseScore ?? 0) >= 9.0 || a.exploitationStatus === 'exploited-reported'
   const brief = (a) => ({
     cveId: a.cveId,
     vendor: a.vendor,
@@ -206,6 +322,7 @@ function buildDailySignal(advisories, generatedAt) {
     dueDate: a.dueDate,
     dateAdded: a.dateAdded,
     knownRansomwareCampaignUse: a.knownRansomwareCampaignUse,
+    exploitationStatus: a.exploitationStatus,
     requiredAction: a.requiredAction,
     nvdUrl: a.nvdUrl,
     vendorSourceUrl: a.vendorSourceUrl,
@@ -216,10 +333,11 @@ function buildDailySignal(advisories, generatedAt) {
   // Most urgent, capped: the full urgent set can be hundreds of entries
   // (every known-ransomware CVE qualifies), so the briefing shows the top
   // 25 by actionability, and the summary keeps the honest full count.
-  // Actionability tiers: (0) fix due within 7 days, (1) added in the last
-  // 30 days, (2) everything else urgent. Within a tier: due date soonest,
-  // then highest CVSS, then most recently added. An old entry is never
-  // "most urgent today" just because it has an old due date.
+  // Actionability tiers: (0) vendor-confirmed exploited or fix due within
+  // 7 days, (1) added in the last 30 days, (2) everything else urgent.
+  // Within a tier: due date soonest, then highest CVSS, then most recently
+  // added. An old entry is never "most urgent today" just because it has
+  // an old due date.
   const dueSoonFlag = (a) => {
     if (!a.dueDate) return false
     const diff = new Date(a.dueDate + 'T00:00:00Z').getTime() - Date.now()
@@ -229,13 +347,19 @@ function buildDailySignal(advisories, generatedAt) {
     if (!a.dateAdded) return Infinity
     return Math.floor((Date.now() - new Date(a.dateAdded + 'T00:00:00Z').getTime()) / dayMs)
   }
-  const tier = (a) => (dueSoonFlag(a) ? 0 : (addedDaysAgo(a) <= 30 ? 1 : 2))
+  const tier = (a) => (dueSoonFlag(a) || a.exploitationStatus === 'exploited-reported' ? 0 : (addedDaysAgo(a) <= 30 ? 1 : 2))
   const urgentAll = advisories.filter(isUrgent)
   urgentAll.sort((a, b) => {
     const ta = tier(a)
     const tb = tier(b)
     if (ta !== tb) return ta - tb
-    if (ta === 0 && a.dueDate !== b.dueDate) return (a.dueDate || '').localeCompare(b.dueDate || '')
+    if (ta === 0) {
+      // Vendor-confirmed exploitation outranks a scheduled due date.
+      const ea = a.exploitationStatus === 'exploited-reported' ? 0 : 1
+      const eb = b.exploitationStatus === 'exploited-reported' ? 0 : 1
+      if (ea !== eb) return ea - eb
+      if (a.dueDate !== b.dueDate) return (a.dueDate || '').localeCompare(b.dueDate || '')
+    }
     const cvssDiff = (b.cvss?.baseScore ?? -1) - (a.cvss?.baseScore ?? -1)
     if (cvssDiff !== 0) return cvssDiff
     return (b.dateAdded || '').localeCompare(a.dateAdded || '')
@@ -246,7 +370,7 @@ function buildDailySignal(advisories, generatedAt) {
     version: FEED_VERSION,
     date: day,
     generatedAt,
-    source: 'CISA Known Exploited Vulnerabilities catalog, enriched with NVD CVSS data where available.',
+    source: 'CISA Known Exploited Vulnerabilities catalog and curated vendor advisories, enriched with NVD CVSS data where available.',
     summary: {
       newToday: newList.length,
       updatedToday: updatedList.length,
@@ -306,6 +430,24 @@ async function main() {
     if (!entry.cveID) continue
     merged.set(entry.cveID, kevToAdvisory(entry, existingMap.get(entry.cveID)))
   }
+  // Curated non-KEV advisories merge alongside KEV, keyed by CVE ID. A CVE
+  // that later lands in KEV is already in the map above, so the KEV entry
+  // takes over and there is never a duplicate. A curated entry that is not
+  // in KEV survives every hourly rebuild because it is re-read from the
+  // curated file each run, not carried only in the previous feed output.
+  const curated = loadCurated()
+  let curatedAdded = 0
+  let curatedSuperseded = 0
+  for (const entry of curated) {
+    if (merged.has(entry.cveId)) {
+      console.log(`${entry.cveId} is now in KEV; KEV entry takes over (curated copy can be removed from scripts/curated-advisories.json)`)
+      curatedSuperseded++
+      continue
+    }
+    merged.set(entry.cveId, curatedToAdvisory(entry, existingMap.get(entry.cveId)))
+    curatedAdded++
+  }
+  console.log(`Curated: ${curatedAdded} added, ${curatedSuperseded} superseded by KEV`)
   const advisories = [...merged.values()].sort((a, b) =>
     (b.dateAdded || '').localeCompare(a.dateAdded || '') || a.cveId.localeCompare(b.cveId))
   console.log(`Merged feed: ${advisories.length} advisories`)
@@ -359,11 +501,12 @@ async function main() {
     generatedAt,
     catalogVersion: kev.catalogVersion || null,
     catalogDateReleased: kev.dateReleased || null,
-    source: 'CISA Known Exploited Vulnerabilities (KEV) catalog. CVSS scores and affected versions come from NVD where available; entries without a CVSS score were not yet enriched and are marked as not available, never estimated.',
+    source: 'CISA Known Exploited Vulnerabilities (KEV) catalog, plus curated vendor advisories for critical or exploited vulnerabilities not yet in KEV. CVSS scores and affected versions come from NVD where available; entries without a CVSS score were not yet enriched and are marked as not available, never estimated. Curated entries carry the vendor advisory as their source.',
     counts: {
       total: advisories.length,
       withCvss: advisories.filter((a) => a.cvss).length,
       knownRansomware: advisories.filter((a) => a.knownRansomwareCampaignUse).length,
+      curated: advisories.filter((a) => a.exploitationStatus !== 'known-exploited').length,
       dueSoon: advisories.filter((a) => {
         if (!a.dueDate) return false
         const diff = new Date(a.dueDate + 'T00:00:00Z').getTime() - Date.now()
