@@ -1,7 +1,8 @@
 # Hourly update for THE WATCH.
 #
 # Fetches the CISA KEV catalog, enriches a bounded batch of advisories with
-# NVD CVSS data, rebuilds public/watch/advisories.json and
+# NVD CVSS data, rebuilds public/watch/advisories.json,
+# its slim index public/watch/advisories-lite.json, and
 # public/watch/daily-signal.json, and commits the result back to main only
 # when the data actually changed.
 #
@@ -43,7 +44,7 @@ jobs:
         run: |
           git config user.name "Offline Theory Watch"
           git config user.email "watch@offlinetheory.github.io"
-          git add public/watch/advisories.json public/watch/daily-signal.json
+          git add public/watch/advisories.json public/watch/advisories-lite.json public/watch/daily-signal.json
           if git diff --cached --quiet; then
             echo "No changes to the feed."
           else

@@ -6,6 +6,9 @@
 import { useCallback, useEffect, useState } from 'react'
 
 export const WATCH_FEED_URL = `${import.meta.env.BASE_URL}watch/advisories.json`
+// Slim index of the same advisories (about 1/6 of the size), built next to
+// advisories.json by scripts/watch-lite.mjs. The list page loads this first.
+export const WATCH_LITE_URL = `${import.meta.env.BASE_URL}watch/advisories-lite.json`
 export const DAILY_SIGNAL_URL = `${import.meta.env.BASE_URL}watch/daily-signal.json`
 
 // The feed is rebuilt hourly. If the newest data is older than this, the
@@ -65,15 +68,41 @@ export function daysSince(iso, now = Date.now()) {
   return Math.floor(diff / (24 * 60 * 60 * 1000))
 }
 
+async function fetchJson(url) {
+  // 'no-cache' lets the browser reuse its copy when the server says it has not
+  // changed (a tiny 304 reply) but never shows an out-of-date feed.
+  const res = await fetch(url, { cache: 'no-cache' })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return res.json()
+}
+
+const isFeed = (data) => Boolean(data && Array.isArray(data.advisories))
+
+// One shared request for the full feed, so the list page (when someone
+// searches) and the detail pages never download the 3 MB file twice.
+let fullFeedRequest = null
+export function loadFullFeed() {
+  if (!fullFeedRequest) {
+    fullFeedRequest = fetchJson(WATCH_FEED_URL)
+      .then((data) => {
+        if (!isFeed(data)) throw new Error('Unexpected feed format')
+        return data
+      })
+      .catch((e) => {
+        fullFeedRequest = null
+        throw e
+      })
+  }
+  return fullFeedRequest
+}
+
 /** Fetches a JSON feed. Returns { status, data, error, retry }. */
 export function useWatchJson(url) {
   const [state, setState] = useState({ status: 'loading', data: null, error: null })
   const load = useCallback(async () => {
     setState({ status: 'loading', data: null, error: null })
     try {
-      const res = await fetch(url, { cache: 'no-store' })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      const data = await res.json()
+      const data = await fetchJson(url)
       setState({ status: 'ready', data, error: null })
     } catch (e) {
       setState({ status: 'error', data: null, error: e })
@@ -81,6 +110,95 @@ export function useWatchJson(url) {
   }, [url])
   useEffect(() => { load() }, [load])
   return { ...state, retry: load }
+}
+
+/**
+ * Feed for the list page. Loads the slim index first; if it is missing or
+ * malformed, falls back to the full advisories.json so the page still works.
+ * Returns { status, data, error, retry, isFull, full, loadFull }:
+ *   data     the lite (or full, on fallback) feed: every advisory with the fields rows, stats and filters use
+ *   full     the full feed once loaded (descriptions etc.), else null
+ *   loadFull starts the background download of the full feed (safe to call repeatedly)
+ */
+export function useWatchListFeed() {
+  const [state, setState] = useState({ status: 'loading', data: null, error: null, isFull: false })
+  const [full, setFull] = useState(null)
+  const load = useCallback(async () => {
+    setState({ status: 'loading', data: null, error: null, isFull: false })
+    try {
+      let data
+      try {
+        data = await fetchJson(WATCH_LITE_URL)
+        if (!isFeed(data)) throw new Error('Unexpected lite feed format')
+        setState({ status: 'ready', data, error: null, isFull: false })
+      } catch {
+        data = await loadFullFeed()
+        setFull(data)
+        setState({ status: 'ready', data, error: null, isFull: true })
+      }
+    } catch (e) {
+      setState({ status: 'error', data: null, error: e, isFull: false })
+    }
+  }, [])
+  useEffect(() => { load() }, [load])
+  const loadFull = useCallback(() => {
+    loadFullFeed().then(setFull, () => {})
+  }, [])
+  return { ...state, full, retry: load, loadFull }
+}
+
+const EMBEDDED_ID = 'watch-advisory'
+
+/** The advisory pre-built into this page's HTML at build time, if it is the one asked for. */
+function readEmbeddedAdvisory(cveId) {
+  if (typeof document === 'undefined') return null
+  const el = document.getElementById(EMBEDDED_ID)
+  if (!el) return null
+  try {
+    const data = JSON.parse(el.textContent)
+    const a = data?.advisory
+    return a && a.cveId && a.cveId.toLowerCase() === (cveId || '').toLowerCase() ? data : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * One advisory for the detail page. Pages that were pre-built for search
+ * engines carry their own copy of the advisory, so they open without any
+ * download. Every other CVE reads the full feed, exactly as before.
+ * Returns { status, advisory, generatedAt, error, retry }.
+ */
+export function useWatchAdvisory(cveId) {
+  const [state, setState] = useState(() => {
+    const embedded = readEmbeddedAdvisory(cveId)
+    return embedded
+      ? { status: 'ready', advisory: embedded.advisory, generatedAt: embedded.generatedAt, error: null }
+      : { status: 'loading', advisory: null, generatedAt: null, error: null }
+  })
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    const embedded = readEmbeddedAdvisory(cveId)
+    if (embedded) {
+      setState({ status: 'ready', advisory: embedded.advisory, generatedAt: embedded.generatedAt, error: null })
+      return undefined
+    }
+    let cancelled = false
+    setState({ status: 'loading', advisory: null, generatedAt: null, error: null })
+    loadFullFeed().then(
+      (feed) => {
+        if (cancelled) return
+        const advisory = feed.advisories.find((a) => a.cveId.toLowerCase() === (cveId || '').toLowerCase()) || null
+        setState({ status: 'ready', advisory, generatedAt: feed.generatedAt, error: null })
+      },
+      (error) => {
+        if (!cancelled) setState({ status: 'error', advisory: null, generatedAt: null, error })
+      },
+    )
+    return () => { cancelled = true }
+  }, [cveId, attempt])
+  const retry = useCallback(() => setAttempt((n) => n + 1), [])
+  return { ...state, retry }
 }
 
 export function filterAdvisories(list, { q, vendor, severity, date, ransomwareOnly, sort }) {

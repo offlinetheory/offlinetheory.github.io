@@ -17,8 +17,18 @@ import {
   collectionJsonLd,
   jsonLdScript,
   pageTitle,
+  watchAdvisoryDescription,
+  watchAdvisoryJsonLd,
+  watchAdvisoryTitle,
   websiteJsonLd,
 } from './src/data/seo.js'
+import { writeLiteFeed } from './scripts/watch-lite.mjs'
+import {
+  renderEmbeddedAdvisory,
+  renderWatchAdvisoryNoscript,
+  renderWatchIndexNoscript,
+  selectWatchPages,
+} from './scripts/watch-pages.mjs'
 
 // BASE_PATH lets the same code run at the domain root (dev, Netlify, Vercel)
 // or under a subpath such as GitHub Pages: BASE_PATH=/offline-theory/
@@ -258,7 +268,7 @@ function staticRoutes() {
       const setAttr = (doc, pattern, value, tag) =>
         setOrInsert(doc, pattern, `$1${esc(value)}$2`, tag)
 
-      const page = ({ title, desc, ogDesc, route, type = 'website', image, publishedTime, author, jsonLd, noindex = false, article = null, noscriptHtml = null }) => {
+      const page = ({ title, desc, ogDesc, route, type = 'website', image, publishedTime, author, jsonLd, noindex = false, article = null, noscriptHtml = null, embeddedHtml = null }) => {
         const full = title ? pageTitle(title) : HOME_OG_TITLE
         const url = route == null ? null : `${siteUrl}/${route ? route + '/' : ''}`
         const socialDesc = ogDesc || desc
@@ -316,6 +326,9 @@ function staticRoutes() {
         if (noscriptHtml) {
           out = out.replace(/<noscript>[\s\S]*?<\/noscript>/, () => noscriptHtml)
         }
+        if (embeddedHtml) {
+          out = out.replace('<div id="root"></div>', (m) => `${m}\n    ${embeddedHtml}`)
+        }
         return out
       }
 
@@ -329,6 +342,20 @@ function staticRoutes() {
         .sort()
         .at(-1)
       const latestAny = [...ARTICLES.map((a) => a.date)].sort().at(-1)
+
+      // The Watch: slim list index + real pages for recent and urgent advisories.
+      // Both come from the advisories.json committed in public/watch/, so the
+      // files shipped in dist always match the full feed shipped beside them.
+      const WATCH_DESC = 'Known exploited vulnerabilities with CVSS scores, fixes and official sources, updated hourly from the CISA KEV catalog.'
+      let watchFeed = null
+      try {
+        watchFeed = JSON.parse(fs.readFileSync(path.resolve('public/watch/advisories.json'), 'utf8'))
+        if (!Array.isArray(watchFeed.advisories)) watchFeed = null
+      } catch {
+        watchFeed = null
+      }
+      if (watchFeed) writeLiteFeed(watchFeed, path.join(dist, 'watch'))
+      const watchPages = watchFeed ? selectWatchPages(watchFeed.advisories) : []
 
       const routes = [
         ...SECTIONS.map((s) => {
@@ -361,8 +388,17 @@ function staticRoutes() {
         // Pages added after the last prerender pass. Without a file here GitHub Pages answers
         // their direct addresses with a 404 status even though the page loads in a browser.
         { route: 'services', title: 'Services', desc: 'Consulting services from the editor of Offline Theory: vulnerability and risk assessments, compliance and policy writing, and security documentation.' },
-        { route: 'watch', title: 'The Watch', desc: 'Known exploited vulnerabilities with CVSS scores, fixes and official sources, updated hourly from the CISA KEV catalog.' },
+        { route: 'watch', title: 'The Watch', desc: WATCH_DESC, noscriptHtml: renderWatchIndexNoscript({ intro: WATCH_DESC, advisories: watchPages, siteUrl }) },
         { route: 'watch/daily-signal', title: 'The Daily Signal', desc: 'A consolidated daily intelligence briefing from The Watch: what is new, what changed, what is most urgent, and what to do today.' },
+        ...watchPages.map((a) => ({
+          route: `watch/${a.cveId}`,
+          title: watchAdvisoryTitle(a),
+          desc: watchAdvisoryDescription(a),
+          lastmod: a.lastUpdated || a.dateAdded,
+          jsonLd: watchAdvisoryJsonLd({ advisory: a, root: `${siteUrl}/` }),
+          noscriptHtml: renderWatchAdvisoryNoscript(a, siteUrl),
+          embeddedHtml: renderEmbeddedAdvisory(a, watchFeed.generatedAt),
+        })),
         ...ARTICLES.map((a) => {
           const cover = getSeoCover(a.thumb)
           const hashed = cover ? findHashedAsset(dist, cover.filePrefix) : null

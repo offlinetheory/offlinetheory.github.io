@@ -1,12 +1,13 @@
 # THE WATCH — JSON feeds
 
 Machine-readable feeds for THE WATCH, the Offline Theory cybersecurity
-intelligence feed. Both files are rebuilt hourly by
+intelligence feed. All three files are rebuilt hourly by
 `.github/workflows/watch-update.yml`, which runs `scripts/build-watch.mjs`.
 
 ## Endpoints
 
 - `GET /watch/advisories.json` — the full advisory feed.
+- `GET /watch/advisories-lite.json` — a slim index of the same advisories (same order, about 1/6 of the size), used by The Watch page so it opens fast on phones. It keeps only `cveId`, `vendor`, `product`, `vulnerabilityName`, `dueDate`, `dateAdded`, `knownRansomwareCampaignUse` and `cvss` (`baseScore`, `baseSeverity`), plus the same `generatedAt`, `catalogVersion`, `catalogDateReleased` and `counts` header. It is always derived from `advisories.json` (`scripts/watch-lite.mjs`), so the two cannot disagree. Use `advisories.json` for descriptions, required actions, notes and sources.
 - `GET /watch/daily-signal.json` — the Daily Signal briefing for today.
 
 ## advisories.json
@@ -122,3 +123,15 @@ Rules for curated entries:
 - Consumers should poll at most hourly and use `generatedAt` to decide
   whether the feed is fresh. Data older than 25 hours should be treated
   as stale.
+
+## Pre-built advisory pages
+
+At build time (`npm run build`), `vite.config.js` writes a real HTML page at
+`/watch/<CVE-ID>/` for every advisory added in the last 90 days, every advisory
+whose fix is due within the next 14 days, and every curated vendor advisory
+(capped at 200 pages). Each page carries its own title, description, canonical
+address, Open Graph tags, structured data (TechArticle and BreadcrumbList), and a
+plain-HTML summary, and is listed in `sitemap.xml`. Every other CVE still opens
+through the app exactly as before. The build also regenerates
+`advisories-lite.json` from `advisories.json`, so a build never ships a missing or
+out-of-date lite file.

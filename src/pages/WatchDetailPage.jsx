@@ -2,27 +2,25 @@ import { useParams } from 'react-router-dom'
 import { Link } from '../components/SlashLink.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import Newsletter from '../components/Newsletter.jsx'
-import { useMeta } from '../hooks/useMeta.js'
+import { useMeta, siteOrigin } from '../hooks/useMeta.js'
+import { watchAdvisoryDescription, watchAdvisoryJsonLd, watchAdvisoryTitle } from '../data/seo.js'
 import {
-  WATCH_FEED_URL,
   exploitationLabel,
   formatDate,
   formatDateTime,
   severityOf,
-  useWatchJson,
+  useWatchAdvisory,
 } from '../data/watch.js'
 import './WatchDetailPage.css'
 
 export default function WatchDetailPage() {
   const { cveId } = useParams()
-  const { status, data: feed, error, retry } = useWatchJson(WATCH_FEED_URL)
-  const advisory = feed?.advisories?.find((a) => a.cveId.toLowerCase() === (cveId || '').toLowerCase())
+  const { status, advisory, generatedAt, error, retry } = useWatchAdvisory(cveId)
 
   useMeta({
-    title: advisory ? `${advisory.cveId} / ${advisory.vendor || ''} ${advisory.product || ''}`.trim() : 'Advisory',
-    description: advisory
-      ? `${advisory.cveId}: ${advisory.vulnerabilityName || ''} ${exploitationLabel(advisory)} — tracked by The Watch.`
-      : 'An advisory tracked by The Watch.',
+    title: advisory ? watchAdvisoryTitle(advisory) : 'Advisory',
+    description: advisory ? watchAdvisoryDescription(advisory) : 'An advisory tracked by The Watch.',
+    jsonLd: advisory ? watchAdvisoryJsonLd({ advisory, root: `${siteOrigin()}/` }) : undefined,
   })
 
   return (
@@ -48,7 +46,7 @@ export default function WatchDetailPage() {
         </div>
       )}
 
-      {status === 'ready' && feed && !advisory && (
+      {status === 'ready' && !advisory && (
         <div className="watch-state" role="status">
           <p className="watch-state__title serif-head">{cveId} is not in the feed.</p>
           <p className="watch-state__body">
@@ -165,7 +163,7 @@ export default function WatchDetailPage() {
 
           <p className="watch-detail__meta meta">
             First seen in this feed {formatDate(advisory.firstSeen)} / Last updated {formatDate(advisory.lastUpdated)} /
-            Revision {advisory.revision} / Feed generated {formatDateTime(feed.generatedAt)}
+            Revision {advisory.revision} / Feed generated {formatDateTime(generatedAt)}
           </p>
           <p><Link className="btn btn--ghost" to="/watch">Back to The Watch</Link></p>
         </>

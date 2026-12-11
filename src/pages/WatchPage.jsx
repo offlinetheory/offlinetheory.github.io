@@ -1,17 +1,16 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from '../components/SlashLink.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import WatchRow from '../components/WatchRow.jsx'
 import Newsletter from '../components/Newsletter.jsx'
 import { useMeta } from '../hooks/useMeta.js'
 import {
-  WATCH_FEED_URL,
   filterAdvisories,
   formatDateTime,
   isStale,
   isDueSoon,
   daysSince,
-  useWatchJson,
+  useWatchListFeed,
   vendorCounts,
 } from '../data/watch.js'
 import './WatchPage.css'
@@ -19,7 +18,7 @@ import './WatchPage.css'
 const PAGE_SIZE = 25
 
 export default function WatchPage() {
-  const { status, data: feed, error, retry } = useWatchJson(WATCH_FEED_URL)
+  const { status, data: feed, full, error, retry, loadFull } = useWatchListFeed()
   const [q, setQ] = useState('')
   const [vendor, setVendor] = useState('all')
   const [severity, setSeverity] = useState('all')
@@ -33,7 +32,11 @@ export default function WatchPage() {
     description: 'Known exploited vulnerabilities with CVSS scores, fixes and official sources, updated hourly from the CISA KEV catalog.',
   })
 
-  const advisories = useMemo(() => feed?.advisories || [], [feed])
+  // The page opens on a slim index (everything rows, stats and filters need).
+  // Descriptions live only in the full feed, so it is fetched in the background
+  // as soon as someone clicks into the search box, and searches use it once it arrives.
+  const advisories = useMemo(() => full?.advisories || feed?.advisories || [], [full, feed])
+  useEffect(() => { if (q.trim() !== '') loadFull() }, [q, loadFull])
   const vendors = useMemo(() => vendorCounts(advisories), [advisories])
   const filtered = useMemo(
     () => filterAdvisories(advisories, { q, vendor, severity, date, ransomwareOnly, sort }),
@@ -110,6 +113,7 @@ export default function WatchPage() {
               <input
                 type="search"
                 value={q}
+                onFocus={loadFull}
                 onChange={(e) => { setQ(e.target.value); setShown(PAGE_SIZE) }}
                 placeholder="CVE, vendor, product, keyword"
                 aria-label="Search advisories"

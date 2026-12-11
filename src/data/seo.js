@@ -187,6 +187,102 @@ export function aboutJsonLd({ url, description }) {
   }
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/** 2026-12-24 -> "Dec 24, 2026" (no time zone math, the feed dates are plain calendar dates). */
+function shortDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '')
+  return m ? `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}` : null
+}
+
+function clip(text, max) {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 1)
+  return `${cut.slice(0, cut.lastIndexOf(' ') > max * 0.6 ? cut.lastIndexOf(' ') : cut.length).replace(/[\s,;:.-]+$/, '')}…`
+}
+
+/**
+ * Browser-tab / search title for an advisory page, without the site suffix
+ * (pageTitle adds " — Offline Theory"). Keeps the whole title near 60
+ * characters by dropping the product, then the vendor, if the name is long.
+ */
+export function watchAdvisoryTitle(a) {
+  const budget = 60 - ` — ${SITE_NAME}`.length
+  const vendor = (a.vendor || '').trim()
+  const product = (a.product || '').trim()
+  const both = vendor && product && !product.toLowerCase().startsWith(vendor.toLowerCase())
+    ? `${vendor} ${product}`
+    : product || vendor
+  for (const label of [both, product, vendor]) {
+    if (!label) continue
+    const t = `${a.cveId} (${label})`
+    if (t.length <= budget) return t
+  }
+  return a.cveId
+}
+
+/** Meta description (160 characters or fewer) built only from fields the feed carries. */
+export function watchAdvisoryDescription(a) {
+  const max = 160
+  const name = (a.vulnerabilityName || '').trim().replace(/[.\s]+$/, '')
+  const head = name ? `${a.cveId}: ${name}.` : `${a.cveId} is tracked by The Watch.`
+  const extras = []
+  if (a.exploitationStatus === 'known-exploited') extras.push('Known exploited (CISA KEV).')
+  else if (a.exploitationStatus === 'exploited-reported') extras.push('Exploitation reported by vendor.')
+  if (a.knownRansomwareCampaignUse) extras.push('Linked to ransomware.')
+  if (a.cvss && typeof a.cvss.baseScore === 'number') {
+    const sev = a.cvss.baseSeverity ? ` ${a.cvss.baseSeverity.charAt(0)}${a.cvss.baseSeverity.slice(1).toLowerCase()}` : ''
+    extras.push(`CVSS ${a.cvss.baseScore}${sev}.`)
+  }
+  if (a.dueDate) extras.push(`Fix due ${shortDate(a.dueDate)}.`)
+  let out = clip(head, max)
+  for (const e of extras) {
+    if (`${out} ${e}`.length <= max) out = `${out} ${e}`
+  }
+  return out
+}
+
+/** TechArticle + BreadcrumbList for one advisory page. `root` is the site origin with a trailing slash. */
+export function watchAdvisoryJsonLd({ advisory: a, root }) {
+  const url = `${root}watch/${a.cveId}/`
+  const org = organizationNode(root)
+  const headline = clip(a.vulnerabilityName ? `${a.cveId}: ${a.vulnerabilityName}` : a.cveId, 110)
+  const article = {
+    '@type': 'TechArticle',
+    '@id': `${url}#advisory`,
+    headline,
+    description: watchAdvisoryDescription(a),
+    url,
+    inLanguage: 'en-US',
+    isAccessibleForFree: true,
+    articleSection: 'The Watch',
+    keywords: [a.cveId, a.vendor, a.product].filter(Boolean).join(', '),
+    author: { '@id': org['@id'] },
+    publisher: org,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  }
+  const published = a.dateAdded || a.firstSeen
+  if (published) {
+    article.datePublished = published
+    article.dateModified = a.lastUpdated || published
+  }
+  if (a.nvdUrl) article.isBasedOn = a.nvdUrl
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      article,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: root },
+          { '@type': 'ListItem', position: 2, name: 'The Watch', item: `${root}watch/` },
+          { '@type': 'ListItem', position: 3, name: a.cveId, item: url },
+        ],
+      },
+    ],
+  }
+}
+
 export function jsonLdScript(data) {
   const json = JSON.stringify(data).replace(/</g, '\\u003c')
   return `<script type="application/ld+json" id="ot-jsonld">${json}</script>`

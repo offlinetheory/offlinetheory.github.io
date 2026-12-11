@@ -19,7 +19,9 @@
 //      wait 6.5s between calls and cache every response). Entries that cannot
 //      be enriched keep cvss: null and are marked not available; nothing is
 //      invented.
-//   5. Writes public/watch/advisories.json (the full feed) and
+//   5. Writes public/watch/advisories.json (the full feed),
+//      public/watch/advisories-lite.json (a slim index of the same advisories
+//      for fast page loads, see scripts/watch-lite.mjs) and
 //      public/watch/daily-signal.json (the Daily Signal briefing for today).
 //
 // Usage:
@@ -34,6 +36,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
+import { writeLiteFeed } from './watch-lite.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..')
@@ -519,6 +522,9 @@ async function main() {
   mkdirSync(OUT_DIR, { recursive: true })
   writeFileSync(feedPath, JSON.stringify(feed, null, 2))
   console.log(`Wrote ${feedPath} (${advisories.length} advisories)`)
+
+  // Slim index for fast page loads, written from the exact same data in the same run.
+  console.log(`Wrote ${writeLiteFeed(feed)}`)
 
   const signal = buildDailySignal(advisories, generatedAt)
   writeFileSync(join(OUT_DIR, 'daily-signal.json'), JSON.stringify(signal, null, 2))
