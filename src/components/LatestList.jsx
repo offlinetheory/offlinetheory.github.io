@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from './SlashLink.jsx'
 import { latestArticles } from '../data/articles.js'
 import { Arrow } from './Icons.jsx'
 import './LatestList.css'

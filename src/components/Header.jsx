@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
+import { NavLink } from './SlashLink.jsx'
 import Logo from './Logo.jsx'
 import SearchDialog from './SearchDialog.jsx'
 import { SearchIcon, CloseIcon } from './Icons.jsx'

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from './SlashLink.jsx'
 import { NAV } from '../data/nav.js'
 import './Footer.css'
 

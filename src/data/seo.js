@@ -1,3 +1,5 @@
+import { getSection } from './sections.js'
+
 export const SITE_NAME = 'Offline Theory'
 export const SITE_BRAND = 'OFFLINE THEORY'
 export const DEFAULT_DESC =
@@ -53,6 +55,55 @@ export function largestSrc(srcSet, fallback) {
   return best
 }
 
+const EDITOR_NAME = 'Jamiah McQuiller'
+const ORG_SAME_AS = [
+  'https://www.instagram.com/offlinetheory/',
+  'https://github.com/offlinetheory',
+]
+const EDITOR_SAME_AS = [
+  'https://www.linkedin.com/in/jamiahmcquiller',
+  'https://github.com/jamiahmcquiller',
+]
+const FLINT = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Flint',
+  addressRegion: 'MI',
+  addressCountry: 'US',
+}
+
+const rootOf = (url) => (url ? new URL('/', url).origin + '/' : undefined)
+
+/** The publication, described once so Google and AI tools can tie the site to its profiles. */
+function organizationNode(root) {
+  return {
+    '@type': 'NewsMediaOrganization',
+    '@id': `${root}#organization`,
+    name: SITE_BRAND,
+    alternateName: SITE_NAME,
+    url: root,
+    description: DEFAULT_DESC,
+    logo: { '@type': 'ImageObject', url: `${root}favicon.svg` },
+    foundingLocation: { '@type': 'Place', address: FLINT },
+    founder: { '@id': `${root}about/#editor` },
+    sameAs: ORG_SAME_AS,
+  }
+}
+
+/** The editor. Other bylines stay a plain name. */
+function personNode(root, name) {
+  if (name !== EDITOR_NAME) return { '@type': 'Person', name }
+  return {
+    '@type': 'Person',
+    '@id': `${root}about/#editor`,
+    name: EDITOR_NAME,
+    jobTitle: 'Editor',
+    url: `${root}about/`,
+    address: FLINT,
+    worksFor: { '@id': `${root}#organization` },
+    sameAs: EDITOR_SAME_AS,
+  }
+}
+
 export function articleJsonLd({
   title,
   description,
@@ -64,37 +115,75 @@ export function articleJsonLd({
   category,
 }) {
   const type = section === 'news' ? 'NewsArticle' : 'Article'
-  const data = {
-    '@context': 'https://schema.org',
+  const root = rootOf(url)
+  const article = {
     '@type': type,
     headline: title,
     description,
     datePublished: date,
     dateModified: date,
-    author: { '@type': 'Person', name: author },
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_BRAND,
-      url: url ? new URL('/', url).origin + '/' : undefined,
-    },
+    inLanguage: 'en-US',
+    isAccessibleForFree: true,
+    author: root ? personNode(root, author) : { '@type': 'Person', name: author },
+    publisher: root ? { ...organizationNode(root) } : { '@type': 'Organization', name: SITE_BRAND },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   }
-  if (image) data.image = [image]
+  if (image) article.image = [image]
   const sectionLabel = category || section
-  if (sectionLabel) data.articleSection = sectionLabel
-  if (!data.publisher.url) delete data.publisher.url
-  return data
+  if (sectionLabel) article.articleSection = sectionLabel
+  const graph = [article]
+  const sec = getSection(section)
+  if (root && sec) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: root },
+        { '@type': 'ListItem', position: 2, name: sec.name, item: `${root}${sec.slug}/` },
+        { '@type': 'ListItem', position: 3, name: title, item: url },
+      ],
+    })
+  }
+  return { '@context': 'https://schema.org', '@graph': graph }
 }
 
 export function websiteJsonLd({ url, description }) {
+  const root = rootOf(url) || url
   return {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: SITE_BRAND,
-    alternateName: SITE_NAME,
-    url,
-    description: description || HOME_OG_DESC,
-    publisher: { '@type': 'Organization', name: SITE_BRAND, url },
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${root}#website`,
+        name: SITE_BRAND,
+        alternateName: SITE_NAME,
+        url: root,
+        description: description || HOME_OG_DESC,
+        inLanguage: 'en-US',
+        publisher: { '@id': `${root}#organization` },
+      },
+      organizationNode(root),
+      { ...personNode(root, EDITOR_NAME) },
+    ],
+  }
+}
+
+export function aboutJsonLd({ url, description }) {
+  const root = rootOf(url)
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        name: pageTitle('About'),
+        url,
+        description,
+        isPartOf: { '@id': `${root}#website` },
+        about: { '@id': `${root}#organization` },
+        mainEntity: { '@id': `${root}about/#editor` },
+      },
+      organizationNode(root),
+      personNode(root, EDITOR_NAME),
+    ],
   }
 }
 

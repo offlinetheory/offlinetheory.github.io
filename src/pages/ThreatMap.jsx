@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../components/SlashLink.jsx'
 import { geoBounds, geoCentroid, geoContains, geoMercator, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import { useMeta } from '../hooks/useMeta.js'

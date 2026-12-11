@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../components/SlashLink.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { useMeta } from '../hooks/useMeta.js'
 

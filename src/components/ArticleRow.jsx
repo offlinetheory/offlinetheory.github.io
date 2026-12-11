@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from './SlashLink.jsx'
 import { getSection } from '../data/sections.js'
 import { formatDate } from '../data/articles.js'
 import { THUMBS } from '../data/images.js'

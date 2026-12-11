@@ -1,5 +1,6 @@
 import { Fragment, useRef } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import { Link } from '../components/SlashLink.jsx'
 import { getArticle, articlesInSection, formatDate, listedArticles } from '../data/articles.js'
 import { getSection } from '../data/sections.js'
 import { THUMBS } from '../data/images.js'

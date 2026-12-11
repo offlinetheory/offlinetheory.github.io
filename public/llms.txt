@@ -1,0 +1,50 @@
+# OFFLINE THEORY
+
+> OFFLINE THEORY is an independent cybersecurity publication ("The Digital Security Journal") edited by Jamiah McQuiller in Flint, Michigan, USA. It publishes plain-language breach news, analysis, privacy and security guides, tool explainers, free security-awareness training, and a live cyber threat map. It writes for everyday people worried about breaches and scams, small business owners, IT and security professionals, students, and people getting into cybersecurity, with extra attention to Michigan.
+
+Each breach article separates what a company has confirmed from what is only claimed (for example by a ransomware gang), gives a timeline in US Eastern time, cites its sources, and ends with what readers should do. Some guides contain affiliate links; how the site earns money is explained on the disclosure page. All articles are free to read.
+
+## Sections
+
+- [Home](https://offlinetheory.github.io/): Latest stories across the site
+- [News](https://offlinetheory.github.io/news/): Breach and cyberattack reporting, with what is confirmed, what is not, and what to do
+- [Analysis](https://offlinetheory.github.io/analysis/): Longer pieces on incidents, including Michigan and Flint cases
+- [Tools](https://offlinetheory.github.io/tools/): Explainers on privacy and security tools and services
+- [Guides](https://offlinetheory.github.io/guides/): Step-by-step security guides for non-experts
+- [Training](https://offlinetheory.github.io/awareness-training/): Free security-awareness training episodes
+- [Live Cyber Threat Map](https://offlinetheory.github.io/threat-map/): A map of threat reports and exploited vulnerabilities from public data feeds
+- [The Watch](https://offlinetheory.github.io/watch/): Known exploited vulnerabilities with severity scores, fixes and official sources, updated hourly
+- [News feed (RSS)](https://offlinetheory.github.io/rss.xml): Every published article, newest first
+
+## Michigan coverage
+
+- [When County Government Goes Dark](https://offlinetheory.github.io/article/genesee-county-2019-ransomware-attack-analysis/): The 2019 Genesee County ransomware attack, from public records
+- [Two Ransomware Attacks in a Year: What McLaren's Breaches Mean for Flint](https://offlinetheory.github.io/article/mclaren-ransomware-attacks-flint-analysis/): McLaren Health Care's ransomware incidents and the Flint impact
+- [LG Energy Solution Shuts Down Its Systems Worldwide After a Cyberattack](https://offlinetheory.github.io/article/lg-energy-solution-cyberattack-december-2026/): Includes the company's Michigan sites in Holland, Lansing and Troy
+- [Cyberattacks Disrupted Unemployment Systems in at Least 17 States. A Separate Vendor Outage Left Michigan's SIGMA Offline.](https://offlinetheory.github.io/article/state-unemployment-cgi-payment-outage-december-2026/): State unemployment systems and the Michigan SIGMA outage
+
+## Guides for readers
+
+- [Data Removal Services, Explained](https://offlinetheory.github.io/article/data-removal-services-guide-2026/): What Incogni, DeleteMe and Optery can and cannot remove, and how to do it yourself for free
+- [Email Aliases, Explained](https://offlinetheory.github.io/article/email-aliases-guide-2026/): Giving every site its own address
+- [How to Spot a Phish Before You Click](https://offlinetheory.github.io/article/how-to-spot-a-phish-before-you-click/)
+- [Social Engineering: The Call, the Text, the 'Urgent' Wire Request](https://offlinetheory.github.io/article/social-engineering-the-call-the-text-the-urgent-wire-request/)
+- [Ransomware: How It Gets In and How to Stay Recoverable](https://offlinetheory.github.io/article/ransomware-how-it-gets-in-and-how-to-stay-recoverable/)
+
+## Recent breach coverage
+
+- [State unemployment cyberattacks and Michigan SIGMA outage (December 2026)](https://offlinetheory.github.io/article/state-unemployment-cgi-payment-outage-december-2026/)
+- [LG Energy Solution cyberattack (December 2026)](https://offlinetheory.github.io/article/lg-energy-solution-cyberattack-december-2026/)
+- [Woolworths customer database breach (December 2026)](https://offlinetheory.github.io/article/woolworths-data-breach-december-2026/)
+- [DoorDash AI-assisted data breach (December 2026)](https://offlinetheory.github.io/article/doordash-ai-assisted-data-breach-december-2026/)
+- [Accenture and Foxconn security incidents (December 2026)](https://offlinetheory.github.io/article/accenture-foxconn-ransomware-claims-december-2026/)
+- [LifeStance Health data leak (December 2026)](https://offlinetheory.github.io/article/lifestance-health-data-leak-ransomware-claim-december-2026/)
+- [College Board data breach (November 2026)](https://offlinetheory.github.io/article/college-board-data-breach-css-profile-november-2026/)
+- [1Password customer data incident (November 2026)](https://offlinetheory.github.io/article/1password-github-account-breach-customer-data-november-2026/)
+
+## About
+
+- [About OFFLINE THEORY](https://offlinetheory.github.io/about/): Mission, principles and editor
+- [Affiliate and sponsorship disclosure](https://offlinetheory.github.io/disclosure/)
+- [Privacy policy](https://offlinetheory.github.io/privacy/)
+- [Editor on LinkedIn: Jamiah McQuiller](https://www.linkedin.com/in/jamiahmcquiller)

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { Link } from './SlashLink.jsx'
 import { searchArticles } from '../data/articles.js'
 import { getSection } from '../data/sections.js'
 import { CloseIcon, Arrow } from './Icons.jsx'

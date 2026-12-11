@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from './SlashLink.jsx'
 import { formatDate, severityOf } from '../data/watch.js'
 import { Arrow } from './Icons.jsx'
 import './WatchRow.css'

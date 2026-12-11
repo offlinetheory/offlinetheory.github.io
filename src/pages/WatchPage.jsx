@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../components/SlashLink.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import WatchRow from '../components/WatchRow.jsx'
 import Newsletter from '../components/Newsletter.jsx'
@@ -30,7 +30,7 @@ export default function WatchPage() {
 
   useMeta({
     title: 'The Watch',
-    description: 'A cybersecurity intelligence feed of known exploited vulnerabilities, with CVSS scores, fixes, and official sources. Updated hourly from the CISA KEV catalog and curated vendor advisories.',
+    description: 'Known exploited vulnerabilities with CVSS scores, fixes and official sources, updated hourly from the CISA KEV catalog.',
   })
 
   const advisories = useMemo(() => feed?.advisories || [], [feed])
