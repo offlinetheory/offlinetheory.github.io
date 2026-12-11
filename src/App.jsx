@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx'
 import SectionPage from './pages/SectionPage.jsx'
 import ArticlePage from './pages/ArticlePage.jsx'
 import AboutPage from './pages/AboutPage.jsx'
+import MichiganPage from './pages/MichiganPage.jsx'
 import ServicesPage from './pages/ServicesPage.jsx'
 import SearchPage from './pages/SearchPage.jsx'
 import PrivacyPage from './pages/PrivacyPage.jsx'
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/tools" element={<SectionPage slug="tools" />} />
           <Route path="/guides" element={<SectionPage slug="guides" />} />
           <Route path="/awareness-training" element={<SectionPage slug="awareness-training" />} />
+          <Route path="/michigan" element={<MichiganPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/search" element={<SearchPage />} />

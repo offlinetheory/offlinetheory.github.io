@@ -11,6 +11,9 @@ export default function AboutPage() {
     description,
     image: 'https://jamiahmcquiller.github.io/images/Portfolio.jpeg',
     imageAlt: 'Jamiah McQuiller, founder and editor of Offline Theory',
+    imageWidth: 6141,
+    imageHeight: 4096,
+    imageType: 'image/jpeg',
     jsonLd: aboutJsonLd({ url: `${siteOrigin()}/about/`, description }),
   })
   return (

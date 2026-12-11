@@ -1,6 +1,9 @@
 // Most editorial content is fictional placeholder copy written for this build.
 // Articles with placeholder: false are real editorial copy.
 
+import { ANSWERS } from './answers.js'
+import { isMichiganStory } from './michigan.js'
+
 export const ARTICLES = [
   // ── The Digital Security Journal (homepage left column) ──────────────
   {
@@ -3055,7 +3058,7 @@ export const ARTICLES = [
   {
     slug: 'state-unemployment-cgi-payment-outage-december-2026',
     title: 'Cyberattacks Disrupted Unemployment Systems in at Least 17 States. A Separate Vendor Outage Left Michigan\u2019s SIGMA Offline.',
-    seoTitle: 'State Unemployment Cyberattacks and Michigan SIGMA Outage, December 2026',
+    seoTitle: 'Unemployment Attacks, Michigan SIGMA Outage',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -3303,6 +3306,10 @@ export const PRODUCTS = [
   { slug: 'bundle-field-guide-checklist', title: 'Bundle: Field Guide + Hardening Checklist', format: 'PDFs + spreadsheet', price: '$29', status: 'Available', buyUrl: 'https://theoryjournal.gumroad.com/l/lkusx' },
 ]
 
+// Answer-first blocks (quickAnswer, faq) live in answers.js so they can be
+// reviewed in one place; they are attached to their articles here.
+for (const a of ARTICLES) if (ANSWERS[a.slug]) Object.assign(a, ANSWERS[a.slug])
+
 export const getArticle = (slug) => ARTICLES.find((a) => a.slug === slug)
 export const journalIssues = () => ARTICLES.filter((a) => a.journal)
 // Homepage right column ("Latest"): the newest listed articles by date, capped
@@ -3335,6 +3342,33 @@ export const articlesInSection = (section) =>
   listedArticles().filter((a) => a.section === section || (a.alsoIn || []).includes(section)).sort((a, b) => b.date.localeCompare(a.date))
 // Homepage left column: newest News stories that have a cover image.
 export const HOME_NEWS_COUNT = 4
+// Tags too common to say two stories are related.
+const GENERIC_TAGS = new Set(['incident', 'phishing', 'data breach', 'analysis', 'cyberattack', 'tools', 'privacy'])
+
+/**
+ * "Continue reading" picks for an article: listed articles only. An explicit
+ * `related` list on the article comes first; then other Michigan stories for
+ * a Michigan story; then the stories sharing the most specific tags; then the
+ * newest in the same section.
+ */
+export function relatedArticles(a, count = 3) {
+  const pool = listedArticles().filter((x) => x.slug !== a.slug)
+  const tags = new Set((a.tags || []).filter((t) => !GENERIC_TAGS.has(t)))
+  const mi = isMichiganStory(a.slug)
+  const scored = pool.map((x, i) => {
+    let score = 0
+    if ((a.related || []).includes(x.slug)) score += 100 - a.related.indexOf(x.slug)
+    if (mi && isMichiganStory(x.slug)) score += 10
+    score += (x.tags || []).filter((t) => tags.has(t)).length * 3
+    if (x.section === a.section) score += 1
+    return { x, i, score }
+  })
+  return scored
+    .sort((p, q) => q.score - p.score || q.x.date.localeCompare(p.x.date) || p.i - q.i)
+    .slice(0, count)
+    .map(({ x }) => x)
+}
+
 export const homeNewsArticles = (count = HOME_NEWS_COUNT) =>
   articlesInSection('news').filter((a) => a.thumb).slice(0, count)
 

@@ -18,6 +18,7 @@ Each breach article separates what a company has confirmed from what is only cla
 
 ## Michigan coverage
 
+- [Michigan](https://offlinetheory.github.io/michigan/): Every Michigan story in one place, from Flint and Genesee County to state systems
 - [When County Government Goes Dark](https://offlinetheory.github.io/article/genesee-county-2019-ransomware-attack-analysis/): The 2019 Genesee County ransomware attack, from public records
 - [Two Ransomware Attacks in a Year: What McLaren's Breaches Mean for Flint](https://offlinetheory.github.io/article/mclaren-ransomware-attacks-flint-analysis/): McLaren Health Care's ransomware incidents and the Flint impact
 - [LG Energy Solution Shuts Down Its Systems Worldwide After a Cyberattack](https://offlinetheory.github.io/article/lg-energy-solution-cyberattack-december-2026/): Includes the company's Michigan sites in Holland, Lansing and Troy

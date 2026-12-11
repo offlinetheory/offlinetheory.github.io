@@ -4,7 +4,7 @@ export const SITE_NAME = 'Offline Theory'
 export const SITE_BRAND = 'OFFLINE THEORY'
 export const DEFAULT_DESC =
   'Independent cybersecurity news, analysis and plain-language guides on breaches, privacy and the tools that protect you.'
-export const HOME_OG_TITLE = 'Offline Theory — Cybersecurity News and Guides'
+export const HOME_OG_TITLE = 'OFFLINE THEORY — Cybersecurity News and Guides'
 export const HOME_OG_DESC = DEFAULT_DESC
 
 export const DEFAULT_SOCIAL = {
@@ -63,6 +63,7 @@ const ORG_SAME_AS = [
 const EDITOR_SAME_AS = [
   'https://www.linkedin.com/in/jamiahmcquiller',
   'https://github.com/jamiahmcquiller',
+  'https://jamiahmcquiller.github.io/',
   'https://jamiahmcquiller.github.io/about.html',
 ]
 const FLINT = {
@@ -115,6 +116,7 @@ export function articleJsonLd({
   author,
   section,
   category,
+  faq,
 }) {
   const type = section === 'news' ? 'NewsArticle' : 'Article'
   const root = rootOf(url)
@@ -145,7 +147,64 @@ export function articleJsonLd({
       ],
     })
   }
+  // Question-and-answer label for the article's visible "Questions readers ask"
+  // block. The text matches what is shown on the page word for word.
+  if (url && faq?.length) graph.push(faqPageNode(url, faq))
   return { '@context': 'https://schema.org', '@graph': graph }
+}
+
+/** Plain text of an inline value (string, or array of strings and { text } link parts). */
+export function plainText(value) {
+  if (value == null) return ''
+  if (typeof value === 'string') return value
+  if (Array.isArray(value)) return value.map(plainText).join('')
+  return value.text || ''
+}
+
+function faqPageNode(url, faq) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    url,
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: plainText(f.q),
+      acceptedAnswer: { '@type': 'Answer', text: plainText(f.a) },
+    })),
+  }
+}
+
+/** Michigan coverage hub: a collection page about Michigan, listing the stories it links to. */
+export function michiganJsonLd({ name, description, url, items }) {
+  const root = rootOf(url)
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#page`,
+        name,
+        description,
+        url,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': `${root}#website` },
+        publisher: { '@id': `${root}#organization` },
+        about: { '@type': 'State', name: 'Michigan', containedInPlace: { '@type': 'Country', name: 'United States' } },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: it.url, name: it.name })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: root },
+          { '@type': 'ListItem', position: 2, name: 'Michigan', item: url },
+        ],
+      },
+      organizationNode(root),
+    ],
+  }
 }
 
 export function websiteJsonLd({ url, description }) {
@@ -156,8 +215,9 @@ export function websiteJsonLd({ url, description }) {
       {
         '@type': 'WebSite',
         '@id': `${root}#website`,
+        // Google's site-name signal: the preferred name plus the other spelling.
         name: SITE_BRAND,
-        alternateName: SITE_NAME,
+        alternateName: [SITE_NAME],
         url: root,
         description: description || HOME_OG_DESC,
         inLanguage: 'en-US',

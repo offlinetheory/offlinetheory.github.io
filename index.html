@@ -12,6 +12,8 @@
     <link rel="canonical" href="https://offlinetheory.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OFFLINE THEORY" />
+    <meta name="application-name" content="OFFLINE THEORY" />
+    <meta name="apple-mobile-web-app-title" content="OFFLINE THEORY" />
     <meta property="og:title" content="OFFLINE THEORY — The Digital Security Journal" />
     <meta property="og:description" content="Independent perspectives on cybersecurity, technology, and internet culture." />
     <meta property="og:url" content="https://offlinetheory.github.io/" />
@@ -26,38 +28,29 @@
     <meta name="twitter:image" content="https://offlinetheory.github.io/assets/offline-theory-social.png" />
     <link rel="alternate" type="application/rss+xml" title="OFFLINE THEORY" href="https://offlinetheory.github.io/rss.xml" />
     <meta name="twitter:image:alt" content="OFFLINE THEORY — The Digital Security Journal" />
-      <script type="application/ld+json">
+    <!-- Default structured data. The build replaces this block on every page
+         (id="ot-jsonld") with that page's own schema from src/data/seo.js, so
+         each page carries exactly one consistent set of labels. -->
+    <script type="application/ld+json" id="ot-jsonld">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Organization",
-          "@id": "https://offlinetheory.github.io/#organization",
-          "name": "Offline Theory",
-          "url": "https://offlinetheory.github.io/",
-          "description": "An independent digital security journal: reporting, analysis, field guides, and THE WATCH, a live feed of known exploited vulnerabilities.",
-          "founder": { "@id": "https://jamiahmcquiller.github.io/about.html#person" },
-          "editor": { "@id": "https://jamiahmcquiller.github.io/about.html#person" }
-        },
-        {
-          "@type": "Person",
-          "@id": "https://jamiahmcquiller.github.io/about.html#person",
-          "name": "Jamiah McQuiller",
-          "url": "https://jamiahmcquiller.github.io/about.html",
-          "jobTitle": "Cybersecurity Analyst",
-          "image": "https://jamiahmcquiller.github.io/images/Portfolio.jpeg",
-          "sameAs": [
-            "https://www.linkedin.com/in/jamiahmcquiller/",
-            "https://github.com/jamiahmcquiller",
-            "https://jamiahmcquiller.github.io/"
-          ]
-        },
-        {
           "@type": "WebSite",
           "@id": "https://offlinetheory.github.io/#website",
-          "name": "Offline Theory",
+          "name": "OFFLINE THEORY",
+          "alternateName": ["Offline Theory"],
           "url": "https://offlinetheory.github.io/",
+          "inLanguage": "en-US",
           "publisher": { "@id": "https://offlinetheory.github.io/#organization" }
+        },
+        {
+          "@type": "NewsMediaOrganization",
+          "@id": "https://offlinetheory.github.io/#organization",
+          "name": "OFFLINE THEORY",
+          "alternateName": "Offline Theory",
+          "url": "https://offlinetheory.github.io/",
+          "founder": { "@id": "https://offlinetheory.github.io/about/#editor" }
         }
       ]
     }

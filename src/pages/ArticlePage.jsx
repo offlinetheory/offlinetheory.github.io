@@ -1,7 +1,8 @@
 import { Fragment, useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import { Link } from '../components/SlashLink.jsx'
-import { getArticle, articlesInSection, formatDate, listedArticles } from '../data/articles.js'
+import { getArticle, formatDate, relatedArticles } from '../data/articles.js'
+import { isMichiganStory } from '../data/michigan.js'
 import { getSection } from '../data/sections.js'
 import { THUMBS } from '../data/images.js'
 import { getSeoCover } from '../data/covers.js'
@@ -114,12 +115,15 @@ export default function ArticlePage() {
       author: a.author,
       section: a.section,
       category: a.category,
+      faq: a.faq,
     }),
   } : { title: 'Not found' })
   if (!a) return <NotFound />
 
   const section = getSection(a.section)
-  const related = [...articlesInSection(a.section), ...listedArticles()].filter((x, i, arr) => x.slug !== a.slug && arr.indexOf(x) === i).slice(0, 3)
+  const related = relatedArticles(a)
+  // Quick answer opens the body, after an affiliate disclosure if the article starts with one.
+  const answerAt = a.body[0]?.type === 'disclosure' ? 1 : 0
   // Optional timeline sits just before the first section heading (or after the intro).
   const firstH2 = a.body.findIndex((b) => b.type === 'h2')
   // Optional incident card and timeline share one slot: just before the first section heading.
@@ -183,11 +187,28 @@ export default function ArticlePage() {
       <div className="article__body">
         {a.body.map((b, i) => (
           <Fragment key={i}>
+            {i === answerAt && a.quickAnswer && (
+              <aside className="article__answer" aria-labelledby="quick-answer-h">
+                <h2 id="quick-answer-h" className="label">Quick answer</h2>
+                <p>{a.quickAnswer}</p>
+              </aside>
+            )}
             {i === factsAt && a.incident && <IncidentCard incident={a.incident} />}
             {i === factsAt && a.timeline?.length > 0 && <Timeline steps={a.timeline} label={a.timelineLabel || 'Timeline'} />}
             <Block block={b} />
           </Fragment>
         ))}
+        {a.faq?.length > 0 && (
+          <section className="article__faq" aria-labelledby="faq-h">
+            <h2 id="faq-h">Questions readers ask</h2>
+            {a.faq.map((f) => (
+              <div key={f.q} className="article__faq-item">
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </section>
+        )}
         {a.quiz && a.video && <WatchQuiz key={a.slug} quiz={a.quiz} unlocked={watch.complete} percent={watch.percent} />}
         {a.placeholder !== false && (
           <p className="article__fiction meta">Editorial placeholder: this article is sample copy for the Offline Theory site build.</p>
@@ -195,6 +216,9 @@ export default function ArticlePage() {
         <ul className="article__tags" aria-label="Tags">
           {a.tags.map((t) => <li key={t}><Link to={`/search?q=${encodeURIComponent(t)}`} className="meta">{t}</Link></li>)}
         </ul>
+        {isMichiganStory(a.slug) && (
+          <p className="article__hub meta"><Link to="/michigan">More Michigan coverage</Link></p>
+        )}
       </div>
 
       <section className="article__related" aria-labelledby="related-h">

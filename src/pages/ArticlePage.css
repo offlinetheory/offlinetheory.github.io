@@ -100,6 +100,19 @@
   background: var(--beige); padding: 18px 20px; overflow-x: auto; border-left: 2px solid var(--ink);
   font: 400 13.5px/1.6 var(--font-mono);
 }
+/* Answer-first blocks: Quick answer at the top, Questions readers ask near the end. */
+.article__body .article__answer {
+  padding: 18px 0 20px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+}
+.article__body .article__answer h2.label { margin: 0 0 8px; font: 700 11px/1.35 var(--font-headline); }
+.article__body .article__answer p { margin: 0; font-size: 1.04em; line-height: 1.55; }
+.article__faq { margin-top: 2.4em !important; padding-top: 4px; border-top: 1px solid var(--beige-dark); }
+.article__body .article__faq h2 { margin-top: 1em; }
+.article__faq-item { margin-top: 1.2em; }
+.article__body .article__faq-item h3 { margin: 0; font: 700 20px/1.3 var(--font-serif); }
+.article__faq-item p { margin: 0.35em 0 0; }
+.article__hub { margin-top: 1.4em !important; }
+.article__body .article__hub a { text-decoration: none; border-bottom: 1px solid var(--ink); }
 .article__fiction { margin-top: 2.4em !important; color: var(--gray); }
 .article__tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .article__tags a { display: inline-block; border: 1px solid var(--ink); padding: 6px 9px; }

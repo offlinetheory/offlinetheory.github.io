@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: 'IndexNow: send every page in the sitemap (one-time full submission), not just new or changed ones'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -55,6 +60,22 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
           # VITE_BEEHIIV_FORM_ID: ${{ vars.BEEHIIV_FORM_ID }}   # optional override; default is the official Slim Inline embed
+      # IndexNow, step 1: list pages that are new or changed compared with
+      # the live sitemap (the previous deploy). main only; never blocks.
+      - name: IndexNow — list new or changed pages
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node scripts/ping-indexnow.mjs list --sitemap dist/sitemap.xml --out indexnow-urls.txt ${{ inputs.indexnow_all && '--all' || '' }}
+      - name: IndexNow — keep the list for after deploy
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-urls
+          path: indexnow-urls.txt
+          if-no-files-found: ignore
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -68,3 +89,32 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # IndexNow, step 2: only after the deploy succeeded, tell Bing and other
+  # IndexNow search engines about the new or changed pages. Soft-fail: this
+  # job can never fail the workflow or affect the live site.
+  indexnow:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/ping-indexnow.mjs
+            /public/*.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: indexnow-urls
+      - name: Notify IndexNow
+        continue-on-error: true
+        run: node scripts/ping-indexnow.mjs ping --urls indexnow-urls.txt

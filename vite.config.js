@@ -2,7 +2,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { ARTICLES, articlesInSection, listedArticles } from './src/data/articles.js'
+import { ARTICLES, articlesInSection, getArticle, listedArticles, relatedArticles } from './src/data/articles.js'
+import { ABOUT_COPY } from './src/data/aboutCopy.js'
+import { MICHIGAN_ANGLES, MICHIGAN_PAGE, MICHIGAN_STORIES, isMichiganStory } from './src/data/michigan.js'
 import { SECTIONS } from './src/data/sections.js'
 import { getSeoCover } from './src/data/covers.js'
 import {
@@ -15,6 +17,7 @@ import {
   articleSeoTitle,
   aboutJsonLd,
   collectionJsonLd,
+  michiganJsonLd,
   jsonLdScript,
   pageTitle,
   watchAdvisoryDescription,
@@ -103,7 +106,7 @@ function renderArticleBlock(block) {
  * tags); with JavaScript enabled the browser ignores the block and React
  * hydrates #root normally, so nothing is shown twice.
  */
-function renderArticleNoscript(a) {
+function renderArticleNoscript(a, siteRoot = siteUrl) {
   const parts = []
   parts.push(`<h1>${escHtml(a.title)}</h1>`)
   if (a.dek) parts.push(`<p>${escHtml(a.dek)}</p>`)
@@ -127,12 +130,32 @@ function renderArticleNoscript(a) {
         .join('')}</ol></section>`,
     )
   }
-  for (const b of a.body) parts.push(renderArticleBlock(b))
+  const answerAt = a.body[0]?.type === 'disclosure' ? 1 : 0
+  a.body.forEach((b, i) => {
+    if (i === answerAt && a.quickAnswer) {
+      parts.push(`<section><h2>Quick answer</h2><p>${escHtml(a.quickAnswer)}</p></section>`)
+    }
+    parts.push(renderArticleBlock(b))
+  })
+  if (a.faq?.length) {
+    parts.push(`<section><h2>Questions readers ask</h2>${a.faq
+      .map((f) => `<h3>${escHtml(f.q)}</h3><p>${escHtml(f.a)}</p>`)
+      .join('')}</section>`)
+  }
   if (a.placeholder !== false) {
     parts.push('<p>Editorial placeholder: this article is sample copy for the Offline Theory site build.</p>')
   }
   if (a.tags?.length) {
     parts.push(`<p>Tags: ${a.tags.map(escHtml).join(', ')}</p>`)
+  }
+  if (isMichiganStory(a.slug)) {
+    parts.push(`<p><a href="${siteRoot}/michigan/">More Michigan coverage</a></p>`)
+  }
+  const related = relatedArticles(a)
+  if (related.length) {
+    parts.push(`<section><h2>Continue reading</h2><ul>${related
+      .map((r) => `<li><a href="${siteRoot}/article/${r.slug}/">${escHtml(r.title)}</a></li>`)
+      .join('')}</ul></section>`)
   }
   return `<noscript>\n${parts.join('\n')}\n    </noscript>`
 }
@@ -143,7 +166,7 @@ function renderArticleNoscript(a) {
  * run JavaScript ignore it; crawlers and AI tools that do not still get a
  * heading and a crawlable list. Uses only existing titles and addresses.
  */
-function renderListNoscript({ h1, intro, siteRoot, links }) {
+function renderListNoscript({ h1, intro, siteRoot, links, extraHtml = '' }) {
   const items = links
     .map((l) => `<li><a href="${escAttr(l.href)}">${escHtml(l.text)}</a></li>`)
     .join('\n')
@@ -151,13 +174,45 @@ function renderListNoscript({ h1, intro, siteRoot, links }) {
     ['News', 'news'],
     ['Analysis', 'analysis'],
     ['Tools', 'tools'],
+    ['Threat Map', 'threat-map'],
+    ['The Watch', 'watch'],
     ['Guides', 'guides'],
     ['Training', 'awareness-training'],
+    ['Michigan', 'michigan'],
     ['About', 'about'],
   ]
     .map(([text, slug]) => `<a href="${siteRoot}/${slug}/">${text}</a>`)
     .join(' | ')
-  return `<noscript>\n<h1>${escHtml(h1)}</h1>\n<p>${escHtml(intro)}</p>\n<p>${nav}</p>\n<ul>\n${items}\n</ul>\n    </noscript>`
+  return `<noscript>\n<h1>${escHtml(h1)}</h1>\n<p>${escHtml(intro)}</p>\n<p>${nav}</p>\n<ul>\n${items}\n</ul>${extraHtml}\n    </noscript>`
+}
+
+/** Michigan hub entries, in page order, skipping anything hidden. */
+function michiganItems() {
+  return [...MICHIGAN_STORIES, ...MICHIGAN_ANGLES].map(getArticle).filter((a) => a && !a.hideFromSection)
+}
+
+/**
+ * Plain-text About page for crawlers and AI tools (plan item 13). The
+ * flipbook shows these words as page images; this carries the same copy
+ * from src/data/aboutCopy.js as text, inside <noscript>.
+ */
+function renderAboutNoscript(siteRoot) {
+  const c = ABOUT_COPY
+  return `<noscript>
+<h1>About Jamiah McQuiller, founder and editor of Offline Theory</h1>
+<p>${escHtml(c.leftDek)}</p>
+<p>${escHtml(c.leftP1)}</p>
+<p>${escHtml(c.leftP2)}</p>
+<h2>${escHtml(c.principlesTitle)}</h2>
+<ul>${c.principles.map(([t, d]) => `<li><strong>${escHtml(t)}.</strong> ${escHtml(d)}</li>`).join('')}</ul>
+<h2>${escHtml(c.roleLabel)}: ${escHtml(c.editorName)}</h2>
+<p>${escHtml(c.bio)}</p>
+<p><a href="https://www.linkedin.com/in/jamiahmcquiller">Jamiah McQuiller on LinkedIn</a> | <a href="https://jamiahmcquiller.github.io/">Portfolio</a></p>
+<h2>${escHtml(c.contactLabel)}</h2>
+<p>${escHtml(c.contactLead)} <a href="mailto:${escAttr(c.email)}">${escHtml(c.email)}</a></p>
+<p>${escHtml(c.affiliate)} <a href="${siteRoot}/disclosure/">Disclosure</a></p>
+<p><a href="${siteRoot}/michigan/">Michigan coverage</a> | <a href="${siteRoot}/news/">News</a> | <a href="${siteRoot}/guides/">Guides</a></p>
+    </noscript>`
 }
 
 const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -332,7 +387,8 @@ function staticRoutes() {
         return out
       }
 
-      const aboutDesc = 'The mission, principles and editor of Offline Theory, an independent cybersecurity journal.'
+      // Same title and description the About page sets in the browser (AboutPage.jsx).
+      const aboutDesc = 'Jamiah McQuiller is the founder and editor of Offline Theory, an independent digital security journal. A cybersecurity professional in Flint, Michigan, she covers security, technology, and internet culture.'
       const searchDesc = 'Search every cybersecurity article, guide and briefing in Offline Theory.'
       const threatMapDesc = 'A map of attack activity between countries from Cloudflare Radar, plus scanning sources, ports and exploited vulnerabilities, refreshed every 30 minutes.'
       const listed = ARTICLES.filter((a) => !a.hideFromSection)
@@ -376,7 +432,38 @@ function staticRoutes() {
             }),
           }
         }),
-        { route: 'about', title: 'About', desc: aboutDesc, jsonLd: aboutJsonLd({ url: `${siteUrl}/about/`, description: aboutDesc }) },
+        {
+          route: 'about',
+          title: 'About Jamiah McQuiller, Founder and Editor',
+          desc: aboutDesc,
+          image: {
+            url: 'https://jamiahmcquiller.github.io/images/Portfolio.jpeg',
+            width: 6141,
+            height: 4096,
+            type: 'image/jpeg',
+            alt: 'Jamiah McQuiller, founder and editor of Offline Theory',
+          },
+          jsonLd: aboutJsonLd({ url: `${siteUrl}/about/`, description: aboutDesc }),
+          noscriptHtml: renderAboutNoscript(siteUrl),
+        },
+        {
+          route: MICHIGAN_PAGE.route,
+          title: MICHIGAN_PAGE.seoTitle,
+          desc: MICHIGAN_PAGE.seoDescription,
+          lastmod: [...MICHIGAN_STORIES, ...MICHIGAN_ANGLES].map((s) => getArticle(s)?.date).filter(Boolean).sort().at(-1),
+          jsonLd: michiganJsonLd({
+            name: pageTitle(MICHIGAN_PAGE.seoTitle),
+            description: MICHIGAN_PAGE.seoDescription,
+            url: `${siteUrl}/${MICHIGAN_PAGE.route}/`,
+            items: michiganItems().map((a) => ({ url: `${siteUrl}/article/${a.slug}/`, name: a.title })),
+          }),
+          noscriptHtml: renderListNoscript({
+            h1: MICHIGAN_PAGE.title,
+            intro: MICHIGAN_PAGE.description,
+            siteRoot: siteUrl,
+            links: michiganItems().map((a) => ({ href: `${siteUrl}/article/${a.slug}/`, text: a.title })),
+          }),
+        },
         { route: 'privacy', title: 'Privacy policy', desc: 'How OFFLINE THEORY collects and uses information, including the newsletter, hosting, and affiliate links.' },
         // Support and Work-with-me stay noindex (out of the sitemap) until their
         // account links in src/data/monetization.js are filled in and approved.
@@ -431,6 +518,7 @@ function staticRoutes() {
               author: a.author,
               section: a.section,
               category: a.category,
+              faq: a.faq,
             }),
           }
         }),
