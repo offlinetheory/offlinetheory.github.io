@@ -63,6 +63,7 @@ const ORG_SAME_AS = [
 const EDITOR_SAME_AS = [
   'https://www.linkedin.com/in/jamiahmcquiller',
   'https://github.com/jamiahmcquiller',
+  'https://jamiahmcquiller.github.io/about.html',
 ]
 const FLINT = {
   '@type': 'PostalAddress',
@@ -96,7 +97,8 @@ function personNode(root, name) {
     '@type': 'Person',
     '@id': `${root}about/#editor`,
     name: EDITOR_NAME,
-    jobTitle: 'Editor',
+    jobTitle: 'Founder and Editor',
+    image: 'https://jamiahmcquiller.github.io/images/Portfolio.jpeg',
     url: `${root}about/`,
     address: FLINT,
     worksFor: { '@id': `${root}#organization` },
