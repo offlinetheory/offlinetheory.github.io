@@ -21,6 +21,9 @@ import briefEp0021320 from '../assets/images/cover-security-briefs-ep002-1320.we
 import briefEp003480 from '../assets/images/cover-security-briefs-ep003-480.webp'
 import briefEp003960 from '../assets/images/cover-security-briefs-ep003-960.webp'
 import briefEp0031320 from '../assets/images/cover-security-briefs-ep003-1320.webp'
+import stateSystems480 from '../assets/images/cover-michigan-state-systems-480.webp'
+import stateSystems960 from '../assets/images/cover-michigan-state-systems-960.webp'
+import stateSystems1536 from '../assets/images/cover-michigan-state-systems-1536.webp'
 import { SEO_COVERS } from './covers.js'
 
 export const THUMBS = {
@@ -38,4 +41,5 @@ export const THUMBS = {
   securityBriefsEp001: { src: briefEp001960, srcSet: `${briefEp001480} 480w, ${briefEp001960} 960w, ${briefEp0011320} 1320w`, wide: true, width: 1320, height: 743, alt: 'Black-and-white title card: a fish hook tears through an envelope beside a letter. EP. 001, PHISHING. The hook that steals your data.' },
   securityBriefsEp002: { src: briefEp002960, srcSet: `${briefEp002480} 480w, ${briefEp002960} 960w, ${briefEp0021320} 1320w`, wide: true, width: 1320, height: 743, alt: 'Black-and-white title card: a vintage telephone handset hangs by its coiled cord. EP. 002, SOCIAL ENGINEERING. The voice on the other end.' },
   securityBriefsEp003: { src: briefEp003960, srcSet: `${briefEp003480} 480w, ${briefEp003960} 960w, ${briefEp0031320} 1320w`, wide: true, width: 1320, height: 743, alt: 'Black-and-white title card: a key stands upright among padlocks and chains. EP. 003, PASSWORD REUSE. One password. Everything.' },
+  michiganStateSystems: { src: stateSystems960, srcSet: `${stateSystems480} 480w, ${stateSystems960} 960w, ${stateSystems1536} 1536w`, wide: true, width: SEO_COVERS.michiganStateSystems.width, height: SEO_COVERS.michiganStateSystems.height, alt: SEO_COVERS.michiganStateSystems.alt },
 }

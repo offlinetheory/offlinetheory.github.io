@@ -38,6 +38,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white title card: a key stands upright among padlocks and chains. EP. 003, PASSWORD REUSE. One password. Everything.',
   },
+  michiganStateSystems: {
+    filePrefix: 'cover-michigan-state-systems-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of the Michigan State Capitol in Lansing, its dome and wings set on white, with MICHIGAN in huge serif type across the bottom and the line SIGMA OFFLINE, UNEMPLOYMENT ATTACKS, DEC 2026.',
+  },
 }
 
 export function getSeoCover(thumbKey) {
