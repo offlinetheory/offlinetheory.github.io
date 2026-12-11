@@ -7,5 +7,5 @@
   .logo img { filter: invert(1); }
 }
 html[data-theme="dark"] .logo img { filter: invert(1); }
-@media (max-width: 900px) { .logo img { width: 270px; } }
+@media (max-width: 1399px) { .logo img { width: 270px; } }
 @media (max-width: 480px) { .logo img { width: 210px; } }

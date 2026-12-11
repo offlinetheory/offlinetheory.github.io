@@ -3,12 +3,13 @@
   display: flex; align-items: center; justify-content: space-between;
   height: 66px; padding: 0 0 0 9px;
 }
-.site-nav { margin-left: auto; margin-right: 56px; }
+.site-nav { margin-left: auto; margin-right: 56px; flex: 0 0 auto; }
+.site-header__bar > .logo { flex: 0 0 auto; }
 .site-nav ul { display: flex; gap: 32.5px; }
 .site-nav a {
   display: block; padding: 6px 0;
   font: 500 11px/1 var(--font-sans);
-  letter-spacing: 0.27em; text-transform: uppercase;
+  letter-spacing: 0.27em; text-transform: uppercase; white-space: nowrap;
   margin-right: -0.27em;
   border-bottom: 1px solid transparent;
 }
@@ -36,13 +37,19 @@
 .menu-btn__lines::before { top: -6px; }
 .menu-btn__lines::after { top: 6px; }
 
-@media (max-width: 900px) {
+/* Nine nav items plus the wordmark need ~1400px at full size. Below that,
+   use the compact nav sizing (this used to start at 900px, which let the
+   logo get squeezed to a few pixels between roughly 900 and 1440px). */
+@media (max-width: 1399px) {
   .site-nav { margin-right: 24px; }
   .site-nav ul { gap: 18px; }
   .site-nav a { font-size: 10px; letter-spacing: 0.2em; margin-right: -0.2em; }
 }
 
-@media (max-width: 760px) {
+/* Phone / tablet menu. Starts at 1099px so a phone showing the desktop
+   version of the site (980px wide) gets the hamburger menu, not a
+   cramped one-row nav. */
+@media (max-width: 1099px) {
   .site-header__bar { height: 58px; padding-left: 0; }
   .site-header__actions { margin-right: -4px; }
   .menu-btn { display: inline-flex; }
