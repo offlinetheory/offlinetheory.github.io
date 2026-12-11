@@ -5,9 +5,9 @@ import './AboutPage.css'
 
 export default function AboutPage() {
   const description =
-    'Jamiah McQuiller is the founder and editor of Offline Theory, an independent digital security journal. A cybersecurity professional in Flint, Michigan, she covers security, technology, and internet culture.'
+    'Offline Theory is an independent digital security journal founded and edited by Jamiah McQuiller. The mission, principles, and masthead of the publication.'
   useMeta({
-    title: 'About Jamiah McQuiller, Founder and Editor',
+    title: 'About',
     description,
     image: 'https://jamiahmcquiller.github.io/images/Portfolio.jpeg',
     imageAlt: 'Jamiah McQuiller, founder and editor of Offline Theory',
@@ -15,7 +15,7 @@ export default function AboutPage() {
   })
   return (
     <div className="about">
-      <h1 className="sr-only">About Jamiah McQuiller, founder and editor of Offline Theory</h1>
+      <h1 className="sr-only">About Offline Theory</h1>
       <p className="sr-only">
         Offline Theory is an independent digital security journal founded and edited by
         Jamiah McQuiller, a cybersecurity professional, technologist, and storyteller in
