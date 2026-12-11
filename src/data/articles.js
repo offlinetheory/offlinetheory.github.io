@@ -3054,8 +3054,6 @@ export const ARTICLES = [
   },
   {
     slug: 'state-unemployment-cgi-payment-outage-december-2026',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'Cyberattacks Disrupted Unemployment Systems in at Least 17 States. A Separate Vendor Outage Left Michigan\u2019s SIGMA Offline.',
     seoTitle: 'State Unemployment Cyberattacks and Michigan SIGMA Outage, December 2026',
     section: 'news',
