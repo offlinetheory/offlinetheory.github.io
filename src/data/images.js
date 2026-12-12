@@ -28,6 +28,9 @@ import afx960 from '../assets/images/cover-accenture-foxconn-960.webp'
 import afx480 from '../assets/images/cover-accenture-foxconn-480.webp'
 import afx1536 from '../assets/images/cover-accenture-foxconn-1536.webp'
 import afc960 from '../assets/images/cover-air-force-cloud-one-960.webp'
+import rya480 from '../assets/images/cover-ryanair-apexx-480.webp'
+import rya960 from '../assets/images/cover-ryanair-apexx-960.webp'
+import rya1536 from '../assets/images/cover-ryanair-apexx-1536.webp'
 import afc480 from '../assets/images/cover-air-force-cloud-one-480.webp'
 import afc1536 from '../assets/images/cover-air-force-cloud-one-1536.webp'
 import bleuprint960 from '../assets/images/cover-bleuprint-960.webp'
@@ -100,6 +103,7 @@ export const THUMBS = {
   msOutage: { src: msOutage960, srcSet: `${msOutage480} 480w, ${msOutage960} 960w, ${msOutage1536} 1536w`, wide: true, width: SEO_COVERS.msOutage.width, height: SEO_COVERS.msOutage.height, alt: SEO_COVERS.msOutage.alt },
   passwordManagers: { src: passwordManagers960, srcSet: `${passwordManagers480} 480w, ${passwordManagers960} 960w, ${passwordManagers1536} 1536w`, wide: true, width: SEO_COVERS.passwordManagers.width, height: SEO_COVERS.passwordManagers.height, alt: SEO_COVERS.passwordManagers.alt },
   accentureFoxconn: { src: afx960, srcSet: `${afx480} 480w, ${afx960} 960w, ${afx1536} 1536w`, width: SEO_COVERS.accentureFoxconn.width, height: SEO_COVERS.accentureFoxconn.height, alt: SEO_COVERS.accentureFoxconn.alt },
+  ryanairApexx: { src: rya960, srcSet: `${rya480} 480w, ${rya960} 960w, ${rya1536} 1536w`, wide: true, width: SEO_COVERS.ryanairApexx.width, height: SEO_COVERS.ryanairApexx.height, alt: SEO_COVERS.ryanairApexx.alt },
   airForceCloudOne: { src: afc960, srcSet: `${afc480} 480w, ${afc960} 960w, ${afc1536} 1536w`, wide: true, width: SEO_COVERS.airForceCloudOne.width, height: SEO_COVERS.airForceCloudOne.height, alt: SEO_COVERS.airForceCloudOne.alt },
   bleuprint: { src: bleuprint960, srcSet: `${bleuprint480} 480w, ${bleuprint960} 960w, ${bleuprint1536} 1536w`, wide: true, width: SEO_COVERS.bleuprint.width, height: SEO_COVERS.bleuprint.height, alt: SEO_COVERS.bleuprint.alt },
   canadaAiIntrusion: { src: cai960, srcSet: `${cai480} 480w, ${cai960} 960w, ${cai1536} 1536w`, wide: true, width: SEO_COVERS.canadaAiIntrusion.width, height: SEO_COVERS.canadaAiIntrusion.height, alt: SEO_COVERS.canadaAiIntrusion.alt },

@@ -192,6 +192,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Three branded payment cards fanned out, Chase, Visa and Mastercard, with the headline VENDOR BREACH and the line Chase, Visa, Mastercard.',
   },
+  ryanairApexx: {
+    filePrefix: 'cover-ryanair-apexx-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of a Ryanair Boeing 737 in flight with its landing gear down, cut out on a white background, the Ryanair name visible on the fuselage, with RYANAIR in huge serif type across the bottom touching the wheels and the line \'Apexx breach confirmed, about 500,000 passengers, Dec 2026.\'',
+  },
   woolworthsBreach: {
     filePrefix: 'cover-woolworths-1536',
     width: 1536,
