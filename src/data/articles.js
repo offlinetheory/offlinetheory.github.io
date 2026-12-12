@@ -3206,8 +3206,6 @@ export const ARTICLES = [
   },
   {
     slug: 'ryanair-apexx-data-breach-december-2026',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'Ryanair Says a Breach at Payment Provider Apexx Exposed About 500,000 Passengers\u2019 Details. Here Is What to Do.',
     seoTitle: 'Ryanair Apexx Data Breach, December 2026',
     section: 'news',
