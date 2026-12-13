@@ -192,6 +192,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Three branded payment cards fanned out, Chase, Visa and Mastercard, with the headline VENDOR BREACH and the line Chase, Visa, Mastercard.',
   },
+  hashicorpHcpTerraform: {
+    filePrefix: 'cover-hashicorp-hcp-terraform-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of 101 Second Street, the San Francisco office tower at HashiCorp\'s headquarters address, cut out on a white background, with HASHICORP in huge serif type across the bottom touching the base of the tower and the line \'Unauthorized access confirmed, HCP Terraform suspended, Dec 2026.\'',
+  },
   ryanairApexx: {
     filePrefix: 'cover-ryanair-apexx-1536',
     width: 1536,
