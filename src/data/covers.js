@@ -38,6 +38,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white title card: a key stands upright among padlocks and chains. EP. 003, PASSWORD REUSE. One password. Everything.',
   },
+  securityBriefsEp004: {
+    filePrefix: 'cover-security-briefs-ep004-1320',
+    width: 1320,
+    height: 742,
+    type: 'image/webp',
+    alt: 'Black-and-white flash photograph of a USB flash drive on a keyring resting on a cracked, reflective surface, with oversized serif type reading \u201cEP. 004 \u2014 REMOVABLE MEDIA\u201d and the line \u201cPLUGGED INTO TROUBLE.\u201d',
+  },
   michiganStateSystems: {
     filePrefix: 'cover-michigan-state-systems-1536',
     width: 1536,

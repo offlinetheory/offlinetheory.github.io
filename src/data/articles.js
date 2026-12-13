@@ -3594,6 +3594,92 @@ export const ARTICLES = [
     ],
   },
 
+  {
+    slug: 'security-briefs-ep-004-plugged-into-trouble',
+    title: 'Plugged Into Trouble',
+    seoTitle: 'Removable Media: Plugged Into Trouble',
+    section: 'guides',
+    // Also listed in the Cybersecurity Awareness & Training section (see articlesInSection).
+    alsoIn: ['awareness-training'],
+    volume: 'Security Briefs EP. 004',
+    category: 'Removable Media',
+    placeholder: false,
+    thumb: 'securityBriefsEp004',
+    caption: 'Security Briefs, Season 01 \u2014 The Human Element / EP. 004 Removable Media / OFFLINE THEORY',
+    video: {
+      src: 'media/security-briefs/ep004/ep004-plugged-into-trouble-1080p-v1.mp4',
+      captions: 'media/security-briefs/ep004/ep004-plugged-into-trouble-v1.en.vtt',
+      label: 'Security Briefs EP. 004: Plugged Into Trouble (90 seconds, with English captions)',
+    },
+    // Knowledge check below the article. It stays locked until the full video has been watched.
+    quiz: {
+      title: 'Knowledge check',
+      perfect: 'Perfect. What you plug in, you trust.',
+      retry: 'Review the points above and try again.',
+      questions: [
+        {
+          q: "You find a USB drive in the parking lot outside your office. What should you do?",
+          options: ["Plug it into your computer to see who it belongs to", "Leave it unplugged and report it to your IT or security team", "Plug it into a personal computer instead of a work one"],
+          answer: 1,
+          explain: "A found drive can carry malware or be a device disguised as storage. Don't plug it in anywhere. Hand it to IT or security.",
+        },
+        {
+          q: "What is the risk of autorun, or autoplay, on removable media?",
+          options: ["It can open a drive or run what's on it before you decide to", "It permanently deletes the files on the drive", "It slows down the computer while files are copied"],
+          answer: 0,
+          explain: "Autorun can launch content from a drive as soon as it is connected. Turning it off removes that automatic step.",
+        },
+        {
+          q: "Which practice best reduces the risk from removable media?",
+          options: ["Only using drives that look new", "Trusting any drive with a familiar label", "Using only approved media, scanning it with approved tools, and encrypting sensitive data"],
+          answer: 2,
+          explain: "Approved media and approved scanning limit what gets connected. Encryption means a lost or stolen drive doesn't give its contents away.",
+        }
+      ],
+    },
+    author: 'Jamiah McQuiller',
+    date: '2026-12-13',
+    readTime: 2,
+    dek: 'Offline Theory Security Briefs, Season 01 \u2014 The Human Element, Episode 004: why a USB drive found in a parking lot or a hallway is worth leaving alone, how infected drives, disguised devices and autoplay turn a moment of curiosity into a way in, and how reporting found drives, scanning approved media and encrypting sensitive data keep removable media from becoming trouble.',
+    seoDescription: 'Security Briefs, Episode 004: the risks of unknown USB drives and removable media, and why found drives should be reported, not plugged in.',
+    tags: ['security briefs', 'removable media', 'usb drives', 'autoplay', 'autorun', 'data theft', 'encryption', 'video', 'awareness', 'training'],
+    body: [
+      { type: 'quote', text: 'What you plug in, you trust.' },
+      { type: 'p', text: 'Episode 004 of Security Briefs, from Season 01 \u2014 The Human Element, is about the drive someone leaves behind. A USB stick in a parking lot, a memory card on a meeting-room table, an external drive in a hallway. It has no label and no name, and it invites a simple question: what\u2019s on it? Watch the 90-second brief, then take the short knowledge check at the end of this page.' },
+      { type: 'h2', text: 'What an unknown drive can carry' },
+      { type: 'list', items: [
+        'Removable media can carry more than files. A drive dropped or left on purpose may be infected.',
+        'Some devices only pretend to be storage. They look like an ordinary flash drive, but they are built to do something else once connected.',
+        'Autoplay, also called autorun, can open a drive or run what is on it before anyone decides to.',
+        'A drive works in both directions. Once connected, files can be copied off a computer in seconds.',
+        'Nothing needs to be broken into. It only needs to be plugged in.',
+      ] },
+      { type: 'h2', text: 'What to do' },
+      { type: 'list', items: [
+        'Don\u2019t plug in media you don\u2019t know, on a work computer or a personal one.',
+        'If you find a drive, don\u2019t open it. Report it to your IT or security team.',
+        'Use only approved removable media, and scan it with your organization\u2019s approved tools.',
+        'Turn off autorun.',
+        'Encrypt sensitive data on removable media, so a lost or stolen drive gives nothing away.',
+      ] },
+      { type: 'p', text: 'The computer screens, prompts and devices shown in the brief are fictional. They illustrate how a computer may respond to removable media; they are not real products or brands.' },
+      { type: 'h2', text: 'Transcript' },
+      { type: 'p', text: 'A USB drive lies in a parking lot. No label. No name. Someone will pick it up.' },
+      { type: 'p', text: 'Curiosity is part of the design. A found drive invites a simple question: what\u2019s on it? And the answer is only a port away.' },
+      { type: 'p', text: 'Removable media can carry more than files. A drive left on purpose may be infected. Some devices only pretend to be storage.' },
+      { type: 'p', text: 'Plug it in, and the computer may not wait. Autoplay can open a drive, or run what\u2019s on it, before anyone decides to.' },
+      { type: 'p', text: 'And a drive works in both directions. Once connected, files can be copied off a computer in seconds. Nothing needs to be broken into. It only needs to be plugged in.' },
+      { type: 'p', text: 'So the rule is simple. Don\u2019t plug in media you don\u2019t know. If you find a drive, don\u2019t open it. Report it to IT or security.' },
+      { type: 'p', text: 'Media that is approved can be scanned with approved tools. Turn off autorun. And encrypt sensitive data, so a lost drive gives nothing away.' },
+      { type: 'p', text: 'What you plug in, you trust. Stay offline. Stay informed.' },
+      { type: 'quote', text: 'Stay offline. Stay informed.' },
+      { type: 'downloads', label: 'Downloads', items: [
+        { text: 'Captions (WebVTT)', href: 'media/security-briefs/ep004/ep004-plugged-into-trouble-v1.en.vtt' },
+        { text: 'Thumbnail (1920 \u00d7 1080, JPG)', href: 'media/security-briefs/ep004/ep004-plugged-into-trouble-thumbnail-v1.jpg' },
+      ] },
+    ],
+  },
+
 ]
 
 export const PRODUCTS = [
