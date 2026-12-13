@@ -3354,8 +3354,6 @@ export const ARTICLES = [
   },
   {
     slug: 'hashicorp-hcp-terraform-breach-december-2026',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'HashiCorp Says a Breach of HCP Terraform Hit a \u2018Small Subset\u2019 of Customers. The Service Is Still Offline.',
     seoTitle: 'HashiCorp HCP Terraform Breach and Outage, December 2026',
     section: 'news',
