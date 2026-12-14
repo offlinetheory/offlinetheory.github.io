@@ -24,6 +24,16 @@ import {
 } from './src/data/seo.js'
 import { writeLiteFeed } from './scripts/watch-lite.mjs'
 import {
+  STATUS_SERVICES,
+  STATUS_INDEX_DESC,
+  STATUS_INDEX_TITLE,
+  statusCategories,
+  statusDescription,
+  statusFaq,
+  statusFaqJsonLd,
+  statusTitle,
+} from './src/data/statusServices.js'
+import {
   renderEmbeddedAdvisory,
   renderWatchAdvisoryNoscript,
   renderWatchIndexNoscript,
@@ -158,6 +168,20 @@ function renderListNoscript({ h1, intro, siteRoot, links }) {
     .map(([text, slug]) => `<a href="${siteRoot}/${slug}/">${text}</a>`)
     .join(' | ')
   return `<noscript>\n<h1>${escHtml(h1)}</h1>\n<p>${escHtml(intro)}</p>\n<p>${nav}</p>\n<ul>\n${items}\n</ul>\n    </noscript>`
+}
+
+/** Plain-HTML fallback for the status index: every tracked service, linked. */
+function renderStatusIndexNoscript(siteRoot) {
+  const groups = statusCategories()
+    .map((cat) => `<h2>${escHtml(cat)}</h2><ul>${STATUS_SERVICES.filter((s) => s.category === cat)
+      .map((s) => `<li><a href="${siteRoot}/status/${s.slug}/">Is ${escHtml(s.name)} down?</a></li>`).join('')}</ul>`)
+    .join('\n')
+  return `<noscript>\n<h1>Is It Down?</h1>\n<p>${escHtml(STATUS_INDEX_DESC)}</p>\n<p>Live status needs JavaScript. Each page below links to the official status page.</p>\n${groups}\n    </noscript>`
+}
+
+/** Plain-HTML fallback for one service: about, official link, what to do, FAQ. No live numbers. */
+function renderStatusServiceNoscript(s, siteRoot) {
+  return `<noscript>\n<h1>Is ${escHtml(s.name)} down?</h1>\n<p>${escHtml(s.about)}</p>\n<p>Live status needs JavaScript. Official status: <a href="${escAttr(s.statusUrl)}">${escHtml(s.statusUrl)}</a></p>\n<h2>What to do if ${escHtml(s.name)} is down</h2><ul>${s.whatToDo.map((t) => `<li>${escHtml(t)}</li>`).join('')}</ul>\n<h2>FAQ</h2>${statusFaq(s).map((f) => `<h3>${escHtml(f.q)}</h3><p>${escHtml(f.a)}</p>`).join('')}\n<p><a href="${siteRoot}/status/">All services</a></p>\n    </noscript>`
 }
 
 const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -389,6 +413,20 @@ function staticRoutes() {
         // their direct addresses with a 404 status even though the page loads in a browser.
         { route: 'services', title: 'Services', desc: 'Consulting services from the editor of Offline Theory: vulnerability and risk assessments, compliance and policy writing, and security documentation.' },
         { route: 'watch', title: 'The Watch', desc: WATCH_DESC, noscriptHtml: renderWatchIndexNoscript({ intro: WATCH_DESC, advisories: watchPages, siteUrl }) },
+        {
+          route: 'status',
+          title: STATUS_INDEX_TITLE,
+          desc: STATUS_INDEX_DESC,
+          jsonLd: collectionJsonLd({ name: pageTitle(STATUS_INDEX_TITLE), description: STATUS_INDEX_DESC, url: `${siteUrl}/status/` }),
+          noscriptHtml: renderStatusIndexNoscript(siteUrl),
+        },
+        ...STATUS_SERVICES.map((s) => ({
+          route: `status/${s.slug}`,
+          title: statusTitle(s),
+          desc: statusDescription(s),
+          jsonLd: statusFaqJsonLd(s, `${siteUrl}/status/${s.slug}/`),
+          noscriptHtml: renderStatusServiceNoscript(s, siteUrl),
+        })),
         { route: 'watch/daily-signal', title: 'The Daily Signal', desc: 'A consolidated daily intelligence briefing from The Watch: what is new, what changed, what is most urgent, and what to do today.' },
         ...watchPages.map((a) => ({
           route: `watch/${a.cveId}`,

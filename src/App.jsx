@@ -16,6 +16,8 @@ import WorkWithMePage from './pages/WorkWithMePage.jsx'
 import WatchPage from './pages/WatchPage.jsx'
 import WatchDetailPage from './pages/WatchDetailPage.jsx'
 import DailySignalPage from './pages/DailySignalPage.jsx'
+import StatusIndexPage from './pages/StatusIndexPage.jsx'
+import StatusServicePage from './pages/StatusServicePage.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function ScrollToTop() {
@@ -49,6 +51,8 @@ export default function App() {
           <Route path="/watch" element={<WatchPage />} />
           <Route path="/watch/daily-signal" element={<DailySignalPage />} />
           <Route path="/watch/:cveId" element={<WatchDetailPage />} />
+          <Route path="/status" element={<StatusIndexPage />} />
+          <Route path="/status/:slug" element={<StatusServicePage />} />
           <Route path="/article/:slug" element={<ArticlePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

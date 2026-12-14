@@ -30,3 +30,6 @@ dist-ssr
 
 # The Watch: local NVD response cache (rebuilt by scripts/build-watch.mjs)
 scripts/.nvd-cache/
+
+# Vercel CLI link folder for the status API
+status-api/.vercel
