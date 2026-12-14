@@ -220,6 +220,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of a Ryanair Boeing 737 in flight with its landing gear down, cut out on a white background, the Ryanair name visible on the fuselage, with RYANAIR in huge serif type across the bottom touching the wheels and the line \'Apexx breach confirmed, about 500,000 passengers, Dec 2026.\'',
   },
+  vpnGuide: {
+    filePrefix: 'cover-vpn-guide-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of a cafe chalkboard sign on a wooden stand, cut out on a white background, handwritten in chalk: \u201cFree Wi-Fi, esquires free wifi, No password, Just wait for the pop up!\u201d Below it, VPN in huge serif type and the line \u2018A guide, four options, compared, Dec 2026.\u2019',
+  },
   woolworthsBreach: {
     filePrefix: 'cover-woolworths-1536',
     width: 1536,
