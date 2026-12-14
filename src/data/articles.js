@@ -3510,8 +3510,6 @@ export const ARTICLES = [
   },
   {
     slug: 'azure-storage-outage-december-2026',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'Azure Storage Failed Across Multiple Regions for About 11 Hours. Microsoft Says It Was Not an Attack.',
     seoTitle: 'Microsoft Azure Storage Outage, December 2026',
     section: 'news',
