@@ -3633,14 +3633,8 @@ export const ARTICLES = [
       ] },
     ],
   },
-  // DRAFT (Tools): VPN guide. Proton VPN links use the Proton Partners tracked URL
-  // (aff_id=21992, offer 26). Mullvad and Mozilla VPN links are plain product URLs
-  // marked sponsored with no affiliate ID, so they render data-affiliate="TODO-AFFILIATE";
-  // no affiliate program is approved for either.
   {
     slug: 'vpn-guide-2026',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'VPNs, Explained: What Proton VPN, Mullvad and Mozilla Actually Hide, and What No VPN Can',
     seoTitle: 'Do You Need a VPN? A Plain Guide, 2026',
     section: 'tools',
