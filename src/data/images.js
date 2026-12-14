@@ -34,6 +34,9 @@ import afc960 from '../assets/images/cover-air-force-cloud-one-960.webp'
 import hcp480 from '../assets/images/cover-hashicorp-hcp-terraform-480.webp'
 import hcp960 from '../assets/images/cover-hashicorp-hcp-terraform-960.webp'
 import hcp1536 from '../assets/images/cover-hashicorp-hcp-terraform-1536.webp'
+import azs480 from '../assets/images/cover-azure-storage-outage-480.webp'
+import azs960 from '../assets/images/cover-azure-storage-outage-960.webp'
+import azs1536 from '../assets/images/cover-azure-storage-outage-1536.webp'
 import rya480 from '../assets/images/cover-ryanair-apexx-480.webp'
 import rya960 from '../assets/images/cover-ryanair-apexx-960.webp'
 import rya1536 from '../assets/images/cover-ryanair-apexx-1536.webp'
@@ -110,6 +113,7 @@ export const THUMBS = {
   passwordManagers: { src: passwordManagers960, srcSet: `${passwordManagers480} 480w, ${passwordManagers960} 960w, ${passwordManagers1536} 1536w`, wide: true, width: SEO_COVERS.passwordManagers.width, height: SEO_COVERS.passwordManagers.height, alt: SEO_COVERS.passwordManagers.alt },
   accentureFoxconn: { src: afx960, srcSet: `${afx480} 480w, ${afx960} 960w, ${afx1536} 1536w`, width: SEO_COVERS.accentureFoxconn.width, height: SEO_COVERS.accentureFoxconn.height, alt: SEO_COVERS.accentureFoxconn.alt },
   hashicorpHcpTerraform: { src: hcp960, srcSet: `${hcp480} 480w, ${hcp960} 960w, ${hcp1536} 1536w`, wide: true, width: SEO_COVERS.hashicorpHcpTerraform.width, height: SEO_COVERS.hashicorpHcpTerraform.height, alt: SEO_COVERS.hashicorpHcpTerraform.alt },
+  azureStorageOutage: { src: azs960, srcSet: `${azs480} 480w, ${azs960} 960w, ${azs1536} 1536w`, wide: true, width: SEO_COVERS.azureStorageOutage.width, height: SEO_COVERS.azureStorageOutage.height, alt: SEO_COVERS.azureStorageOutage.alt },
   ryanairApexx: { src: rya960, srcSet: `${rya480} 480w, ${rya960} 960w, ${rya1536} 1536w`, wide: true, width: SEO_COVERS.ryanairApexx.width, height: SEO_COVERS.ryanairApexx.height, alt: SEO_COVERS.ryanairApexx.alt },
   airForceCloudOne: { src: afc960, srcSet: `${afc480} 480w, ${afc960} 960w, ${afc1536} 1536w`, wide: true, width: SEO_COVERS.airForceCloudOne.width, height: SEO_COVERS.airForceCloudOne.height, alt: SEO_COVERS.airForceCloudOne.alt },
   bleuprint: { src: bleuprint960, srcSet: `${bleuprint480} 480w, ${bleuprint960} 960w, ${bleuprint1536} 1536w`, wide: true, width: SEO_COVERS.bleuprint.width, height: SEO_COVERS.bleuprint.height, alt: SEO_COVERS.bleuprint.alt },

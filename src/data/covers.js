@@ -206,6 +206,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of 101 Second Street, the San Francisco office tower at HashiCorp\'s headquarters address, cut out on a white background, with HASHICORP in huge serif type across the bottom touching the base of the tower and the line \'Unauthorized access confirmed, HCP Terraform suspended, Dec 2026.\'',
   },
+  azureStorageOutage: {
+    filePrefix: 'cover-azure-storage-outage-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of Building 92 at Microsoft\'s Redmond, Washington, headquarters, with its Microsoft sign by the entrance, cut out on a white background, with AZURE in huge serif type across the bottom touching the plaza and the line \'Storage outage, multiple regions, about 11 hours, Dec 2026.\'',
+  },
   ryanairApexx: {
     filePrefix: 'cover-ryanair-apexx-1536',
     width: 1536,
