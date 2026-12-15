@@ -213,6 +213,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of Building 92 at Microsoft\'s Redmond, Washington, headquarters, with its Microsoft sign by the entrance, cut out on a white background, with AZURE in huge serif type across the bottom touching the plaza and the line \'Storage outage, multiple regions, about 11 hours, Dec 2026.\'',
   },
+  microsoftNemesiis: {
+    filePrefix: 'cover-microsoft-nemesiis-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of a stone entrance sign at Microsoft\'s Redmond, Washington campus, its raised Microsoft lettering set in granite with a shrub at its base, cut out on a white background, with MICROSOFT in huge serif type across the bottom touching the base of the sign and the line \'NemesIIS flaw exploited, over 80 U.S. government servers, Dec 2026.\'',
+  },
   ryanairApexx: {
     filePrefix: 'cover-ryanair-apexx-1536',
     width: 1536,

@@ -105,6 +105,9 @@ import vb1536 from '../assets/images/cover-vendor-breach-1536.webp'
 import ww960 from '../assets/images/cover-woolworths-960.webp'
 import ww480 from '../assets/images/cover-woolworths-480.webp'
 import ww1536 from '../assets/images/cover-woolworths-1536.webp'
+import msn480 from '../assets/images/cover-microsoft-nemesiis-480.webp'
+import msn960 from '../assets/images/cover-microsoft-nemesiis-960.webp'
+import msn1536 from '../assets/images/cover-microsoft-nemesiis-1536.webp'
 import { SEO_COVERS } from './covers.js'
 
 export const THUMBS = {
@@ -150,4 +153,5 @@ export const THUMBS = {
   securityBriefsEp003: { src: briefEp003960, srcSet: `${briefEp003480} 480w, ${briefEp003960} 960w, ${briefEp0031320} 1320w`, wide: true, width: 1320, height: 743, alt: 'Black-and-white title card: a key stands upright among padlocks and chains. EP. 003, PASSWORD REUSE. One password. Everything.' },
   securityBriefsEp004: { src: briefEp004960, srcSet: `${briefEp004480} 480w, ${briefEp004960} 960w, ${briefEp0041320} 1320w`, wide: true, width: SEO_COVERS.securityBriefsEp004.width, height: SEO_COVERS.securityBriefsEp004.height, alt: SEO_COVERS.securityBriefsEp004.alt },
   michiganStateSystems: { src: stateSystems960, srcSet: `${stateSystems480} 480w, ${stateSystems960} 960w, ${stateSystems1536} 1536w`, wide: true, width: SEO_COVERS.michiganStateSystems.width, height: SEO_COVERS.michiganStateSystems.height, alt: SEO_COVERS.michiganStateSystems.alt },
+  microsoftNemesiis: { src: msn960, srcSet: `${msn480} 480w, ${msn960} 960w, ${msn1536} 1536w`, wide: true, width: SEO_COVERS.microsoftNemesiis.width, height: SEO_COVERS.microsoftNemesiis.height, alt: SEO_COVERS.microsoftNemesiis.alt },
 }
