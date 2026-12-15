@@ -3729,8 +3729,6 @@ export const ARTICLES = [
   },
   {
     slug: 'microsoft-nemesiis-government-agencies-attack-december-2026',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'Hackers Used Microsoft\u2019s NemesIIS Flaw to Backdoor More Than 80 U.S. Government Servers, Researchers Say',
     seoTitle: 'Microsoft NemesIIS Flaw Exploited Against U.S. Government Agencies, December 2026',
     section: 'news',
