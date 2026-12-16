@@ -3892,8 +3892,6 @@ export const ARTICLES = [
   },
   {
     slug: 'metlife-group-benefits-data-breach-december-2026',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'MetLife Confirms Data Was Exposed in a November Attack on Its U.S. Group Benefits Portals',
     seoTitle: 'MetLife Data Breach: U.S. Group Benefits Portals, December 2026',
     section: 'news',
