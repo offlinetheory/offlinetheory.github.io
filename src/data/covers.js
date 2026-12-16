@@ -220,6 +220,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of a stone entrance sign at Microsoft\'s Redmond, Washington campus, its raised Microsoft lettering set in granite with a shrub at its base, cut out on a white background, with MICROSOFT in huge serif type across the bottom touching the base of the sign and the line \'NemesIIS flaw exploited, over 80 U.S. government servers, Dec 2026.\'',
   },
+  metlifeGroupBenefits: {
+    filePrefix: 'cover-metlife-group-benefits-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of the MetLife Building at 200 Park Avenue in New York, its rooftop MetLife sign at the top of the tower, cut out on a white background, with METLIFE in huge serif type across the bottom touching the base of the tower and the line \'U.S. Group Benefits portals, identified Nov 18, disclosed Dec 15, 2026.\'',
+  },
   ryanairApexx: {
     filePrefix: 'cover-ryanair-apexx-1536',
     width: 1536,
