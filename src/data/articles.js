@@ -4036,8 +4036,6 @@ export const ARTICLES = [
   },
   {
     slug: 'doj-emergency-notification-breach-december-2026',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'Justice Department Confirms Cyberattack After Hackers Reportedly Hit Its Emergency Alert System',
     seoTitle: 'Justice Department Cyberattack: Emergency Alert System and NemesIIS, December 2026',
     section: 'news',
