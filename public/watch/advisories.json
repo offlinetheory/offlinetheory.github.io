@@ -1,16 +1,16 @@
 {
   "feed": "offline-theory-watch",
   "version": "1.0.0",
-  "generatedAt": "2026-12-16T18:59:54.047Z",
+  "generatedAt": "2026-12-17T00:59:48.018Z",
   "catalogVersion": "2026.12.16",
-  "catalogDateReleased": "2026-12-16T17:50:52.8355Z",
+  "catalogDateReleased": "2026-12-16T20:17:57.528Z",
   "source": "CISA Known Exploited Vulnerabilities (KEV) catalog, plus curated vendor advisories for critical or exploited vulnerabilities not yet in KEV. CVSS scores and affected versions come from NVD where available; entries without a CVSS score were not yet enriched and are marked as not available, never estimated. Curated entries carry the vendor advisory as their source.",
   "counts": {
-    "total": 1849,
-    "withCvss": 450,
+    "total": 1850,
+    "withCvss": 480,
     "knownRansomware": 366,
     "curated": 0,
-    "dueSoon": 22
+    "dueSoon": 24
   },
   "advisories": [
     {
@@ -761,6 +761,55 @@
         "FortiWeb 7.6.5",
         "FortiWeb 7.4.10",
         "FortiWeb 7.2.12"
+      ],
+      "deploymentRisks": null,
+      "firstSeen": "2026-12-16",
+      "lastUpdated": "2026-12-16",
+      "revision": 1
+    },
+    {
+      "cveId": "CVE-2026-145705",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "vulnerabilityName": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "description": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "dueDate": "2026-12-19",
+      "dateAdded": "2026-12-16",
+      "knownRansomwareCampaignUse": false,
+      "forensicTriage": false,
+      "cwes": [
+        "CWE-125"
+      ],
+      "notes": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+      "sourceUrls": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+      ],
+      "vendorSourceUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+      "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "exploitationStatus": "known-exploited",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "Windows 10 Version 1809 10.0.17763.0",
+        "Windows 10 Version 21H2 10.0.19044.0",
+        "Windows 10 Version 22H2 10.0.19045.0",
+        "Windows 11 Version 24H2 10.0.26100.0",
+        "Windows 11 Version 25H2 10.0.26200.0",
+        "Windows 11 version 26H1 10.0.28000.0",
+        "Windows 11 Version 26H2 10.0.26300.0",
+        "Windows Server 2019 10.0.17763.0",
+        "Windows Server 2019 (Server Core installation) 10.0.17763.0",
+        "Windows Server 2022 10.0.20348.0"
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-16",
@@ -19106,8 +19155,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-8875",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 9.4,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "a5532a13-c4dd-4202-bef1-e0b8f2f8d12b"
+      },
+      "affectedVersions": [
+        "N-central 0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19134,8 +19191,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-8876",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 9.4,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "a5532a13-c4dd-4202-bef1-e0b8f2f8d12b"
+      },
+      "affectedVersions": [
+        "N-central 0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19162,8 +19227,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2007-0671",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19192,8 +19265,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2013-3893",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19222,8 +19303,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-8088",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 8.4,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "security@eset.com"
+      },
+      "affectedVersions": [
+        "WinRAR 0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19251,8 +19340,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2020-25078",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19282,8 +19379,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2020-25079",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19312,8 +19417,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-40799",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19342,8 +19455,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2023-2533",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "NG/MF 22.0.10"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19372,8 +19493,24 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-20281",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 10,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "source": "psirt@cisco.com"
+      },
+      "affectedVersions": [
+        "Identity Services Engine Software 3.3.0",
+        "Identity Services Engine Software 3.3 Patch 2",
+        "Identity Services Engine Software 3.3 Patch 1",
+        "Identity Services Engine Software 3.3 Patch 3",
+        "Identity Services Engine Software 3.4.0",
+        "Identity Services Engine Software 3.3 Patch 4",
+        "Identity Services Engine Software 3.4 Patch 1",
+        "Identity Services Engine Software 3.3 Patch 5",
+        "Identity Services Engine Software 3.3 Patch 6"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19402,8 +19539,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-20337",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 10,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "source": "psirt@cisco.com"
+      },
+      "affectedVersions": [
+        "Identity Services Engine Software 3.3.0",
+        "Identity Services Engine Software 3.3 Patch 2",
+        "Identity Services Engine Software 3.3 Patch 1",
+        "Identity Services Engine Software 3.3 Patch 3",
+        "Identity Services Engine Software 3.4.0",
+        "Identity Services Engine Software 3.3 Patch 4",
+        "Identity Services Engine Software 3.4 Patch 1",
+        "Identity Services Engine Software 3.3 Patch 5",
+        "Identity Services Engine Software 3.3 Patch 6",
+        "ISE Passive Identity Connector 3.2.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19432,8 +19586,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-2775",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "On-Prem 0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19462,8 +19624,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-2776",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "On-Prem 0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19494,8 +19664,17 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-49704",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "SharePoint Enterprise Server 2016 16.0.0",
+        "SharePoint Server 2019 16.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19526,8 +19705,18 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-49706",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 6.5,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "SharePoint Enterprise Server 2016 16.0.0",
+        "SharePoint Server 2019 16.0.0",
+        "SharePoint Server Subscription Edition 16.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19556,8 +19745,17 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-54309",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "CrushFTP 10",
+        "CrushFTP 11"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-16",
@@ -19586,8 +19784,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-6558",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+      },
+      "affectedVersions": [
+        "Chrome 138.0.7204.157"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19618,8 +19824,18 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-53770",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "SharePoint Enterprise Server 2016 16.0.0",
+        "SharePoint Server 2019 16.0.0",
+        "SharePoint Server Subscription Edition 16.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19648,8 +19864,19 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-25257",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "FortiWeb 7.6.0",
+        "FortiWeb 7.4.0",
+        "FortiWeb 7.2.0",
+        "FortiWeb 7.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19678,8 +19905,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-47812",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 10,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "source": "cve@mitre.org"
+      },
+      "affectedVersions": [
+        "Wing FTP Server 0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19708,8 +19943,19 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-5777",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 9.3,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "secure@citrix.com"
+      },
+      "affectedVersions": [
+        "ADC 14.1",
+        "ADC 13.1",
+        "Gateway 14.1",
+        "Gateway 13.1"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19738,8 +19984,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2014-3931",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19770,8 +20024,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2016-10033",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19800,8 +20062,19 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2019-5418",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "https://github.com/rails/rails 5.2.2.1",
+        "https://github.com/rails/rails 5.1.6.2",
+        "https://github.com/rails/rails 5.0.7.2",
+        "https://github.com/rails/rails 4.2.11.1"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19832,8 +20105,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2019-9621",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19862,8 +20143,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-6554",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.1,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+      },
+      "affectedVersions": [
+        "Chrome 138.0.7204.96"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19891,8 +20180,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-48927",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 5.3,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "source": "cve@mitre.org"
+      },
+      "affectedVersions": [
+        "service 0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19920,8 +20217,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-48928",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 4,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "source": "cve@mitre.org"
+      },
+      "affectedVersions": [
+        "service 0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -19951,8 +20256,21 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-6543",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 9.2,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "secure@citrix.com"
+      },
+      "affectedVersions": [
+        "ADC 14.1",
+        "ADC 13.1",
+        "ADC 13.1 FIPS and NDcPP",
+        "Gateway 14.1",
+        "Gateway 13.1",
+        "Gateway 13.1 FIPS and NDcPP"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",

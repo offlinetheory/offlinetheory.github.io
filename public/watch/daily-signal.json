@@ -2,15 +2,15 @@
   "feed": "offline-theory-daily-signal",
   "version": "1.0.0",
   "date": "2026-12-16",
-  "generatedAt": "2026-12-16T18:59:54.047Z",
+  "generatedAt": "2026-12-17T00:59:48.018Z",
   "source": "CISA Known Exploited Vulnerabilities catalog and curated vendor advisories, enriched with NVD CVSS data where available.",
   "summary": {
-    "newToday": 21,
+    "newToday": 22,
     "updatedToday": 2,
-    "dueSoon": 22,
-    "urgent": 560,
+    "dueSoon": 24,
+    "urgent": 572,
     "urgentShown": 25,
-    "totalTracked": 1849
+    "totalTracked": 1850
   },
   "newToday": [
     {
@@ -354,6 +354,26 @@
       "vendorSourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-280"
     },
     {
+      "cveId": "CVE-2026-145705",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "vulnerabilityName": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "source": "secure@microsoft.com"
+      },
+      "dueDate": "2026-12-19",
+      "dateAdded": "2026-12-16",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+      "vendorSourceUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+    },
+    {
       "cveId": "CVE-2026-41225",
       "vendor": "F5",
       "product": "BIG-IP",
@@ -440,7 +460,13 @@
       "vendor": "CrushFTP",
       "product": "CrushFTP",
       "vulnerabilityName": "CrushFTP Unprotected Alternate Channel Vulnerability",
-      "cvss": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
       "dueDate": "2025-08-12",
       "dateAdded": "2025-07-22",
       "knownRansomwareCampaignUse": true,
@@ -726,6 +752,26 @@
       "vendorSourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-280"
     },
     {
+      "cveId": "CVE-2026-145705",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "vulnerabilityName": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "source": "secure@microsoft.com"
+      },
+      "dueDate": "2026-12-19",
+      "dateAdded": "2026-12-16",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+      "vendorSourceUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+    },
+    {
       "cveId": "CVE-2026-41225",
       "vendor": "F5",
       "product": "BIG-IP",
@@ -844,6 +890,26 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
       "vendorSourceUrl": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+    },
+    {
+      "cveId": "CVE-2026-0342",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "vulnerabilityName": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+      "cvss": {
+        "baseScore": 8.3,
+        "baseSeverity": "HIGH",
+        "source": "psirt@paloaltonetworks.com",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:H/SC:N/SI:N/SA:N/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:N/R:U/V:D/RE:M/U:Red",
+        "version": "4.0"
+      },
+      "dueDate": "2026-12-24",
+      "dateAdded": "2026-12-10",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+      "vendorSourceUrl": "https://security.paloaltonetworks.com/CVE-2026-0342"
     },
     {
       "cveId": "CVE-2026-144435",
@@ -1248,6 +1314,26 @@
       "vendorSourceUrl": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2"
     },
     {
+      "cveId": "CVE-2026-145705",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "vulnerabilityName": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "source": "secure@microsoft.com"
+      },
+      "dueDate": "2026-12-19",
+      "dateAdded": "2026-12-16",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+      "vendorSourceUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+    },
+    {
       "cveId": "CVE-2025-4388",
       "vendor": "Liferay",
       "product": "Portal and DXP",
@@ -1348,6 +1434,26 @@
       "vendorSourceUrl": "https://www.whatsapp.com/security/advisories/2026"
     },
     {
+      "cveId": "CVE-2026-0342",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "vulnerabilityName": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+      "cvss": {
+        "baseScore": 8.3,
+        "baseSeverity": "HIGH",
+        "source": "psirt@paloaltonetworks.com",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:H/SC:N/SI:N/SA:N/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:N/R:U/V:D/RE:M/U:Red",
+        "version": "4.0"
+      },
+      "dueDate": "2026-12-24",
+      "dateAdded": "2026-12-10",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+      "vendorSourceUrl": "https://security.paloaltonetworks.com/CVE-2026-0342"
+    },
+    {
       "cveId": "CVE-2026-80325",
       "vendor": "Ping Identity",
       "product": "PingIDM",
@@ -1366,46 +1472,6 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
       "vendorSourceUrl": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
-    },
-    {
-      "cveId": "CVE-2026-115731",
-      "vendor": "Perforce",
-      "product": "Puppet Enterprise",
-      "vulnerabilityName": "Perforce Puppet Enterprise Deserialization of Untrusted Data Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 9.9,
-        "baseSeverity": "CRITICAL",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "source": "nvd@nist.gov"
-      },
-      "dueDate": "2026-12-01",
-      "dateAdded": "2026-11-17",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-115731",
-      "vendorSourceUrl": "https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution"
-    },
-    {
-      "cveId": "CVE-2026-147577",
-      "vendor": "Fortinet",
-      "product": "FortiAnalyzer and FortiManager",
-      "vulnerabilityName": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 9.8,
-        "baseSeverity": "CRITICAL",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "source": "psirt@fortinet.com"
-      },
-      "dueDate": "2026-12-13",
-      "dateAdded": "2026-12-10",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
-      "vendorSourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-290"
     }
   ],
   "actionsToday": [
@@ -1563,6 +1629,15 @@
       "vendorSourceUrl": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2"
     },
     {
+      "cveId": "CVE-2026-145705",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "dueDate": "2026-12-19",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+      "vendorSourceUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+    },
+    {
       "cveId": "CVE-2025-4388",
       "vendor": "Liferay",
       "product": "Portal and DXP",
@@ -1608,6 +1683,15 @@
       "vendorSourceUrl": "https://www.whatsapp.com/security/advisories/2026"
     },
     {
+      "cveId": "CVE-2026-0342",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "dueDate": "2026-12-24",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+      "vendorSourceUrl": "https://security.paloaltonetworks.com/CVE-2026-0342"
+    },
+    {
       "cveId": "CVE-2026-80325",
       "vendor": "Ping Identity",
       "product": "PingIDM",
@@ -1615,24 +1699,6 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
       "vendorSourceUrl": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
-    },
-    {
-      "cveId": "CVE-2026-115731",
-      "vendor": "Perforce",
-      "product": "Puppet Enterprise",
-      "dueDate": "2026-12-01",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-115731",
-      "vendorSourceUrl": "https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution"
-    },
-    {
-      "cveId": "CVE-2026-147577",
-      "vendor": "Fortinet",
-      "product": "FortiAnalyzer and FortiManager",
-      "dueDate": "2026-12-13",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
-      "vendorSourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-290"
     }
   ]
 }
