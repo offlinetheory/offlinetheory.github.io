@@ -2,17 +2,37 @@
   "feed": "offline-theory-daily-signal",
   "version": "1.0.0",
   "date": "2026-12-17",
-  "generatedAt": "2026-12-17T19:47:37.757Z",
+  "generatedAt": "2026-12-17T23:43:21.099Z",
   "source": "CISA Known Exploited Vulnerabilities catalog and curated vendor advisories, enriched with NVD CVSS data where available.",
   "summary": {
-    "newToday": 2,
+    "newToday": 3,
     "updatedToday": 0,
-    "dueSoon": 26,
-    "urgent": 598,
+    "dueSoon": 27,
+    "urgent": 607,
     "urgentShown": 25,
-    "totalTracked": 1852
+    "totalTracked": 1853
   },
   "newToday": [
+    {
+      "cveId": "CVE-2026-133146",
+      "vendor": "Ping Identity",
+      "product": "PingAM",
+      "vulnerabilityName": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 9.5,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:L/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "responsible-disclosure@pingidentity.com"
+      },
+      "dueDate": "2026-12-20",
+      "dateAdded": "2026-12-17",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
+      "vendorSourceUrl": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+    },
     {
       "cveId": "CVE-2026-151754",
       "vendor": "Barracuda Networks",
@@ -38,7 +58,13 @@
       "vendor": "Drupal",
       "product": "Core",
       "vulnerabilityName": "Drupal Core Missing Authorization Vulnerability",
-      "cvss": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 5.3,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+      },
       "dueDate": "2026-12-20",
       "dateAdded": "2026-12-17",
       "knownRansomwareCampaignUse": false,
@@ -51,6 +77,26 @@
   "updatedToday": [],
   "dueSoon": [
     {
+      "cveId": "CVE-2026-133146",
+      "vendor": "Ping Identity",
+      "product": "PingAM",
+      "vulnerabilityName": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 9.5,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:L/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "responsible-disclosure@pingidentity.com"
+      },
+      "dueDate": "2026-12-20",
+      "dateAdded": "2026-12-17",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
+      "vendorSourceUrl": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+    },
+    {
       "cveId": "CVE-2026-151754",
       "vendor": "Barracuda Networks",
       "product": "Email Security Gateway (ESG)",
@@ -75,7 +121,13 @@
       "vendor": "Drupal",
       "product": "Core",
       "vulnerabilityName": "Drupal Core Missing Authorization Vulnerability",
-      "cvss": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 5.3,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+      },
       "dueDate": "2026-12-20",
       "dateAdded": "2026-12-17",
       "knownRansomwareCampaignUse": false,
@@ -987,6 +1039,26 @@
       "vendorSourceUrl": "https://tomcat.apache.org/security-9"
     },
     {
+      "cveId": "CVE-2026-133146",
+      "vendor": "Ping Identity",
+      "product": "PingAM",
+      "vulnerabilityName": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 9.5,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:L/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "responsible-disclosure@pingidentity.com"
+      },
+      "dueDate": "2026-12-20",
+      "dateAdded": "2026-12-17",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
+      "vendorSourceUrl": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+    },
+    {
       "cveId": "CVE-2026-151754",
       "vendor": "Barracuda Networks",
       "product": "Email Security Gateway (ESG)",
@@ -1011,7 +1083,13 @@
       "vendor": "Drupal",
       "product": "Core",
       "vulnerabilityName": "Drupal Core Missing Authorization Vulnerability",
-      "cvss": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 5.3,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+      },
       "dueDate": "2026-12-20",
       "dateAdded": "2026-12-17",
       "knownRansomwareCampaignUse": false,
@@ -1039,26 +1117,6 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
       "vendorSourceUrl": "https://my.f5.com/manage/s/article/K000163962"
-    },
-    {
-      "cveId": "CVE-2026-23871",
-      "vendor": "Meta Platforms",
-      "product": "WhatsApp",
-      "vulnerabilityName": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 3.5,
-        "baseSeverity": "LOW",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:N",
-        "source": "cve-assign@fb.com"
-      },
-      "dueDate": "2026-12-23",
-      "dateAdded": "2026-12-09",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
-      "vendorSourceUrl": "https://www.whatsapp.com/security/advisories/2026"
     }
   ],
   "actionsToday": [
@@ -1252,6 +1310,15 @@
       "vendorSourceUrl": "https://tomcat.apache.org/security-9"
     },
     {
+      "cveId": "CVE-2026-133146",
+      "vendor": "Ping Identity",
+      "product": "PingAM",
+      "dueDate": "2026-12-20",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
+      "vendorSourceUrl": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+    },
+    {
       "cveId": "CVE-2026-151754",
       "vendor": "Barracuda Networks",
       "product": "Email Security Gateway (ESG)",
@@ -1277,15 +1344,6 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
       "vendorSourceUrl": "https://my.f5.com/manage/s/article/K000163962"
-    },
-    {
-      "cveId": "CVE-2026-23871",
-      "vendor": "Meta Platforms",
-      "product": "WhatsApp",
-      "dueDate": "2026-12-23",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
-      "vendorSourceUrl": "https://www.whatsapp.com/security/advisories/2026"
     }
   ]
 }
