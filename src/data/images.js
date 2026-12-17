@@ -111,6 +111,9 @@ import msn1536 from '../assets/images/cover-microsoft-nemesiis-1536.webp'
 import mlgb480 from '../assets/images/cover-metlife-group-benefits-480.webp'
 import mlgb960 from '../assets/images/cover-metlife-group-benefits-960.webp'
 import mlgb1536 from '../assets/images/cover-metlife-group-benefits-1536.webp'
+import dojen480 from '../assets/images/cover-doj-emergency-notification-480.webp'
+import dojen960 from '../assets/images/cover-doj-emergency-notification-960.webp'
+import dojen1536 from '../assets/images/cover-doj-emergency-notification-1536.webp'
 import { SEO_COVERS } from './covers.js'
 
 export const THUMBS = {
@@ -158,4 +161,5 @@ export const THUMBS = {
   michiganStateSystems: { src: stateSystems960, srcSet: `${stateSystems480} 480w, ${stateSystems960} 960w, ${stateSystems1536} 1536w`, wide: true, width: SEO_COVERS.michiganStateSystems.width, height: SEO_COVERS.michiganStateSystems.height, alt: SEO_COVERS.michiganStateSystems.alt },
   microsoftNemesiis: { src: msn960, srcSet: `${msn480} 480w, ${msn960} 960w, ${msn1536} 1536w`, wide: true, width: SEO_COVERS.microsoftNemesiis.width, height: SEO_COVERS.microsoftNemesiis.height, alt: SEO_COVERS.microsoftNemesiis.alt },
   metlifeGroupBenefits: { src: mlgb960, srcSet: `${mlgb480} 480w, ${mlgb960} 960w, ${mlgb1536} 1536w`, wide: true, width: SEO_COVERS.metlifeGroupBenefits.width, height: SEO_COVERS.metlifeGroupBenefits.height, alt: SEO_COVERS.metlifeGroupBenefits.alt },
+  dojEmergencyNotification: { src: dojen960, srcSet: `${dojen480} 480w, ${dojen960} 960w, ${dojen1536} 1536w`, wide: true, width: SEO_COVERS.dojEmergencyNotification.width, height: SEO_COVERS.dojEmergencyNotification.height, alt: SEO_COVERS.dojEmergencyNotification.alt },
 }

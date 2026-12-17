@@ -227,6 +227,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of the MetLife Building at 200 Park Avenue in New York, its rooftop MetLife sign at the top of the tower, cut out on a white background, with METLIFE in huge serif type across the bottom touching the base of the tower and the line \'U.S. Group Benefits portals, identified Nov 18, disclosed Dec 15, 2026.\'',
   },
+  dojEmergencyNotification: {
+    filePrefix: 'cover-doj-emergency-notification-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of the Robert F. Kennedy Department of Justice Building in Washington, D.C., the Justice Department\'s headquarters, a long limestone building with columns and a flag out front, cut out on a white background, with JUSTICE in huge serif type across the bottom touching the street level of the building and the line \'Cyberattack confirmed, legacy system offline, Dec 16, 2026.\'',
+  },
   ryanairApexx: {
     filePrefix: 'cover-ryanair-apexx-1536',
     width: 1536,
