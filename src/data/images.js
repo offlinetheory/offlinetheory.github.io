@@ -163,9 +163,9 @@ export const THUMBS = {
   // List rows show them in the 16:9 thumb with object-fit: cover, which trims ~8% off the
   // top and bottom; the headline sits inside that band. wide/width/height stay 16:9 so the
   // episode video keeps its 16:9 frame (the cover is only its poster).
-  securityBriefsEp001: { src: briefEp001960, srcSet: `${briefEp001480} 480w, ${briefEp001960} 960w, ${briefEp0011536} 1536w`, wide: true, width: 1320, height: 743, alt: SEO_COVERS.securityBriefsEp001.alt },
-  securityBriefsEp002: { src: briefEp002960, srcSet: `${briefEp002480} 480w, ${briefEp002960} 960w, ${briefEp0021536} 1536w`, wide: true, width: 1320, height: 743, alt: SEO_COVERS.securityBriefsEp002.alt },
-  securityBriefsEp003: { src: briefEp003960, srcSet: `${briefEp003480} 480w, ${briefEp003960} 960w, ${briefEp0031536} 1536w`, wide: true, width: 1320, height: 743, alt: SEO_COVERS.securityBriefsEp003.alt },
+  securityBriefsEp001: { src: briefEp001960, srcSet: `${briefEp001480} 480w, ${briefEp001960} 960w, ${briefEp0011536} 1536w`, wide: true, width: 1536, height: 1024, alt: SEO_COVERS.securityBriefsEp001.alt },
+  securityBriefsEp002: { src: briefEp002960, srcSet: `${briefEp002480} 480w, ${briefEp002960} 960w, ${briefEp0021536} 1536w`, wide: true, width: 1536, height: 1024, alt: SEO_COVERS.securityBriefsEp002.alt },
+  securityBriefsEp003: { src: briefEp003960, srcSet: `${briefEp003480} 480w, ${briefEp003960} 960w, ${briefEp0031536} 1536w`, wide: true, width: 1536, height: 1024, alt: SEO_COVERS.securityBriefsEp003.alt },
   securityBriefsEp004: { src: briefEp004960, srcSet: `${briefEp004480} 480w, ${briefEp004960} 960w, ${briefEp0041536} 1536w`, wide: true, width: SEO_COVERS.securityBriefsEp004.width, height: SEO_COVERS.securityBriefsEp004.height, alt: SEO_COVERS.securityBriefsEp004.alt },
   michiganStateSystems: { src: stateSystems960, srcSet: `${stateSystems480} 480w, ${stateSystems960} 960w, ${stateSystems1536} 1536w`, wide: true, width: SEO_COVERS.michiganStateSystems.width, height: SEO_COVERS.michiganStateSystems.height, alt: SEO_COVERS.michiganStateSystems.alt },
   microsoftNemesiis: { src: msn960, srcSet: `${msn480} 480w, ${msn960} 960w, ${msn1536} 1536w`, wide: true, width: SEO_COVERS.microsoftNemesiis.width, height: SEO_COVERS.microsoftNemesiis.height, alt: SEO_COVERS.microsoftNemesiis.alt },
