@@ -168,6 +168,6 @@ export const THUMBS = {
   microsoftNemesiis: { src: msn960, srcSet: `${msn480} 480w, ${msn960} 960w, ${msn1536} 1536w`, wide: true, width: SEO_COVERS.microsoftNemesiis.width, height: SEO_COVERS.microsoftNemesiis.height, alt: SEO_COVERS.microsoftNemesiis.alt },
   metlifeGroupBenefits: { src: mlgb960, srcSet: `${mlgb480} 480w, ${mlgb960} 960w, ${mlgb1536} 1536w`, wide: true, width: SEO_COVERS.metlifeGroupBenefits.width, height: SEO_COVERS.metlifeGroupBenefits.height, alt: SEO_COVERS.metlifeGroupBenefits.alt },
   dojEmergencyNotification: { src: dojen960, srcSet: `${dojen480} 480w, ${dojen960} 960w, ${dojen1536} 1536w`, wide: true, width: SEO_COVERS.dojEmergencyNotification.width, height: SEO_COVERS.dojEmergencyNotification.height, alt: SEO_COVERS.dojEmergencyNotification.alt },
-=======
->>>>>>> cfb4173 (Draft: Deloitte U.S. payroll data breach affecting 389,450 employees (News), B&W cover from CC BY 2.0 San Jose building photo (Will Buckner), incident card + Eastern timeline (hidden from lists until approved))
+  huggingFaceMaliciousModels: { src: hfmm960, srcSet: `${hfmm480} 480w, ${hfmm960} 960w, ${hfmm1536} 1536w`, wide: true, width: SEO_COVERS.huggingFaceMaliciousModels.width, height: SEO_COVERS.huggingFaceMaliciousModels.height, alt: SEO_COVERS.huggingFaceMaliciousModels.alt },
+  deloittePayrollBreach: { src: delpb960, srcSet: `${delpb480} 480w, ${delpb960} 960w, ${delpb1536} 1536w`, wide: true, width: SEO_COVERS.deloittePayrollBreach.width, height: SEO_COVERS.deloittePayrollBreach.height, alt: SEO_COVERS.deloittePayrollBreach.alt },
 }

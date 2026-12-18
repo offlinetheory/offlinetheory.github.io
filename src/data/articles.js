@@ -4357,8 +4357,6 @@ export const ARTICLES = [
   },
   {
     slug: 'deloitte-payroll-data-breach-december-2026',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'Deloitte Payroll Data Breach Exposed Nearly 390,000 U.S. Employees\u2019 Records',
     seoTitle: 'Deloitte U.S. Payroll Data Breach: 389,450 Employees Affected, December 2026',
     section: 'news',
