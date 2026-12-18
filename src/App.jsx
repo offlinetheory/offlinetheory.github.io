@@ -34,10 +34,15 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/news" element={<SectionPage slug="news" />} />
+          <Route path="/news/page/:page" element={<SectionPage slug="news" />} />
           <Route path="/analysis" element={<SectionPage slug="analysis" />} />
+          <Route path="/analysis/page/:page" element={<SectionPage slug="analysis" />} />
           <Route path="/tools" element={<SectionPage slug="tools" />} />
+          <Route path="/tools/page/:page" element={<SectionPage slug="tools" />} />
           <Route path="/guides" element={<SectionPage slug="guides" />} />
+          <Route path="/guides/page/:page" element={<SectionPage slug="guides" />} />
           <Route path="/awareness-training" element={<SectionPage slug="awareness-training" />} />
+          <Route path="/awareness-training/page/:page" element={<SectionPage slug="awareness-training" />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/search" element={<SearchPage />} />

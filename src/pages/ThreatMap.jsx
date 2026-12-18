@@ -183,6 +183,8 @@ export default function ThreatMap() {
   const [timelineOpen, setTimelineOpen] = useState(true)
   const [sheet, setSheet] = useState(null)
   const [playIndex, setPlayIndex] = useState(null)
+  const [timelinePaused, setTimelinePaused] = useState(false)
+  const timelineStarted = useRef(false)
   const [hover, setHover] = useState(null)
   const [showAbout, setShowAbout] = useState(false)
   const [now, setNow] = useState(() => Date.now())
@@ -560,17 +562,25 @@ export default function ThreatMap() {
     return () => { cancelAnimationFrame(raf); ro.disconnect() }
   }, [])
 
-  // Replay: step through the interval's timeline buckets in ~20 seconds.
+  // Timeline: once the series is loaded, start the cursor at the first bucket.
   useEffect(() => {
-    if (playIndex === null || !series?.timestamps?.length) return undefined
+    if (timelineStarted.current || !series?.timestamps?.length) return
+    timelineStarted.current = true
+    setPlayIndex(0)
+  }, [series])
+
+  // Timeline: step through the interval's buckets in ~20 seconds and loop
+  // continuously back to the first bucket. Pause holds the cursor in place.
+  useEffect(() => {
+    if (timelinePaused || playIndex === null || !series?.timestamps?.length) return undefined
     const n = series.timestamps.length
     const step = Math.max(28, Math.min(2500, 20000 / n))
-    const id = setTimeout(() => setPlayIndex((i) => (i === null || i + 1 >= n ? null : i + 1)), step)
+    const id = setTimeout(() => setPlayIndex((i) => (i === null ? 0 : (i + 1) % n)), step)
     return () => clearTimeout(id)
-  }, [playIndex, series])
+  }, [playIndex, series, timelinePaused])
 
   const toggle = (key) => setActive((cur) => ({ ...cur, [key]: !cur[key] }))
-  const setInterval_ = (key) => { setIntervalKey(key); setPlayIndex(null) }
+  const setInterval_ = (key) => { setIntervalKey(key); if (timelineStarted.current) setPlayIndex(0) }
   const subscribe = () => document.querySelector('.tm__site-footer .newsletter, .tm__site-footer')?.scrollIntoView({ behavior: 'smooth' })
 
   const hoverInfo = hover && {
@@ -630,8 +640,8 @@ export default function ThreatMap() {
   const timelinePanel = (
     <section className={`tm__timeline${timelineOpen ? '' : ' is-collapsed'}${sheet === 'timeline' ? ' is-open' : ''}`} aria-label="Attack activity timeline">
       <div className="tm__tl-controls">
-        <button type="button" className="tm__btn tm__btn--small tm__btn--ghost" onClick={() => setPlayIndex(playIndex === null ? 0 : null)} disabled={!series?.timestamps?.length}>
-          {playIndex === null ? '▶ Replay' : '■ Live'}
+        <button type="button" className="tm__btn tm__btn--small tm__btn--ghost" onClick={() => setTimelinePaused((p) => !p)} disabled={!series?.timestamps?.length} aria-pressed={timelinePaused} aria-label={timelinePaused ? 'Play timeline' : 'Pause timeline'}>
+          {timelinePaused ? '▶ Play' : '❚❚ Pause'}
         </button>
         {!isMobile && <button type="button" className="tm__btn tm__btn--small tm__btn--ghost" onClick={() => setTimelineOpen(false)}>✕ Collapse</button>}
       </div>

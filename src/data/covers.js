@@ -71,7 +71,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: 'Cover collage with the headline “BLEUPRINT: The Metro Detroit Tool for Getting Found and Chosen,” a halftone portrait of a smiling woman with long dark hair and a dark sleeveless top, a laptop showing the Bleuprint site with the line “Be the one customers choose,” a Michigan map, the Detroit skyline, a “Made in Metro Detroit” badge, and a checklist reading “Get found / Get booked / Get paid.”',
+    alt: 'Black-and-white halftone portrait of a smiling woman with long braided hair on a white background, with BLEUPRINT in huge serif type below and the line “Get found · Get booked · Get paid · Metro Detroit.”',
   },
   bioglytch: {
     filePrefix: 'cover-bioglytch-1536',
