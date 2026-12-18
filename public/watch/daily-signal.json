@@ -1,14 +1,14 @@
 {
   "feed": "offline-theory-daily-signal",
   "version": "1.0.0",
-  "date": "2026-12-17",
-  "generatedAt": "2026-12-17T23:43:21.099Z",
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T05:23:43.413Z",
   "source": "CISA Known Exploited Vulnerabilities catalog and curated vendor advisories, enriched with NVD CVSS data where available.",
   "summary": {
     "newToday": 3,
     "updatedToday": 0,
-    "dueSoon": 27,
-    "urgent": 607,
+    "dueSoon": 26,
+    "urgent": 612,
     "urgentShown": 25,
     "totalTracked": 1853
   },
@@ -595,49 +595,9 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
       "vendorSourceUrl": "https://www.whatsapp.com/security/advisories/2026"
-    },
-    {
-      "cveId": "CVE-2026-87887",
-      "vendor": "Acronis",
-      "product": "Acronis Backup",
-      "vulnerabilityName": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
-      "cvss": {
-        "version": "3.0",
-        "baseScore": 7.5,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "source": "security@acronis.com"
-      },
-      "dueDate": "2026-12-17",
-      "dateAdded": "2026-12-03",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
-      "vendorSourceUrl": "https://security-advisory.acronis.com/advisories/SEC-12645"
     }
   ],
   "urgent": [
-    {
-      "cveId": "CVE-2026-87887",
-      "vendor": "Acronis",
-      "product": "Acronis Backup",
-      "vulnerabilityName": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
-      "cvss": {
-        "version": "3.0",
-        "baseScore": 7.5,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "source": "security@acronis.com"
-      },
-      "dueDate": "2026-12-17",
-      "dateAdded": "2026-12-03",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
-      "vendorSourceUrl": "https://security-advisory.acronis.com/advisories/SEC-12645"
-    },
     {
       "cveId": "CVE-2026-123903",
       "vendor": "Broadcom",
@@ -1117,18 +1077,29 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
       "vendorSourceUrl": "https://my.f5.com/manage/s/article/K000163962"
+    },
+    {
+      "cveId": "CVE-2026-23871",
+      "vendor": "Meta Platforms",
+      "product": "WhatsApp",
+      "vulnerabilityName": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 3.5,
+        "baseSeverity": "LOW",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:N",
+        "source": "cve-assign@fb.com"
+      },
+      "dueDate": "2026-12-23",
+      "dateAdded": "2026-12-09",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+      "vendorSourceUrl": "https://www.whatsapp.com/security/advisories/2026"
     }
   ],
   "actionsToday": [
-    {
-      "cveId": "CVE-2026-87887",
-      "vendor": "Acronis",
-      "product": "Acronis Backup",
-      "dueDate": "2026-12-17",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
-      "vendorSourceUrl": "https://security-advisory.acronis.com/advisories/SEC-12645"
-    },
     {
       "cveId": "CVE-2026-123903",
       "vendor": "Broadcom",
@@ -1344,6 +1315,15 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
       "vendorSourceUrl": "https://my.f5.com/manage/s/article/K000163962"
+    },
+    {
+      "cveId": "CVE-2026-23871",
+      "vendor": "Meta Platforms",
+      "product": "WhatsApp",
+      "dueDate": "2026-12-23",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+      "vendorSourceUrl": "https://www.whatsapp.com/security/advisories/2026"
     }
   ]
 }
