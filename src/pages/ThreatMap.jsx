@@ -37,12 +37,14 @@ const TL_H = 156
 const PAGE_URL = 'https://offlinetheory.github.io/threat-map/'
 
 // Grays stand in for Radware-style type colors; line style separates them too.
+// Light map: near-black and dark graphite inks on white (normal source-over
+// compositing, so the strokes stay crisp). `fill` doubles as the label ink.
 const TYPE_STYLE = {
-  web: { stroke: '255,255,255', fill: '#E8E8E8', width: 1, dash: [] },
-  ddos: { stroke: '214,214,214', fill: '#B8B8B8', width: 1.5, dash: [] },
-  bots: { stroke: '170,170,170', fill: '#8F8F8F', width: 1, dash: [5, 4] },
-  blocked: { stroke: '140,140,140', fill: '#6E6E6E', width: 1.1, dash: [1.4, 3] },
-  api: { stroke: '196,196,196', fill: '#A3A3A3', width: 1, dash: [8, 3, 2, 3] },
+  web: { stroke: '8,8,8', fill: '#080808', width: 1, dash: [] },
+  ddos: { stroke: '38,38,38', fill: '#262626', width: 1.5, dash: [] },
+  bots: { stroke: '82,82,82', fill: '#525252', width: 1, dash: [5, 4] },
+  blocked: { stroke: '104,104,104', fill: '#5E5E5E', width: 1.1, dash: [1.4, 3] },
+  api: { stroke: '60,60,60', fill: '#3C3C3C', width: 1, dash: [8, 3, 2, 3] },
 }
 const SCANNERS = { key: 'scanners', label: 'Scanners', note: 'Top reported scanning sources from SANS DShield sensors. Sources only — DShield publishes no targets.' }
 
@@ -309,12 +311,12 @@ export default function ThreatMap() {
     const iy0 = Math.round((startY - c.y) / step)
     for (let i = 0, x = startX; x <= rect.width; i += 1, x += step) {
       const major = ((ix0 + i) % majorEvery + majorEvery) % majorEvery === 0
-      ctx.strokeStyle = major ? 'rgba(255,255,255,0.13)' : 'rgba(255,255,255,0.055)'
+      ctx.strokeStyle = major ? 'rgba(8,8,8,0.12)' : 'rgba(8,8,8,0.05)'
       ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, rect.height); ctx.stroke()
     }
     for (let i = 0, y = startY; y <= rect.height; i += 1, y += step) {
       const major = ((iy0 + i) % majorEvery + majorEvery) % majorEvery === 0
-      ctx.strokeStyle = major ? 'rgba(255,255,255,0.13)' : 'rgba(255,255,255,0.055)'
+      ctx.strokeStyle = major ? 'rgba(8,8,8,0.12)' : 'rgba(8,8,8,0.05)'
       ctx.beginPath(); ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(rect.width, Math.round(y) + 0.5); ctx.stroke()
     }
   }, [])
@@ -489,7 +491,7 @@ export default function ThreatMap() {
         next.push(a)
         const g = Math.min(1, age / a.grow)
         const eased = 1 - (1 - g) ** 2
-        const alpha = age < a.grow + a.hold ? 0.62 : 0.62 * (1 - (age - a.grow - a.hold) / a.fade)
+        const alpha = age < a.grow + a.hold ? 0.78 : 0.78 * (1 - (age - a.grow - a.hold) / a.fade)
         ctx.strokeStyle = `rgba(${style.stroke},${alpha.toFixed(3)})`
         ctx.lineWidth = style.width
         ctx.setLineDash(style.dash)
@@ -504,7 +506,7 @@ export default function ThreatMap() {
         ctx.stroke()
         if (g < 1) {
           ctx.setLineDash([])
-          ctx.fillStyle = `rgba(255,255,255,${Math.min(1, alpha + 0.3).toFixed(3)})`
+          ctx.fillStyle = `rgba(8,8,8,${Math.min(1, alpha + 0.2).toFixed(3)})`
           ctx.beginPath()
           ctx.arc(head[0], head[1], 1.7, 0, Math.PI * 2)
           ctx.fill()
@@ -522,7 +524,7 @@ export default function ThreatMap() {
         if (p >= 1) continue
         ringsNext.push(r)
         const at = S(r.at)
-        ctx.strokeStyle = `rgba(255,255,255,${((1 - p) * (r.scanner ? 0.75 : 0.55)).toFixed(3)})`
+        ctx.strokeStyle = `rgba(8,8,8,${((1 - p) * (r.scanner ? 0.8 : 0.65)).toFixed(3)})`
         ctx.lineWidth = 1
         if (r.scanner) ctx.setLineDash([2, 2])
         ctx.beginPath()
@@ -530,7 +532,7 @@ export default function ThreatMap() {
         ctx.stroke()
         ctx.setLineDash([])
         if (r.scanner) {
-          ctx.fillStyle = `rgba(255,255,255,${(1 - p * 0.6).toFixed(3)})`
+          ctx.fillStyle = `rgba(8,8,8,${(1 - p * 0.6).toFixed(3)})`
           ctx.beginPath(); ctx.arc(at[0], at[1], 1.8, 0, Math.PI * 2); ctx.fill()
         }
       }
@@ -545,8 +547,9 @@ export default function ThreatMap() {
           const v = h.v * decay
           if (el) {
             if (v > 0.04) {
+              // Attacked countries darken toward charcoal on the light map.
               el.style.fill = h.fill
-              el.style.fillOpacity = String(Math.min(0.92, 0.25 + v * 0.3))
+              el.style.fillOpacity = String(Math.min(0.62, 0.18 + v * 0.2))
             } else {
               el.style.fill = ''
               el.style.fillOpacity = ''
@@ -620,11 +623,11 @@ export default function ThreatMap() {
           {[...types, SCANNERS].map((t) => (
             <li key={t.key}>
               <button type="button" className={`tm__check${active[t.key] ? ' is-on' : ''}`} onClick={() => toggle(t.key)} aria-pressed={active[t.key]} title={t.note}>
-                <span className="tm__tick" aria-hidden="true" style={{ '--tm-type': t.key === 'scanners' ? '#CFCFCF' : TYPE_STYLE[t.key]?.fill }}>{active[t.key] ? '✓' : ''}</span>
+                <span className="tm__tick" aria-hidden="true" style={{ '--tm-type': t.key === 'scanners' ? '#3A3A3A' : TYPE_STYLE[t.key]?.fill }}>{active[t.key] ? '✓' : ''}</span>
                 <span className="tm__check-label">{t.label}</span>
                 <svg className="tm__swatch" viewBox="0 0 30 8" aria-hidden="true">
                   {t.key === 'scanners'
-                    ? <circle cx="15" cy="4" r="3" fill="none" stroke="#CFCFCF" strokeDasharray="1.5 1.5" />
+                    ? <circle cx="15" cy="4" r="3" fill="none" stroke="#3A3A3A" strokeDasharray="1.5 1.5" />
                     : <line x1="1" y1="4" x2="29" y2="4" stroke={`rgb(${TYPE_STYLE[t.key]?.stroke})`} strokeWidth={TYPE_STYLE[t.key]?.width + 0.4} strokeDasharray={TYPE_STYLE[t.key]?.dash.join(' ')} strokeLinecap="round" />}
                 </svg>
               </button>
@@ -844,7 +847,7 @@ export default function ThreatMap() {
               <h2 id="tm-about-h" className="tm__section-title">How this map works</h2>
               <p>Each line is drawn from <a href="https://radar.cloudflare.com/security/application-layer" target="_blank" rel="noopener noreferrer">Cloudflare Radar</a>&rsquo;s published Layer 7 attack data: which countries attacks come from and go to, as shares of all mitigated attack traffic, and how the mix of attack types and overall volume change over time. Busier country pairs and types fire more often; line ends are spread across each country. Countries fill in when a line lands.</p>
               <p>The lines are a visualization of those aggregated shares, not a feed of individual attacks. Cloudflare publishes country pairs per type only for DDoS, so web, bot, blocked-source and API lines use the all-attack country pairs split by each type&rsquo;s share.</p>
-              <p>Line styles: web attacks solid white, DDoS heavier light gray, bots dashed, blocked sources dotted, API abuse dash-dot. Scanner rings are top scanning sources reported by <a href="https://isc.sans.edu/" target="_blank" rel="noopener noreferrer">SANS DShield</a> sensors; DShield publishes no targets, so they have no lines.</p>
+              <p>Line styles: web attacks solid black, DDoS heavier dark graphite, bots dashed, blocked sources dotted, API abuse dash-dot. Scanner rings are top scanning sources reported by <a href="https://isc.sans.edu/" target="_blank" rel="noopener noreferrer">SANS DShield</a> sensors; DShield publishes no targets, so they have no lines.</p>
               <p>Scroll to zoom and drag to move the map. The timeline shows relative volume per type (each row on its own scale); Replay steps through it and paces the lines to each period. The site rebuilds with fresh data about every 30 minutes. Cloudflare&rsquo;s aggregates run an hour or two behind real time; LIVE means fetched in the last 45 minutes, RECENT within 3 hours, STALE beyond that.</p>
             </div>
           </div>
