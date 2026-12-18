@@ -241,6 +241,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of the Robert F. Kennedy Department of Justice Building in Washington, D.C., the Justice Department\'s headquarters, a long limestone building with columns and a flag out front, cut out on a white background, with JUSTICE in huge serif type across the bottom touching the street level of the building and the line \'Cyberattack confirmed, legacy system offline, Dec 16, 2026.\'',
   },
+  deloittePayrollBreach: {
+    filePrefix: 'cover-deloitte-payroll-breach-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of the Deloitte office building at 225 West Santa Clara Street in San Jose, California, with the Deloitte sign along its roofline, cut out on a white background, with DELOITTE in huge serif type across the bottom touching the fading base of the building and the line \'U.S. Payroll Breach · 389,450 Affected · Disclosed Dec 2026.\'',
+  },
   ryanairApexx: {
     filePrefix: 'cover-ryanair-apexx-1536',
     width: 1536,
