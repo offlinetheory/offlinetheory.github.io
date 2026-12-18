@@ -111,6 +111,9 @@ import msn1536 from '../assets/images/cover-microsoft-nemesiis-1536.webp'
 import mlgb480 from '../assets/images/cover-metlife-group-benefits-480.webp'
 import mlgb960 from '../assets/images/cover-metlife-group-benefits-960.webp'
 import mlgb1536 from '../assets/images/cover-metlife-group-benefits-1536.webp'
+import hfmm480 from '../assets/images/cover-hugging-face-malicious-models-480.webp'
+import hfmm960 from '../assets/images/cover-hugging-face-malicious-models-960.webp'
+import hfmm1536 from '../assets/images/cover-hugging-face-malicious-models-1536.webp'
 import dojen480 from '../assets/images/cover-doj-emergency-notification-480.webp'
 import dojen960 from '../assets/images/cover-doj-emergency-notification-960.webp'
 import dojen1536 from '../assets/images/cover-doj-emergency-notification-1536.webp'
@@ -162,4 +165,5 @@ export const THUMBS = {
   microsoftNemesiis: { src: msn960, srcSet: `${msn480} 480w, ${msn960} 960w, ${msn1536} 1536w`, wide: true, width: SEO_COVERS.microsoftNemesiis.width, height: SEO_COVERS.microsoftNemesiis.height, alt: SEO_COVERS.microsoftNemesiis.alt },
   metlifeGroupBenefits: { src: mlgb960, srcSet: `${mlgb480} 480w, ${mlgb960} 960w, ${mlgb1536} 1536w`, wide: true, width: SEO_COVERS.metlifeGroupBenefits.width, height: SEO_COVERS.metlifeGroupBenefits.height, alt: SEO_COVERS.metlifeGroupBenefits.alt },
   dojEmergencyNotification: { src: dojen960, srcSet: `${dojen480} 480w, ${dojen960} 960w, ${dojen1536} 1536w`, wide: true, width: SEO_COVERS.dojEmergencyNotification.width, height: SEO_COVERS.dojEmergencyNotification.height, alt: SEO_COVERS.dojEmergencyNotification.alt },
+  huggingFaceMaliciousModels: { src: hfmm960, srcSet: `${hfmm480} 480w, ${hfmm960} 960w, ${hfmm1536} 1536w`, wide: true, width: SEO_COVERS.huggingFaceMaliciousModels.width, height: SEO_COVERS.huggingFaceMaliciousModels.height, alt: SEO_COVERS.huggingFaceMaliciousModels.alt },
 }

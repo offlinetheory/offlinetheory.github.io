@@ -227,6 +227,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of the MetLife Building at 200 Park Avenue in New York, its rooftop MetLife sign at the top of the tower, cut out on a white background, with METLIFE in huge serif type across the bottom touching the base of the tower and the line \'U.S. Group Benefits portals, identified Nov 18, disclosed Dec 15, 2026.\'',
   },
+  huggingFaceMaliciousModels: {
+    filePrefix: 'cover-hugging-face-malicious-models-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of the Hugging Face homepage on a laptop screen under a magnifying glass, with the Hugging Face logo and name visible, on a white background, with HUGGING FACE in huge serif type across the bottom over the faded lower edge of the laptop and the line \'Malicious AI models · Remote access via pickle files · Reported Dec 16, 2026.\'',
+  },
   dojEmergencyNotification: {
     filePrefix: 'cover-doj-emergency-notification-1536',
     width: 1536,
