@@ -78,7 +78,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: "Black-and-white photograph of a U.S. passport book on a white background, its lower part fading into white, with YOUR PASSPORT in huge serif type across the bottom and the line 'AI AGENT AUTHORIZATION · SIGNED RECEIPTS · DEC 2026'.",
+    alt: "YourPassport's banner artwork in black and white: a starfield with fine contour lines and a glowing arched portal, with the YourPassport logo at the left, set as a wide band across the upper part of a white background, with YOUR PASSPORT in huge serif type below and the line 'AI AGENT AUTHORIZATION · SIGNED RECEIPTS · DEC 2026'.",
   },
   bioglytch: {
     filePrefix: 'cover-bioglytch-1536',

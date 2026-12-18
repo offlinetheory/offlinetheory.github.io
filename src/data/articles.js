@@ -1790,7 +1790,7 @@ export const ARTICLES = [
     category: 'Tools',
     placeholder: false,
     thumb: 'yourpassport',
-    caption: 'Photo: \u201cUnited States Passport Book 2871134419 721dd2b0db o.jpg\u201d by Tony Webster, CC BY-SA 4.0, via Wikimedia Commons (converted to black and white, lower edge faded into white). A U.S. passport book / OFFLINE THEORY',
+    caption: 'Artwork via YourPassport / OFFLINE THEORY',
     author: 'Jamiah McQuiller',
     date: '2026-12-18',
     readTime: 5,
