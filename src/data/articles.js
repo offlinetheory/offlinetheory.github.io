@@ -1845,7 +1845,12 @@ export const ARTICLES = [
       ] },
       { type: 'p', text: 'The threat model is unusually candid about limits. It authenticates a key, not a process, so it cannot tell whether the runtime that signed a request was the intended one. It checks that an action is permitted, not that it is wise. It cannot enforce anything that bypasses it, such as a production path that agents can still reach directly. Its audit heads are signed by Your Passport itself rather than anchored to a public log. And it notes that a human who approves everything turns \u201crequire approval\u201d into \u201callow.\u201d' },
       { type: 'h2', text: 'Who is behind it, and what it costs' },
-      { type: 'p', text: 'The site does not name a founder or company, and we could not find public pricing: there is no pricing page, and the terms mention fees only in their liability clause. The terms say they are governed by Delaware law. Treat it as an early-access developer tool, read the threat model before relying on it, and check the live site for current scope.' },
+      { type: 'p', text: [
+        'Neither the website nor the company\u2019s public ',
+        { href: 'https://www.linkedin.com/company/yourpassport/', text: 'LinkedIn page' },
+        ' names a founder. LinkedIn lists YourPassport as a privately held company in Data Security Software Products, with 2\u201310 employees, under the tagline \u201cHuman authority for automated action.\u201d Its About text describes it as \u201cAuthorization infrastructure for AI agents that can touch production, tools, APIs, and money.\u201d The page does not list a headquarters or a founding date.',
+      ] },
+      { type: 'p', text: 'We could not find public pricing: there is no pricing page on the site, and the terms mention fees only in their liability clause. The terms say they are governed by Delaware law. Treat it as an early-access developer tool, read the threat model before relying on it, and check the live site for current scope.' },
       { type: 'h2', text: 'Sources' },
       { type: 'list', items: [
         [{ href: 'https://yourpassport.ai/', text: 'Your Passport: Authorization infrastructure for autonomous agents' }],
@@ -1859,6 +1864,7 @@ export const ARTICLES = [
         [{ href: 'https://yourpassport.ai/verify', text: 'Your Passport: Verify' }],
         [{ href: 'https://yourpassport.ai/privacy', text: 'Your Passport: Privacy (effective Mar. 1, 2026)' }],
         [{ href: 'https://yourpassport.ai/terms', text: 'Your Passport: Terms of service (effective Mar. 1, 2026)' }],
+        [{ href: 'https://www.linkedin.com/company/yourpassport/', text: 'LinkedIn: YourPassport company page (checked Dec. 18, 2026)' }],
         [{ href: 'https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/', text: 'Fortune: AI coding tool Replit wiped a database (Jul. 23, 2025)' }],
         [{ href: 'https://www.theguardian.com/technology/2026/apr/29/claude-ai-deletes-firm-database', text: 'The Guardian: AI agent deletes firm\u2019s database (Apr. 29, 2026)' }],
       ] },
