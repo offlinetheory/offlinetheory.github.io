@@ -4660,15 +4660,14 @@ export const PRODUCTS = [
 export const getArticle = (slug) => ARTICLES.find((a) => a.slug === slug)
 export const journalIssues = () => ARTICLES.filter((a) => a.journal)
 // Homepage right column ("Latest"): the 4 newest listed articles by date that are
-// not already shown in the left column (the 4 newest News stories), so the two
-// homepage lists never repeat the same story. On the same date, the one added
-// later to ARTICLES comes first. Hidden articles never appear here.
+// not News. News stories live only in the left column ("The Digital Security
+// Journal"). On the same date, the one added later to ARTICLES comes first.
+// Hidden articles never appear here.
 export const LATEST_COUNT = 4
 export const latestArticles = (count = LATEST_COUNT) => {
-  const onLeft = new Set(homeNewsArticles().map((a) => a.slug))
   return ARTICLES
     .map((a, i) => ({ a, i }))
-    .filter(({ a }) => !a.hideFromSection && !onLeft.has(a.slug))
+    .filter(({ a }) => !a.hideFromSection && a.section !== 'news')
     .sort((x, y) => y.a.date.localeCompare(x.a.date) || y.i - x.i)
     .slice(0, count)
     .map(({ a }) => a)
