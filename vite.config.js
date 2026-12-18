@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { ARTICLES, articlesInSection, listedArticles } from './src/data/articles.js'
 import { SECTIONS } from './src/data/sections.js'
+import { SECTION_PAGE_SIZE, sectionPageCount } from './src/data/pagination.js'
 import { getSeoCover } from './src/data/covers.js'
 import {
   DEFAULT_DESC,
@@ -375,6 +376,38 @@ function staticRoutes() {
               links: articlesInSection(s.slug).filter((a) => !a.noindex).map((a) => ({ href: `${siteUrl}/article/${a.slug}/`, text: a.title })),
             }),
           }
+        }),
+        // Section pagination: /<section>/page/<n>/ for n = 2..last, so a direct
+        // visit or reload on GitHub Pages gets a real file (HTTP 200) with its
+        // own title and self-referencing canonical.
+        ...SECTIONS.flatMap((s) => {
+          const all = articlesInSection(s.slug)
+          const pages = sectionPageCount(all.length, SECTION_PAGE_SIZE)
+          const baseTitle = s.seoTitle || s.title
+          const desc = s.seoDescription || s.description
+          return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => {
+            const n = i + 2
+            const title = `${baseTitle} — Page ${n}`
+            const url = `${siteUrl}/${s.slug}/page/${n}/`
+            const slice = all.slice((n - 1) * SECTION_PAGE_SIZE, n * SECTION_PAGE_SIZE)
+            return {
+              route: `${s.slug}/page/${n}`,
+              title,
+              desc,
+              lastmod: latestIn(s.slug),
+              jsonLd: collectionJsonLd({ name: pageTitle(title), description: desc, url }),
+              noscriptHtml: renderListNoscript({
+                h1: `${s.title} — Page ${n}`,
+                intro: desc,
+                siteRoot: siteUrl,
+                links: [
+                  ...slice.filter((a) => !a.noindex).map((a) => ({ href: `${siteUrl}/article/${a.slug}/`, text: a.title })),
+                  { href: n - 1 === 1 ? `${siteUrl}/${s.slug}/` : `${siteUrl}/${s.slug}/page/${n - 1}/`, text: `Previous page (${n - 1})` },
+                  ...(n < pages ? [{ href: `${siteUrl}/${s.slug}/page/${n + 1}/`, text: `Next page (${n + 1})` }] : []),
+                ],
+              }),
+            }
+          })
         }),
         { route: 'about', title: 'About', desc: aboutDesc, jsonLd: aboutJsonLd({ url: `${siteUrl}/about/`, description: aboutDesc }) },
         { route: 'privacy', title: 'Privacy policy', desc: 'How OFFLINE THEORY collects and uses information, including the newsletter, hosting, and affiliate links.' },

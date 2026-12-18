@@ -195,7 +195,6 @@ export const ARTICLES = [
     placeholder: false,
     thumb: 'passwordManagers',
     caption: 'Illustration / OFFLINE THEORY',
-    featureOnHome: true,
     author: 'Jamiah McQuiller',
     date: '2026-11-14',
     readTime: 8,
@@ -2384,9 +2383,7 @@ export const ARTICLES = [
     slug: 'security-briefs-ep-001-phishing-the-hook-that-steals-your-data',
     title: 'The Hook That Steals Your Data',
     seoTitle: 'Phishing: The Hook That Steals Your Data',
-    section: 'guides',
-    // Also listed in the Cybersecurity Awareness & Training section (see articlesInSection).
-    alsoIn: ['awareness-training'],
+    section: 'awareness-training',
     volume: 'Security Briefs EP. 001',
     category: 'Phishing',
     placeholder: false,
@@ -2435,9 +2432,7 @@ export const ARTICLES = [
     slug: 'security-briefs-ep-002-the-voice-on-the-other-end',
     title: 'The Voice on the Other End',
     seoTitle: 'AI Voice Cloning and Fake IT Support',
-    section: 'guides',
-    // Also listed in the Cybersecurity Awareness & Training section (see articlesInSection).
-    alsoIn: ['awareness-training'],
+    section: 'awareness-training',
     volume: 'Security Briefs EP. 002',
     category: 'Social Engineering',
     placeholder: false,
@@ -4485,9 +4480,7 @@ export const ARTICLES = [
     slug: 'security-briefs-ep-003-one-password-everything',
     title: 'One Password. Everything.',
     seoTitle: 'Password Reuse: One Password, Everything',
-    section: 'guides',
-    // Also listed in the Cybersecurity Awareness & Training section (see articlesInSection).
-    alsoIn: ['awareness-training'],
+    section: 'awareness-training',
     volume: 'Security Briefs EP. 003',
     category: 'Password Reuse',
     placeholder: false,
@@ -4571,9 +4564,7 @@ export const ARTICLES = [
     slug: 'security-briefs-ep-004-plugged-into-trouble',
     title: 'Plugged Into Trouble',
     seoTitle: 'Removable Media: Plugged Into Trouble',
-    section: 'guides',
-    // Also listed in the Cybersecurity Awareness & Training section (see articlesInSection).
-    alsoIn: ['awareness-training'],
+    section: 'awareness-training',
     volume: 'Security Briefs EP. 004',
     category: 'Removable Media',
     placeholder: false,
@@ -4668,28 +4659,18 @@ export const PRODUCTS = [
 
 export const getArticle = (slug) => ARTICLES.find((a) => a.slug === slug)
 export const journalIssues = () => ARTICLES.filter((a) => a.journal)
-// Homepage right column ("Latest"): the newest listed articles by date, capped
-// at LATEST_COUNT (4). On the same date, the one added later to ARTICLES comes
-// first, so a new piece always takes slot 1 and the oldest drops off. Hidden
-// articles never appear here. Both homepage lists stay at 4.
+// Homepage right column ("Latest"): the 4 newest listed articles by date that are
+// not News. News stories live only in the left column ("The Digital Security
+// Journal"). On the same date, the one added later to ARTICLES comes first.
+// Hidden articles never appear here.
 export const LATEST_COUNT = 4
 export const latestArticles = (count = LATEST_COUNT) => {
-  const listed = ARTICLES
+  return ARTICLES
     .map((a, i) => ({ a, i }))
-    .filter(({ a }) => !a.hideFromSection)
-  const featured = listed.filter(({ a }) => a.featureOnHome)
-  const rest = listed
-    .filter(({ a }) => !a.featureOnHome)
+    .filter(({ a }) => !a.hideFromSection && a.section !== 'news')
     .sort((x, y) => y.a.date.localeCompare(x.a.date) || y.i - x.i)
-  const seen = new Set()
-  const picked = []
-  for (const item of [...featured, ...rest]) {
-    if (seen.has(item.a.slug)) continue
-    seen.add(item.a.slug)
-    picked.push(item.a)
-    if (picked.length === count) break
-  }
-  return picked
+    .slice(0, count)
+    .map(({ a }) => a)
 }
 // hideFromSection: the article keeps its URL and stays in search, but is left out of
 // section lists, the homepage and "Continue reading".
