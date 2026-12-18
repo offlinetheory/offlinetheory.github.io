@@ -13,6 +13,7 @@ export default function Footer() {
           <li><Link to="/work-with-me">Work with me</Link></li>
           <li><Link to="/disclosure">Disclosure</Link></li>
           <li><Link to="/privacy">Privacy</Link></li>
+          <li><a href="https://www.linkedin.com/company/offlinetheory/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         </ul>
       </nav>
       <p>&copy; 2026 <Link to="/" className="site-footer__home">Offline Theory</Link>. An independent publication.</p>

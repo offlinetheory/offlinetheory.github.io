@@ -68,6 +68,7 @@ const EDITOR_NAME = 'Jamiah McQuiller'
 const ORG_SAME_AS = [
   'https://www.instagram.com/offlinetheory/',
   'https://github.com/offlinetheory',
+  'https://www.linkedin.com/company/offlinetheory/',
 ]
 const EDITOR_SAME_AS = [
   'https://www.linkedin.com/in/jamiahmcquiller',
