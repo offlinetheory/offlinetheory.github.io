@@ -3,7 +3,7 @@ import { getSection } from './sections.js'
 export const SITE_NAME = 'Offline Theory'
 export const SITE_BRAND = 'OFFLINE THEORY'
 export const DEFAULT_DESC =
-  'Independent cybersecurity news, analysis and plain-language guides on breaches, privacy and the tools that protect you.'
+  'Offline Theory is an independent cybersecurity journal: news, analysis and plain-language guides on breaches, privacy and the tools that protect you.'
 export const HOME_OG_TITLE = 'Offline Theory — Cybersecurity News and Guides'
 export const HOME_OG_DESC = DEFAULT_DESC
 
@@ -79,8 +79,8 @@ function organizationNode(root) {
   return {
     '@type': 'NewsMediaOrganization',
     '@id': `${root}#organization`,
-    name: SITE_BRAND,
-    alternateName: SITE_NAME,
+    name: SITE_NAME,
+    alternateName: SITE_BRAND,
     url: root,
     description: DEFAULT_DESC,
     logo: { '@type': 'ImageObject', url: `${root}favicon.svg` },
