@@ -1,4 +1,3 @@
-import { Link } from '../components/SlashLink.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { useMeta } from '../hooks/useMeta.js'
 import './ServicesPage.css'
@@ -95,12 +94,6 @@ export default function ServicesPage() {
               <dd className="serif-head">Inquiries welcome</dd>
             </div>
           </dl>
-          <h2 className="label col-label services__contact-h">Sample work</h2>
-          <p className="services__contact">
-            Free sample documents — a vulnerability remediation report, a HIPAA access control policy, a patch
-            management SOP, and a SOC 2 evidence tracker — are available on the{' '}
-            <Link to="/guides">Guides page</Link>.
-          </p>
           <h2 className="label col-label services__contact-h">Contact</h2>
           <p className="services__contact">
             <a href="mailto:offlinetheoryjournal@gmail.com">offlinetheoryjournal@gmail.com</a>
