@@ -1784,8 +1784,6 @@ export const ARTICLES = [
   },
   {
     slug: 'bioglytch-the-genesee-county-studio-for-software-classes-and-cybersecurity',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'BioGlytch: The Genesee County Studio for Software, Classes and Cybersecurity',
     seoTitle: 'BioGlytch Studios: Michigan Software, Classes and Cybersecurity',
     section: 'tools',
