@@ -39,7 +39,7 @@ export default function DisclosurePage() {
 
         <h2 className="label col-label">Advertising</h2>
         <p>
-          The site does not run display ads. See the <Link to="/privacy">privacy policy</Link> for what the site loads and collects.
+          The site shows display ads through Google AdSense. See the <Link to="/privacy">privacy policy</Link> for what the site loads and collects.
         </p>
 
         <h2 className="label col-label">Tips and product sales</h2>

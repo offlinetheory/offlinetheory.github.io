@@ -14,7 +14,7 @@ export default function SupportPage() {
       <PageHeader kicker="Support" title="Support" />
       <div className="money__body">
         <p>
-          OFFLINE THEORY is an independent journal run by one editor. There are no display ads and no tracking pixels. Reading it is free, and every way of supporting it is optional.
+          OFFLINE THEORY is an independent journal run by one editor. The site shows display ads through Google AdSense and does not use tracking pixels. Reading it is free, and every way of supporting it is optional.
         </p>
 
         <h2 className="label col-label">Ways to support the work</h2>
