@@ -1793,7 +1793,7 @@ export const ARTICLES = [
     category: 'Tools',
     placeholder: false,
     thumb: 'bioglytch',
-    caption: 'Portrait of BioGlytch Studios CEO Clarence Scott II / OFFLINE THEORY',
+    caption: 'Portrait of BioGlytch Studios CEO Clarence Scott II, with the BioGlytch robot mascot / OFFLINE THEORY',
     author: 'Jamiah McQuiller',
     date: '2026-12-18',
     readTime: 5,
