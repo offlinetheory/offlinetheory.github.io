@@ -1,11 +1,12 @@
 import { Link } from './SlashLink.jsx'
-import { journalIssues } from '../data/articles.js'
+import { homeNewsArticles, formatDate } from '../data/articles.js'
 import { THUMBS } from '../data/images.js'
 import { Arrow } from './Icons.jsx'
 import './JournalList.css'
 
+// Homepage left column ("The Digital Security Journal"): shows the 4 newest News stories.
 export default function JournalList() {
-  const issues = journalIssues()
+  const issues = homeNewsArticles()
   return (
     <section className="journal" aria-labelledby="journal-heading">
       <h2 id="journal-heading" className="label col-label">The Digital<br />Security Journal</h2>
@@ -20,7 +21,7 @@ export default function JournalList() {
                   width="80" height="62" alt={t.alt} loading="lazy" decoding="async"
                 />
                 <span className="journal__text">
-                  <span className="meta">{a.volume}</span>
+                  <span className="meta">{a.volume || `${a.category} / ${formatDate(a.date)}`}</span>
                   <span className="journal__title serif-head">{a.title.replace(/-/g, '\u2011')}</span>
                 </span>
                 <Arrow className="journal__arrow" />
