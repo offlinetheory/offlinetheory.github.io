@@ -15,7 +15,7 @@ export default function Footer() {
           <li><Link to="/privacy">Privacy</Link></li>
         </ul>
       </nav>
-      <p>&copy; 2026 Offline Theory. An independent publication.</p>
+      <p>&copy; 2026 <Link to="/" className="site-footer__home">Offline Theory</Link>. An independent publication.</p>
     </footer>
   )
 }

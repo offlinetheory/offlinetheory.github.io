@@ -54,6 +54,7 @@ function setJsonLd(data) {
 /** Sets <title>, description, Open Graph, Twitter, canonical, and JSON-LD per route. */
 export function useMeta({
   title,
+  exactTitle,
   description,
   type = 'website',
   image,
@@ -69,8 +70,8 @@ export function useMeta({
   const { pathname } = useLocation()
   const jsonLdKey = jsonLd ? JSON.stringify(jsonLd) : ''
   useEffect(() => {
-    const isHome = !title
-    const full = pageTitle(title)
+    const isHome = !title && !exactTitle
+    const full = exactTitle || pageTitle(title)
     const pageDesc = description ?? DEFAULT_DESC
     const ogDesc = isHome && description == null ? HOME_OG_DESC : pageDesc
     const root = origin()
@@ -113,10 +114,16 @@ export function useMeta({
     link.href = href
 
     const parsed = jsonLdKey ? JSON.parse(jsonLdKey) : null
-    const schema = parsed ?? (isHome ? websiteJsonLd({ url: href, description: HOME_OG_DESC }) : null)
+    // Keep exactly one structured-data block after hydration: pages without
+    // their own schema keep the site-wide graph the build wrote for them.
+    const schema = parsed ?? websiteJsonLd({
+      url: isHome ? href : `${root}/`,
+      description: isHome ? HOME_OG_DESC : DEFAULT_DESC,
+    })
     setJsonLd(schema)
   }, [
     title,
+    exactTitle,
     description,
     type,
     image,

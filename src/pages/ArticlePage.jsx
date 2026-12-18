@@ -130,7 +130,7 @@ export default function ArticlePage() {
       <div className="article__spread">
         <header className="article__head">
           <nav className="article__crumbs label" aria-label="Breadcrumb">
-            <Link to="/">Home</Link> <span aria-hidden="true">/</span>{' '}
+            <Link to="/">Offline Theory</Link> <span aria-hidden="true">/</span>{' '}
             <Link to={`/${section.slug}`}>{section.name}</Link>
             {a.volume && <> <span aria-hidden="true">/</span> <span>{a.volume}</span></>}
           </nav>

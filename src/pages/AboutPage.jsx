@@ -4,10 +4,11 @@ import PdfFlipbook from '../components/PdfFlipbook.jsx'
 import './AboutPage.css'
 
 export default function AboutPage() {
+  // Same title and description the build writes into about/index.html.
   const description =
-    'Offline Theory is an independent digital security journal founded and edited by Jamiah McQuiller. The mission, principles, and masthead of the publication.'
+    'The mission, principles and editor of Offline Theory, an independent cybersecurity journal.'
   useMeta({
-    title: 'About',
+    exactTitle: 'About Offline Theory',
     description,
     image: 'https://jamiahmcquiller.github.io/images/Portfolio.jpeg',
     imageAlt: 'Jamiah McQuiller, founder and editor of Offline Theory',

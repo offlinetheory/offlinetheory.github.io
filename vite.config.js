@@ -164,6 +164,37 @@ function renderListNoscript({ h1, intro, siteRoot, links }) {
 
 const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
+/**
+ * Plain-text About page for crawlers and AI tools, inside <noscript>. The
+ * flipbook shows these words as page images; this carries the same copy,
+ * transcribed from the About magazine pages (src/assets/about/pdf).
+ */
+function renderAboutNoscript(siteRoot) {
+  return `<noscript>
+<h1>About Offline Theory</h1>
+<p>Offline Theory. An independent publishing initiative exploring cybersecurity, technology, and the culture of the internet.</p>
+<p>By Jamiah McQuiller</p>
+<p>We started from a simple observation: the systems that shape everyday life are discussed either in jargon or in panic. Offline Theory sits in between.</p>
+<p>We write about security the way a good magazine writes about architecture-with attention to how things are built, who they serve, and what they cost.</p>
+<p>The name is a reminder, not a rule. Stepping away from the network, even briefly, is often the clearest way to understand it.</p>
+<h2>Editorial principles</h2>
+<ol>
+<li><strong>Plain language.</strong> Security writing should be readable by the people it affects. We define our terms and skip the fear.</li>
+<li><strong>Verification.</strong> Claims about vulnerabilities and incidents are sourced to advisories, researchers or primary documents.</li>
+<li><strong>Independence.</strong> We do not publish vendor-written copy. When an article includes affiliate links, we say so next to those links.</li>
+<li><strong>Restraint.</strong> We publish less, on purpose. A weekly dispatch, a quarterly journal, and nothing that exists only to fill a feed.</li>
+</ol>
+<h2>Founder &amp; Editor</h2>
+<p>Jamiah McQuiller</p>
+<p>A cybersecurity professional, technologist, and storyteller exploring the intersection of security, technology, and internet culture.</p>
+<h2>Contact</h2>
+<p>General inquiries: <a href="mailto:offlinetheory@proton.me">offlinetheory@proton.me</a></p>
+<p>For media inquiries, partnerships, or creative collaborations, we welcome conversations that explore security, technology, and internet culture.</p>
+<p>Studio address: Offline Theory, Flint, Michigan, United States.</p>
+<p><a href="${siteRoot}/">Offline Theory</a> | <a href="${siteRoot}/news/">News</a> | <a href="${siteRoot}/guides/">Guides</a> | <a href="${siteRoot}/disclosure/">Disclosure</a></p>
+    </noscript>`
+}
+
 /** RSS 2.0 feed of the public articles (not the noindex sample copy), newest first. */
 function renderRss(siteUrl, siteName, description) {
   const items = ARTICLES
@@ -270,8 +301,8 @@ function staticRoutes() {
       const setAttr = (doc, pattern, value, tag) =>
         setOrInsert(doc, pattern, `$1${esc(value)}$2`, tag)
 
-      const page = ({ title, desc, ogDesc, route, type = 'website', image, publishedTime, author, jsonLd, noindex = false, article = null, noscriptHtml = null, embeddedHtml = null }) => {
-        const full = title ? pageTitle(title) : HOME_OG_TITLE
+      const page = ({ title, exactTitle, desc, ogDesc, route, type = 'website', image, publishedTime, author, jsonLd, noindex = false, article = null, noscriptHtml = null, embeddedHtml = null }) => {
+        const full = exactTitle || (title ? pageTitle(title) : HOME_OG_TITLE)
         const url = route == null ? null : `${siteUrl}/${route ? route + '/' : ''}`
         const socialDesc = ogDesc || desc
         const img = image || {
@@ -310,13 +341,15 @@ function staticRoutes() {
         if (author) {
           out = setAttr(out, /(<meta property="article:author" content=")[^"]*(")/, author, `<meta property="article:author" content="${esc(author)}" />`)
         }
-        if (jsonLd) {
-          const script = jsonLdScript(jsonLd)
-          if (out.includes('id="ot-jsonld"')) {
-            out = out.replace(/<script type="application\/ld\+json" id="ot-jsonld">[\s\S]*?<\/script>/, script)
-          } else {
-            out = out.replace('</head>', `    ${script}\n  </head>`)
-          }
+        // Exactly one structured-data block per page. Pages without their own
+        // schema get the site-wide WebSite + NewsMediaOrganization + Person graph.
+        {
+          const script = jsonLdScript(jsonLd || websiteJsonLd({
+            url: url || `${siteUrl}/`,
+            description: DEFAULT_DESC,
+          }))
+          out = out.replace(/\s*<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, '')
+          out = out.replace('</head>', `    ${script}\n  </head>`)
         }
         if (article) {
           // Replace the generic "requires JavaScript" noscript with the
@@ -410,14 +443,21 @@ function staticRoutes() {
             }
           })
         }),
-        { route: 'about', title: 'About', desc: aboutDesc, jsonLd: aboutJsonLd({ url: `${siteUrl}/about/`, description: aboutDesc }) },
+        {
+          route: 'about',
+          exactTitle: 'About Offline Theory',
+          desc: aboutDesc,
+          noscriptHtml: renderAboutNoscript(siteUrl),
+          jsonLd: aboutJsonLd({ url: `${siteUrl}/about/`, description: aboutDesc }),
+        },
         { route: 'privacy', title: 'Privacy policy', desc: 'How OFFLINE THEORY collects and uses information, including the newsletter, hosting, and affiliate links.' },
         // Support and Work-with-me stay noindex (out of the sitemap) until their
         // account links in src/data/monetization.js are filled in and approved.
         { route: 'support', title: 'Support', desc: 'How OFFLINE THEORY pays for itself, and the ways to support independent security reporting.', noindex: true },
         { route: 'work-with-me', title: 'Work with me', desc: 'Technical writing and security documentation from the editor of OFFLINE THEORY.', noindex: true },
         { route: 'disclosure', title: 'Affiliate and sponsorship disclosure', desc: 'How OFFLINE THEORY earns money, which links are affiliate links, and the editorial rules that apply to them.' },
-        { route: 'search', title: 'Search Articles', desc: searchDesc },
+        // Search is a utility page: keep it crawlable but out of the index and the sitemap.
+        { route: 'search', title: 'Search Articles', desc: searchDesc, noindex: true },
         {
           route: 'threat-map',
           title: 'Live Cyber Threat Map',
