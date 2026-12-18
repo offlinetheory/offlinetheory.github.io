@@ -48,6 +48,9 @@ import afc1536 from '../assets/images/cover-air-force-cloud-one-1536.webp'
 import bleuprint960 from '../assets/images/cover-bleuprint-960.webp'
 import bleuprint480 from '../assets/images/cover-bleuprint-480.webp'
 import bleuprint1536 from '../assets/images/cover-bleuprint-1536.webp'
+import bioglytch480 from '../assets/images/cover-bioglytch-480.webp'
+import bioglytch960 from '../assets/images/cover-bioglytch-960.webp'
+import bioglytch1536 from '../assets/images/cover-bioglytch-1536.webp'
 import cai960 from '../assets/images/cover-canada-ai-intrusion-960.webp'
 import cai480 from '../assets/images/cover-canada-ai-intrusion-480.webp'
 import cai1536 from '../assets/images/cover-canada-ai-intrusion-1536.webp'
@@ -136,6 +139,7 @@ export const THUMBS = {
   ryanairApexx: { src: rya960, srcSet: `${rya480} 480w, ${rya960} 960w, ${rya1536} 1536w`, wide: true, width: SEO_COVERS.ryanairApexx.width, height: SEO_COVERS.ryanairApexx.height, alt: SEO_COVERS.ryanairApexx.alt },
   airForceCloudOne: { src: afc960, srcSet: `${afc480} 480w, ${afc960} 960w, ${afc1536} 1536w`, wide: true, width: SEO_COVERS.airForceCloudOne.width, height: SEO_COVERS.airForceCloudOne.height, alt: SEO_COVERS.airForceCloudOne.alt },
   bleuprint: { src: bleuprint960, srcSet: `${bleuprint480} 480w, ${bleuprint960} 960w, ${bleuprint1536} 1536w`, wide: true, width: SEO_COVERS.bleuprint.width, height: SEO_COVERS.bleuprint.height, alt: SEO_COVERS.bleuprint.alt },
+  bioglytch: { src: bioglytch960, srcSet: `${bioglytch480} 480w, ${bioglytch960} 960w, ${bioglytch1536} 1536w`, wide: true, width: SEO_COVERS.bioglytch.width, height: SEO_COVERS.bioglytch.height, alt: SEO_COVERS.bioglytch.alt },
   canadaAiIntrusion: { src: cai960, srcSet: `${cai480} 480w, ${cai960} 960w, ${cai1536} 1536w`, wide: true, width: SEO_COVERS.canadaAiIntrusion.width, height: SEO_COVERS.canadaAiIntrusion.height, alt: SEO_COVERS.canadaAiIntrusion.alt },
   collegeBoard: { src: cb960, srcSet: `${cb480} 480w, ${cb960} 960w, ${cb1536} 1536w`, wide: true, width: SEO_COVERS.collegeBoard.width, height: SEO_COVERS.collegeBoard.height, alt: SEO_COVERS.collegeBoard.alt },
   dataRemoval: { src: dr960, srcSet: `${dr480} 480w, ${dr960} 960w, ${dr1536} 1536w`, wide: true, width: SEO_COVERS.dataRemoval.width, height: SEO_COVERS.dataRemoval.height, alt: SEO_COVERS.dataRemoval.alt },
