@@ -537,8 +537,8 @@ export default function AboutMagazine() {
         {spread === LAST_SPREAD && (
           <a
             className="mag-ui__mail"
-            href={`mailto:offlinetheory@proton.me`}
-            aria-label="Email offlinetheory@proton.me"
+            href={`mailto:hello@offlinetheory.org`}
+            aria-label="Email hello@offlinetheory.org"
             style={{
               left: `${(L.right.left + L.right.width * 0.11) * 100}%`,
               top: `${(L.right.top + L.right.height * 0.42) * 100}%`,

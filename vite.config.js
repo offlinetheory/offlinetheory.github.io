@@ -188,7 +188,7 @@ function renderAboutNoscript(siteRoot) {
 <p>Jamiah McQuiller</p>
 <p>A cybersecurity professional, technologist, and storyteller exploring the intersection of security, technology, and internet culture.</p>
 <h2>Contact</h2>
-<p>General inquiries: <a href="mailto:offlinetheory@proton.me">offlinetheory@proton.me</a></p>
+<p>General inquiries: <a href="mailto:hello@offlinetheory.org">hello@offlinetheory.org</a></p>
 <p>For media inquiries, partnerships, or creative collaborations, we welcome conversations that explore security, technology, and internet culture.</p>
 <p>Studio address: Offline Theory, Flint, Michigan, United States.</p>
 <p><a href="${siteRoot}/">Offline Theory</a> | <a href="${siteRoot}/news/">News</a> | <a href="${siteRoot}/guides/">Guides</a> | <a href="${siteRoot}/disclosure/">Disclosure</a></p>

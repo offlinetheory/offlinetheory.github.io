@@ -13,5 +13,5 @@
  */
 export const TIP_JAR_URL = ''
 export const SHOP_URL = 'https://theoryjournal.gumroad.com/'
-export const HIRE_EMAIL = 'offlinetheory@proton.me'
+export const HIRE_EMAIL = 'hello@offlinetheory.org'
 export const SPONSOR_KIT = ''

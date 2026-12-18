@@ -77,7 +77,7 @@ export const ABOUT_COPY = {
   bio: 'Jamiah is a Security+ certified IT End User Computing Technician (vulnerability and patch management) and an M.S. Cybersecurity student at the University of Michigan – Flint. She is based in Flint, Michigan.',
   contactLabel: 'Contact',
   contactLead: 'Tips, corrections and letters:',
-  email: 'offlinetheory@proton.me',
+  email: 'hello@offlinetheory.org',
   secureDrop: 'For sensitive tips, we recommend an end-to-end encrypted channel. A secure-drop address will be published here once it exists.',
   affiliate: 'OFFLINE THEORY may earn a commission if you buy through links we mark as sponsored. That does not change our recommendations.',
 }

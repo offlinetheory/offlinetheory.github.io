@@ -43,7 +43,7 @@ const DAILY_SOURCES_URL = 'https://feeds.dshield.org/feeds/daily_sources'
 const THREATFOX_URL = 'https://threatfox-api.abuse.ch/api/v1/'
 const IPWHO_URL = 'https://ipwho.is'
 const USER_AGENT =
-  'OfflineTheoryThreatIntel/1.0 (+https://offlinetheory.org/; contact offlinetheory@proton.me)'
+  'OfflineTheoryThreatIntel/1.0 (+https://offlinetheory.org/; contact hello@offlinetheory.org)'
 const THREATFOX_ENABLED = process.env.ENABLE_THREATFOX === 'true'
 
 const outArg = process.argv.indexOf('--out')

@@ -49,7 +49,7 @@ export default function DisclosurePage() {
 
         <h2 className="label col-label">Questions</h2>
         <p>
-          Write to <a href="mailto:offlinetheory@proton.me">offlinetheory@proton.me</a>.
+          Write to <a href="mailto:hello@offlinetheory.org">hello@offlinetheory.org</a>.
         </p>
       </div>
     </div>

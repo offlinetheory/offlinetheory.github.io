@@ -96,7 +96,7 @@ export default function ServicesPage() {
           </dl>
           <h2 className="label col-label services__contact-h">Contact</h2>
           <p className="services__contact">
-            <a href="mailto:offlinetheoryjournal@gmail.com">offlinetheoryjournal@gmail.com</a>
+            <a href="mailto:hello@offlinetheory.org">hello@offlinetheory.org</a>
           </p>
           <p className="services__contact">
             <a href="https://www.linkedin.com/in/jamiahmcquiller" target="_blank" rel="noopener noreferrer">LinkedIn</a>

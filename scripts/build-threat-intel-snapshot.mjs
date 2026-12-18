@@ -13,7 +13,7 @@ const CLOUDFLARE_RADAR_URL = 'https://api.cloudflare.com/client/v4/radar/attacks
 const ISC_API = 'https://isc.sans.edu/api'
 const NVD_API_KEY = process.env.NVD_API_KEY || ''
 const CLOUDFLARE_RADAR_API_TOKEN = process.env.CLOUDFLARE_RADAR_API_TOKEN || ''
-const USER_AGENT = 'OfflineTheoryThreatIntel/1.0 (+https://offlinetheory.org/; contact offlinetheory@proton.me)'
+const USER_AGENT = 'OfflineTheoryThreatIntel/1.0 (+https://offlinetheory.org/; contact hello@offlinetheory.org)'
 const THREATFOX_ENABLED = process.env.ENABLE_THREATFOX === 'true'
 const FETCH_TIMEOUT_MS = 20_000
 const DAY_MS = 24 * 60 * 60 * 1000

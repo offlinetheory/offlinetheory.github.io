@@ -236,7 +236,7 @@ def page4():
         d.text((margin, y), ln, font=body, fill=INK)
         y += 66
     y += 8
-    email = "offlinetheory@proton.me"
+    email = "hello@offlinetheory.org"
     d.text((margin, y), email, font=mail_f, fill=INK)
     ew = width_of(mail_f, email)
     d.rectangle((margin, y + 52, margin + ew, y + 54), fill=INK)
