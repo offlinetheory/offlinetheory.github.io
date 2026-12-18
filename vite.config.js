@@ -9,6 +9,7 @@ import { getSeoCover } from './src/data/covers.js'
 import {
   DEFAULT_DESC,
   DEFAULT_SOCIAL,
+  THREAT_MAP_SOCIAL,
   HOME_OG_DESC,
   HOME_OG_TITLE,
   articleJsonLd,
@@ -417,7 +418,18 @@ function staticRoutes() {
         { route: 'work-with-me', title: 'Work with me', desc: 'Technical writing and security documentation from the editor of OFFLINE THEORY.', noindex: true },
         { route: 'disclosure', title: 'Affiliate and sponsorship disclosure', desc: 'How OFFLINE THEORY earns money, which links are affiliate links, and the editorial rules that apply to them.' },
         { route: 'search', title: 'Search Articles', desc: searchDesc },
-        { route: 'threat-map', title: 'Live Cyber Threat Map', desc: threatMapDesc },
+        {
+          route: 'threat-map',
+          title: 'Live Cyber Threat Map',
+          desc: threatMapDesc,
+          image: {
+            url: `${siteUrl}${THREAT_MAP_SOCIAL.path}`,
+            width: THREAT_MAP_SOCIAL.width,
+            height: THREAT_MAP_SOCIAL.height,
+            type: THREAT_MAP_SOCIAL.type,
+            alt: THREAT_MAP_SOCIAL.alt,
+          },
+        },
         // Pages added after the last prerender pass. Without a file here GitHub Pages answers
         // their direct addresses with a 404 status even though the page loads in a browser.
         { route: 'services', title: 'Services', desc: 'Consulting services from the editor of Offline Theory: vulnerability and risk assessments, compliance and policy writing, and security documentation.' },

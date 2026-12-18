@@ -8,11 +8,20 @@ export const HOME_OG_TITLE = 'Offline Theory — Cybersecurity News and Guides'
 export const HOME_OG_DESC = DEFAULT_DESC
 
 export const DEFAULT_SOCIAL = {
-  path: '/assets/offline-theory-social.png',
+  path: '/og-offline-theory.png',
   width: 1200,
   height: 630,
   type: 'image/png',
-  alt: 'OFFLINE THEORY — The Digital Security Journal',
+  alt: 'OFFLINE THEORY — Independent Cybersecurity Journal, over a dark world map with attack arcs',
+}
+
+/** Dedicated share thumbnail for /threat-map/. */
+export const THREAT_MAP_SOCIAL = {
+  path: '/og-threat-map.png',
+  width: 1200,
+  height: 630,
+  type: 'image/png',
+  alt: 'OFFLINE THEORY Live Cyber Threat Map — dark world map with glowing attack arcs',
 }
 
 export function pageTitle(title) {

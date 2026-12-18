@@ -3,6 +3,7 @@ import { Link } from '../components/SlashLink.jsx'
 import { geoBounds, geoCentroid, geoContains, geoMercator, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import { useMeta } from '../hooks/useMeta.js'
+import { THREAT_MAP_SOCIAL } from '../data/seo.js'
 import InfoBar from '../components/InfoBar.jsx'
 import Newsletter from '../components/Newsletter.jsx'
 import { articlesInSection } from '../data/articles.js'
@@ -170,6 +171,11 @@ export default function ThreatMap() {
     title: 'Live Cyber Threat Map',
     description:
       'A map of attack activity between countries from Cloudflare Radar, plus scanning sources, ports and exploited vulnerabilities, refreshed every 30 minutes.',
+    image: THREAT_MAP_SOCIAL.path,
+    imageAlt: THREAT_MAP_SOCIAL.alt,
+    imageWidth: THREAT_MAP_SOCIAL.width,
+    imageHeight: THREAT_MAP_SOCIAL.height,
+    imageType: THREAT_MAP_SOCIAL.type,
   })
 
   const isMobile = useIsMobile()
