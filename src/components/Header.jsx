@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { NavLink } from './SlashLink.jsx'
 import Logo from './Logo.jsx'
 import SearchDialog from './SearchDialog.jsx'
-import { SearchIcon, CloseIcon } from './Icons.jsx'
+import { SearchIcon, CloseIcon, LinkedInIcon } from './Icons.jsx'
 import { NAV } from '../data/nav.js'
 import './Header.css'
 
@@ -51,6 +51,16 @@ export default function Header() {
           <button type="button" className="icon-btn search-btn" onClick={() => setSearchOpen(true)} aria-label="Search" aria-haspopup="dialog">
             <SearchIcon />
           </button>
+          <a
+            className="icon-btn linkedin-btn"
+            href="https://www.linkedin.com/company/offlinetheory/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Offline Theory on LinkedIn"
+            title="Offline Theory on LinkedIn"
+          >
+            <LinkedInIcon />
+          </a>
           <button
             type="button"
             className="icon-btn menu-btn"

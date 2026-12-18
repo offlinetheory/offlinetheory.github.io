@@ -22,3 +22,19 @@ export function CloseIcon({ size = 18 }) {
     </svg>
   )
 }
+
+export function LinkedInIcon({ size = 21 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="1.2" y="1.2" width="21.6" height="21.6" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="7.1" cy="7.1" r="1.35" fill="currentColor" />
+      <path d="M7.1 10.4v7.2" stroke="currentColor" strokeWidth="2.1" />
+      <path
+        d="M10.9 17.6v-7.2M10.9 13.3c0-1.8 1.1-3.1 2.8-3.1s2.7 1.2 2.7 3v4.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.1"
+      />
+    </svg>
+  )
+}
