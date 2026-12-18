@@ -78,7 +78,7 @@ export const SEO_COVERS = {
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: "Black-and-white portrait of BioGlytch Studios CEO Clarence Scott II, cut out on a white background, with BIOGLYTCH in huge serif type across the bottom and the line ‘SOFTWARE · IT · CYBERSECURITY · FLINT & CLIO, MI’.",
+    alt: "Black-and-white portrait of BioGlytch Studios CEO Clarence Scott II, cut out on a white background, with BIOGLYTCH in huge serif type across the bottom and the line ‘SOFTWARE · IT · CYBERSECURITY · GENESEE COUNTY, MI’.",
   },
   canadaAiIntrusion: {
     filePrefix: 'cover-canada-ai-intrusion-1536',

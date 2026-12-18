@@ -1784,10 +1784,10 @@ export const ARTICLES = [
     ],
   },
   {
-    slug: 'bioglytch-the-clio-and-flint-studio-for-software-classes-and-cybersecurity',
+    slug: 'bioglytch-the-genesee-county-studio-for-software-classes-and-cybersecurity',
     // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
     hideFromSection: true,
-    title: 'BioGlytch: The Clio and Flint Studio for Software, Classes and Cybersecurity',
+    title: 'BioGlytch: The Genesee County Studio for Software, Classes and Cybersecurity',
     seoTitle: 'BioGlytch Studios: Michigan Software, Classes and Cybersecurity',
     section: 'tools',
     category: 'Tools',
@@ -1797,13 +1797,13 @@ export const ARTICLES = [
     author: 'Jamiah McQuiller',
     date: '2026-12-18',
     readTime: 5,
-    dek: 'Clarence Scott II runs BioGlytch Studios out of the Clio and Flint area, with software projects, computer classes, cybersecurity training and scans, and a youth foundation. Here is what it offers.',
-    seoDescription: 'What BioGlytch Studios is, who runs it in Clio and Flint, Michigan, and what it offers: software projects, computer classes and Academy certificates, GrapheneX training and scans, TechAssist, Overclock and the BioGlytch Foundation.',
-    tags: ['bioglytch', 'michigan', 'flint', 'clio', 'tools', 'tech education', 'cybersecurity training'],
+    dek: 'Clarence Scott II runs BioGlytch Studios out of the Genesee County area, with software projects, computer classes, cybersecurity training and scans, and a youth foundation. Here is what it offers.',
+    seoDescription: 'What BioGlytch Studios is, who runs it in the Genesee County area of Michigan, and what it offers: software projects, computer classes and Academy certificates, GrapheneX training and scans, TechAssist, Overclock and the BioGlytch Foundation.',
+    tags: ['bioglytch', 'michigan', 'genesee county', 'tools', 'tech education', 'cybersecurity training'],
     body: [
       { type: 'p', text: [
         { href: 'https://www.bioglytchstudios.tech', text: 'BioGlytch Studios' },
-        ' is a Michigan software, IT and tech-education company based around Clio and Flint, led by its CEO, Clarence Scott II. Its line is \u201cBridging the gap between humans and technology.\u201d Under that one name it builds websites, teaches computer classes, runs cybersecurity awareness training and security scans, offers IT help, and supports youth tech programs through the BioGlytch Foundation. Classes are offered online and in person.',
+        ' is a Michigan software, IT and tech-education company based in the Genesee County area, led by its CEO, Clarence Scott II. Its line is \u201cBridging the gap between humans and technology.\u201d Under that one name it builds websites, teaches computer classes, runs cybersecurity awareness training and security scans, offers IT help, and supports youth tech programs through the BioGlytch Foundation. Classes are offered online and in person.',
       ] },
       { type: 'h2', text: 'Software and web projects' },
       { type: 'p', text: [
@@ -1848,7 +1848,7 @@ export const ARTICLES = [
       { type: 'h2', text: 'The BioGlytch Foundation' },
       { type: 'p', text: 'The BioGlytch Foundation is the nonprofit arm, a Michigan nonprofit registered in December 2026. The site calls it a youth initiative for technology innovation and engineering education, under the line \u201cBridging the gap between kids and technology.\u201d Its programs are a Summer Robotics Camp, a Tech Workforce Academy and Park Bots.' },
       { type: 'h2', text: 'Local ties' },
-      { type: 'p', text: 'Public records list both BioGlytch Studios LLC and the foundation out of Clio, Michigan, and the company\u2019s local outreach has included work around Flint, including events mentioned alongside the Flint Public Library, such as \u201cCurious to Code.\u201d Clarence Scott is credited alongside BioGlytch Studios on the cover of Master the Machine, the studio\u2019s 2026 handbook on building, fixing, connecting and protecting computers.' },
+      { type: 'p', text: 'Public records list both BioGlytch Studios LLC and the foundation in the Genesee County area, and the company\u2019s local outreach has included events in the area, including ones mentioned alongside the Flint Public Library, such as \u201cCurious to Code.\u201d Clarence Scott is credited alongside BioGlytch Studios on the cover of Master the Machine, the studio\u2019s 2026 handbook on building, fixing, connecting and protecting computers.' },
       { type: 'h2', text: 'How to reach BioGlytch' },
       { type: 'p', text: [
         'Start at ',
