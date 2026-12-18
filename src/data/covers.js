@@ -73,6 +73,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white halftone portrait of a smiling woman with long braided hair on a white background, with BLEUPRINT in huge serif type below and the line “Get found · Get booked · Get paid · Metro Detroit.”',
   },
+  yourpassport: {
+    filePrefix: 'cover-yourpassport-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: "Black-and-white photograph of a U.S. passport book on a white background, its lower part fading into white, with YOUR PASSPORT in huge serif type across the bottom and the line 'AI AGENT AUTHORIZATION · SIGNED RECEIPTS · DEC 2026'.",
+  },
   bioglytch: {
     filePrefix: 'cover-bioglytch-1536',
     width: 1536,
