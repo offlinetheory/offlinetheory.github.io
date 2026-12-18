@@ -4036,8 +4036,6 @@ export const ARTICLES = [
   },
   {
     slug: 'hugging-face-malicious-ai-models-december-2026',
-    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
-    hideFromSection: true,
     title: 'Kaspersky Finds Malicious AI Models on Hugging Face That Open Remote Access to Users\u2019 Computers',
     seoTitle: 'Malicious AI Models on Hugging Face: Kaspersky Pickle File Findings, December 2026',
     section: 'news',
