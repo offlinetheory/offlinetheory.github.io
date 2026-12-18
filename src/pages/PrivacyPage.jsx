@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <h2 className="label col-label">Who we are</h2>
         <p>
           OFFLINE THEORY is an independent digital security journal edited by Jamiah McQuiller and published at{' '}
-          <a href="https://offlinetheory.github.io/">offlinetheory.github.io</a>. The site is hosted on GitHub Pages.
+          <a href="https://offlinetheory.org/">offlinetheory.org</a>. The site is hosted on GitHub Pages.
         </p>
 
         <h2 className="label col-label">What this site does not do</h2>

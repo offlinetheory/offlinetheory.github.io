@@ -35,7 +35,7 @@ const POLL_MS = 5 * 60 * 1000
 const WORLD_W = 1200
 const RAIL_W = 294
 const TL_H = 156
-const PAGE_URL = 'https://offlinetheory.github.io/threat-map/'
+const PAGE_URL = 'https://offlinetheory.org/threat-map/'
 
 // Grays stand in for Radware-style type colors; line style separates them too.
 const TYPE_STYLE = {

@@ -53,7 +53,9 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-          VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Canonical origin. Pinned to the custom domain so canonical/OG/sitemap/RSS URLs
+          # stay on https://offlinetheory.org regardless of the Pages base_url setting.
+          VITE_SITE_URL: https://offlinetheory.org
           # VITE_BEEHIIV_FORM_ID: ${{ vars.BEEHIIV_FORM_ID }}   # optional override; default is the official Slim Inline embed
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,7 +1,7 @@
 # OFFLINE THEORY
 
 An independent digital publication on cybersecurity, technology and the culture of the internet.
-**Live site:** https://offlinetheory.github.io/
+**Live site:** https://offlinetheory.org/
 **Repository:** https://github.com/offlinetheory/offlinetheory.github.io
 
 (The project previously lived at `jamiahmcquiller/offline-theory`; that address now redirects here.)
@@ -77,9 +77,9 @@ Set `VITE_BEEHIIV_FORM_ID` to override the form id. No `VITE_` variable should e
 
 ### GitHub Pages (current)
 
-The site is published from the `offlinetheory` organization's user-site repo, so it is served at the domain root: https://offlinetheory.github.io/.
+The site is published from the `offlinetheory` organization's user-site repo, so it is served at the domain root: https://offlinetheory.org/.
 
-Every push to `main` runs `.github/workflows/deploy.yml`: it installs with Node 20, builds with `BASE_PATH` and `VITE_SITE_URL` taken from the Pages settings (for this repo `BASE_PATH=/` and `VITE_SITE_URL=https://offlinetheory.github.io`), and publishes `dist/` with `actions/deploy-pages`. Pages is configured with **Source: GitHub Actions** (Settings → Pages).
+Every push to `main` runs `.github/workflows/deploy.yml`: it installs with Node 20, builds with `BASE_PATH` taken from the Pages settings (for this repo `BASE_PATH=/`) and `VITE_SITE_URL` pinned to `https://offlinetheory.org`, the custom domain (the site is also still reachable at https://offlinetheory.github.io/, which redirects to the custom domain once it is configured), and publishes `dist/` with `actions/deploy-pages`. Pages is configured with **Source: GitHub Actions** (Settings → Pages).
 
 - **Base path:** `BASE_PATH` (default `/`) sets Vite's `base`; the router's `basename` and canonical URLs follow `import.meta.env.BASE_URL`, and all images, fonts and the favicon are emitted under that path. To host under a subpath instead, build with e.g. `BASE_PATH=/some-path/`.
 - **Deep links:** GitHub Pages has no SPA rewrites, so the build writes a real `index.html` for every route (`/news/`, `/article/<slug>/`, ...) with that page's title, description, canonical link, Open Graph / Twitter tags and JSON-LD baked in, plus `404.html` as the fallback for anything else, and `sitemap.xml` + `robots.txt` (see `staticRoutes()` in `vite.config.js`). New articles in `src/data/articles.js` get their own page and sitemap entry on the next deploy. The visible page is still rendered by React in the browser; only the document `<head>` is pre-filled.

@@ -5,7 +5,7 @@
 // IOCs, only when licensing is cleared and the provider is explicitly enabled).
 //
 // Why snapshots: CISA publishes the KEV catalog as JSON but sends no CORS
-// headers, so a browser on offlinetheory.github.io cannot fetch it directly.
+// headers, so a browser on offlinetheory.org cannot fetch it directly.
 // DShield's feeds are CORS-open, but every visitor's browser would then have
 // to geolocate the IPs through ipwho.is — and ipwho.is rate-limits those
 // lookups (HTTP 429), which once left the live map with no traffic data.
@@ -43,7 +43,7 @@ const DAILY_SOURCES_URL = 'https://feeds.dshield.org/feeds/daily_sources'
 const THREATFOX_URL = 'https://threatfox-api.abuse.ch/api/v1/'
 const IPWHO_URL = 'https://ipwho.is'
 const USER_AGENT =
-  'OfflineTheoryThreatIntel/1.0 (+https://offlinetheory.github.io/; contact offlinetheory@proton.me)'
+  'OfflineTheoryThreatIntel/1.0 (+https://offlinetheory.org/; contact offlinetheory@proton.me)'
 const THREATFOX_ENABLED = process.env.ENABLE_THREATFOX === 'true'
 
 const outArg = process.argv.indexOf('--out')

@@ -36,7 +36,7 @@ import {
 // or under a subpath such as GitHub Pages: BASE_PATH=/offline-theory/
 const base = process.env.BASE_PATH || '/'
 // Public origin + base, used for canonical/og:url tags and the sitemap.
-const siteUrl = (process.env.VITE_SITE_URL || 'https://offlinetheory.github.io' + base).replace(/\/$/, '')
+const siteUrl = (process.env.VITE_SITE_URL || 'https://offlinetheory.org' + base).replace(/\/$/, '')
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 

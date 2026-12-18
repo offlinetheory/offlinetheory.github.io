@@ -280,7 +280,7 @@ async function fetchNvd(cveId) {
     try { return JSON.parse(readFileSync(cacheFile, 'utf8')) } catch { /* fall through */ }
   }
   const res = await fetch(NVD_URL + encodeURIComponent(cveId), {
-    headers: { 'User-Agent': 'OfflineTheory-TheWatch/1.0 (contact: offlinetheory.github.io)' },
+    headers: { 'User-Agent': 'OfflineTheory-TheWatch/1.0 (contact: offlinetheory.org)' },
   })
   if (res.status === 429) {
     const wait = parseInt(res.headers.get('retry-after') || '30', 10) * 1000
@@ -402,7 +402,7 @@ async function main() {
   const args = parseArgs(process.argv)
   console.log(`Fetching KEV catalog from ${args.kevUrl}`)
   const res = await fetch(args.kevUrl, {
-    headers: { 'User-Agent': 'OfflineTheory-TheWatch/1.0 (contact: offlinetheory.github.io)' },
+    headers: { 'User-Agent': 'OfflineTheory-TheWatch/1.0 (contact: offlinetheory.org)' },
   })
   if (!res.ok) {
     console.error(`KEV fetch failed: HTTP ${res.status}`)

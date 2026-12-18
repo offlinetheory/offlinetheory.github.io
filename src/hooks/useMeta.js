@@ -13,7 +13,7 @@ const SITE_URL = (import.meta.env.VITE_SITE_URL || '').replace(/\/$/, '')
 function origin() {
   return SITE_URL || (typeof window !== 'undefined'
     ? window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, '')
-    : 'https://offlinetheory.github.io')
+    : 'https://offlinetheory.org')
 }
 
 function absUrl(pathOrUrl) {
