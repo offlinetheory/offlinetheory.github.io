@@ -1846,6 +1846,8 @@ export const ARTICLES = [
       { type: 'p', text: 'The BioGlytch Foundation is the nonprofit arm, a Michigan nonprofit registered in December 2026. The site calls it a youth initiative for technology innovation and engineering education, under the line \u201cBridging the gap between kids and technology.\u201d Its programs are a Summer Robotics Camp, a Tech Workforce Academy and Park Bots.' },
       { type: 'h2', text: 'Local ties' },
       { type: 'p', text: 'Public records list both BioGlytch Studios LLC and the foundation in the Genesee County area, and the company\u2019s local outreach has included events in the area, including ones mentioned alongside the Flint Public Library, such as \u201cCurious to Code.\u201d Clarence Scott is credited alongside BioGlytch Studios on the cover of Master the Machine, the studio\u2019s 2026 handbook on building, fixing, connecting and protecting computers.' },
+      { type: 'h2', text: 'The team' },
+      { type: 'p', text: 'Clarence Scott II leads BioGlytch Studios as its CEO. The team also includes William Grant, Network Engineer, and Jamiah McQuiller, Cybersecurity Consultant.' },
       { type: 'h2', text: 'How to reach BioGlytch' },
       { type: 'p', text: [
         'Start at ',
@@ -1854,6 +1856,7 @@ export const ARTICLES = [
         { href: 'mailto:software@bioglytchstudios.tech', text: 'software@bioglytchstudios.tech' },
         '.',
       ] },
+      { type: 'p', text: 'Disclosure: Jamiah McQuiller, the author of this article, is a cybersecurity consultant with BioGlytch Studios.' },
       { type: 'h2', text: 'Sources' },
       { type: 'list', items: [
         [{ href: 'https://bioglytchstudios.tech/', text: 'BioGlytch Studios: Software development, creative tech education and digital tools' }],
