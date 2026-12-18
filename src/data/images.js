@@ -114,6 +114,9 @@ import mlgb1536 from '../assets/images/cover-metlife-group-benefits-1536.webp'
 import dojen480 from '../assets/images/cover-doj-emergency-notification-480.webp'
 import dojen960 from '../assets/images/cover-doj-emergency-notification-960.webp'
 import dojen1536 from '../assets/images/cover-doj-emergency-notification-1536.webp'
+import delpb480 from '../assets/images/cover-deloitte-payroll-breach-480.webp'
+import delpb960 from '../assets/images/cover-deloitte-payroll-breach-960.webp'
+import delpb1536 from '../assets/images/cover-deloitte-payroll-breach-1536.webp'
 import { SEO_COVERS } from './covers.js'
 
 export const THUMBS = {
@@ -162,4 +165,5 @@ export const THUMBS = {
   microsoftNemesiis: { src: msn960, srcSet: `${msn480} 480w, ${msn960} 960w, ${msn1536} 1536w`, wide: true, width: SEO_COVERS.microsoftNemesiis.width, height: SEO_COVERS.microsoftNemesiis.height, alt: SEO_COVERS.microsoftNemesiis.alt },
   metlifeGroupBenefits: { src: mlgb960, srcSet: `${mlgb480} 480w, ${mlgb960} 960w, ${mlgb1536} 1536w`, wide: true, width: SEO_COVERS.metlifeGroupBenefits.width, height: SEO_COVERS.metlifeGroupBenefits.height, alt: SEO_COVERS.metlifeGroupBenefits.alt },
   dojEmergencyNotification: { src: dojen960, srcSet: `${dojen480} 480w, ${dojen960} 960w, ${dojen1536} 1536w`, wide: true, width: SEO_COVERS.dojEmergencyNotification.width, height: SEO_COVERS.dojEmergencyNotification.height, alt: SEO_COVERS.dojEmergencyNotification.alt },
+  deloittePayrollBreach: { src: delpb960, srcSet: `${delpb480} 480w, ${delpb960} 960w, ${delpb1536} 1536w`, wide: true, width: SEO_COVERS.deloittePayrollBreach.width, height: SEO_COVERS.deloittePayrollBreach.height, alt: SEO_COVERS.deloittePayrollBreach.alt },
 }
