@@ -9,7 +9,7 @@ export default function PrivacyPage() {
   })
   return (
     <div className="privacy">
-      <PageHeader kicker="Privacy / Effective November 14, 2026" title="Privacy policy" />
+      <PageHeader kicker="Privacy / Effective December 18, 2026" title="Privacy policy" />
       <div className="privacy__body">
         <p>
           This page describes what OFFLINE THEORY collects and why. It is a plain account of how the site works today, not legal advice.
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
 
         <h2 className="label col-label">What this site does not do</h2>
         <p>
-          The site does not use advertising scripts, analytics, or social-media tracking pixels. It does not set its own cookies, and it does not use the browser’s local storage to identify you. There are no user accounts and no comments.
+          The site does not use analytics or social-media tracking pixels. It does not set its own cookies, and it does not use the browser’s local storage to identify you. There are no user accounts and no comments.
         </p>
 
         <h2 className="label col-label">Information GitHub may collect when you visit</h2>
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
 
         <h2 className="label col-label">Fonts and scripts</h2>
         <p>
-          Typefaces are stored with the site and served from the same host. We do not load fonts from Google Fonts or another font CDN. The only third-party script the site loads today is Beehiiv’s newsletter form, and only on pages that include the signup.
+          Typefaces are stored with the site and served from the same host. We do not load fonts from Google Fonts or another font CDN. The only third-party scripts the site loads are Beehiiv’s newsletter form, and only on pages that include the signup, and Google AdSense, which is described under Advertising below.
         </p>
 
         <h2 className="label col-label">Search</h2>
@@ -53,7 +53,13 @@ export default function PrivacyPage() {
 
         <h2 className="label col-label">Advertising</h2>
         <p>
-          This site does not run display ads. If ads are added later, this policy will be updated before that happens, including which network is used and what data it may collect.
+          OFFLINE THEORY uses Google AdSense to display ads. Google and its partners may use cookies or similar technologies to serve ads based on a visitor’s prior visits to this site or other sites on the web.
+        </p>
+        <p>
+          You can manage or turn off personalized ads from Google in{' '}
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google’s ad settings</a>. Google explains how it uses information from sites and apps that use its services on its{' '}
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a> page. You can also opt out of personalized ads from some other third-party vendors at{' '}
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">YourAdChoices</a>.
         </p>
 
         <h2 className="label col-label">External links</h2>
