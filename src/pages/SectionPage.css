@@ -15,7 +15,7 @@
 }
 
 /* "Cybersecurity" is longer than the other section names: same type, scaled so the word fits the measure. */
-.section-page--awareness-training .page-header__title { font-size: clamp(34px, 8.4vw, 130px); }
+.section-page--awareness-training .page-header__title { font-size: clamp(28px, 4.2vw, 65px); }
 
 /* Section pagination: hairline rules, small uppercase labels, serif page numbers. */
 .section-pager { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-top: 8px; padding: 18px 0; border-top: var(--hair) solid var(--ink); border-bottom: var(--hair) solid var(--beige-dark); }
