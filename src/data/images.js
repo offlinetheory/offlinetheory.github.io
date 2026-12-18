@@ -14,16 +14,16 @@ import passwordManagers960 from '../assets/images/cover-password-managers-960.we
 import passwordManagers1536 from '../assets/images/cover-password-managers-1536.webp'
 import briefEp001480 from '../assets/images/cover-security-briefs-ep001-480.webp'
 import briefEp001960 from '../assets/images/cover-security-briefs-ep001-960.webp'
-import briefEp0011320 from '../assets/images/cover-security-briefs-ep001-1320.webp'
+import briefEp0011536 from '../assets/images/cover-security-briefs-ep001-1536.webp'
 import briefEp002480 from '../assets/images/cover-security-briefs-ep002-480.webp'
 import briefEp002960 from '../assets/images/cover-security-briefs-ep002-960.webp'
-import briefEp0021320 from '../assets/images/cover-security-briefs-ep002-1320.webp'
+import briefEp0021536 from '../assets/images/cover-security-briefs-ep002-1536.webp'
 import briefEp003480 from '../assets/images/cover-security-briefs-ep003-480.webp'
 import briefEp003960 from '../assets/images/cover-security-briefs-ep003-960.webp'
-import briefEp0031320 from '../assets/images/cover-security-briefs-ep003-1320.webp'
+import briefEp0031536 from '../assets/images/cover-security-briefs-ep003-1536.webp'
 import briefEp004480 from '../assets/images/cover-security-briefs-ep004-480.webp'
 import briefEp004960 from '../assets/images/cover-security-briefs-ep004-960.webp'
-import briefEp0041320 from '../assets/images/cover-security-briefs-ep004-1320.webp'
+import briefEp0041536 from '../assets/images/cover-security-briefs-ep004-1536.webp'
 import stateSystems480 from '../assets/images/cover-michigan-state-systems-480.webp'
 import stateSystems960 from '../assets/images/cover-michigan-state-systems-960.webp'
 import stateSystems1536 from '../assets/images/cover-michigan-state-systems-1536.webp'
@@ -159,15 +159,14 @@ export const THUMBS = {
   runescapeJagex: { src: rsj960, srcSet: `${rsj480} 480w, ${rsj960} 960w, ${rsj1536} 1536w`, wide: true, width: SEO_COVERS.runescapeJagex.width, height: SEO_COVERS.runescapeJagex.height, alt: SEO_COVERS.runescapeJagex.alt },
   vendorBreach: { src: vb960, srcSet: `${vb480} 480w, ${vb960} 960w, ${vb1536} 1536w`, wide: true, width: SEO_COVERS.vendorBreach.width, height: SEO_COVERS.vendorBreach.height, alt: SEO_COVERS.vendorBreach.alt },
   woolworthsBreach: { src: ww960, srcSet: `${ww480} 480w, ${ww960} 960w, ${ww1536} 1536w`, wide: true, width: SEO_COVERS.woolworthsBreach.width, height: SEO_COVERS.woolworthsBreach.height, alt: SEO_COVERS.woolworthsBreach.alt },
-  // Security Briefs title cards are 16:9 video frames. List rows use the
-  // same 16:9 image at a 16:9 thumb size, so the full card fits with no
-  // bars and no crop. (An earlier 5:4 letterboxed list thumb was removed:
-  // the bars read as a rendering error, and a straight 5:4 crop clips the
-  // title text.)
-  securityBriefsEp001: { src: briefEp001960, srcSet: `${briefEp001480} 480w, ${briefEp001960} 960w, ${briefEp0011320} 1320w`, wide: true, width: 1320, height: 743, alt: 'Black-and-white title card: a fish hook tears through an envelope beside a letter. EP. 001, PHISHING. The hook that steals your data.' },
-  securityBriefsEp002: { src: briefEp002960, srcSet: `${briefEp002480} 480w, ${briefEp002960} 960w, ${briefEp0021320} 1320w`, wide: true, width: 1320, height: 743, alt: 'Black-and-white title card: a vintage telephone handset hangs by its coiled cord. EP. 002, SOCIAL ENGINEERING. The voice on the other end.' },
-  securityBriefsEp003: { src: briefEp003960, srcSet: `${briefEp003480} 480w, ${briefEp003960} 960w, ${briefEp0031320} 1320w`, wide: true, width: 1320, height: 743, alt: 'Black-and-white title card: a key stands upright among padlocks and chains. EP. 003, PASSWORD REUSE. One password. Everything.' },
-  securityBriefsEp004: { src: briefEp004960, srcSet: `${briefEp004480} 480w, ${briefEp004960} 960w, ${briefEp0041320} 1320w`, wide: true, width: SEO_COVERS.securityBriefsEp004.width, height: SEO_COVERS.securityBriefsEp004.height, alt: SEO_COVERS.securityBriefsEp004.alt },
+  // Security Briefs covers (Dec 18 2026): 3:2 black-and-white editorial covers on white.
+  // List rows show them in the 16:9 thumb with object-fit: cover, which trims ~8% off the
+  // top and bottom; the headline sits inside that band. wide/width/height stay 16:9 so the
+  // episode video keeps its 16:9 frame (the cover is only its poster).
+  securityBriefsEp001: { src: briefEp001960, srcSet: `${briefEp001480} 480w, ${briefEp001960} 960w, ${briefEp0011536} 1536w`, wide: true, width: 1536, height: 1024, alt: SEO_COVERS.securityBriefsEp001.alt },
+  securityBriefsEp002: { src: briefEp002960, srcSet: `${briefEp002480} 480w, ${briefEp002960} 960w, ${briefEp0021536} 1536w`, wide: true, width: 1536, height: 1024, alt: SEO_COVERS.securityBriefsEp002.alt },
+  securityBriefsEp003: { src: briefEp003960, srcSet: `${briefEp003480} 480w, ${briefEp003960} 960w, ${briefEp0031536} 1536w`, wide: true, width: 1536, height: 1024, alt: SEO_COVERS.securityBriefsEp003.alt },
+  securityBriefsEp004: { src: briefEp004960, srcSet: `${briefEp004480} 480w, ${briefEp004960} 960w, ${briefEp0041536} 1536w`, wide: true, width: SEO_COVERS.securityBriefsEp004.width, height: SEO_COVERS.securityBriefsEp004.height, alt: SEO_COVERS.securityBriefsEp004.alt },
   michiganStateSystems: { src: stateSystems960, srcSet: `${stateSystems480} 480w, ${stateSystems960} 960w, ${stateSystems1536} 1536w`, wide: true, width: SEO_COVERS.michiganStateSystems.width, height: SEO_COVERS.michiganStateSystems.height, alt: SEO_COVERS.michiganStateSystems.alt },
   microsoftNemesiis: { src: msn960, srcSet: `${msn480} 480w, ${msn960} 960w, ${msn1536} 1536w`, wide: true, width: SEO_COVERS.microsoftNemesiis.width, height: SEO_COVERS.microsoftNemesiis.height, alt: SEO_COVERS.microsoftNemesiis.alt },
   metlifeGroupBenefits: { src: mlgb960, srcSet: `${mlgb480} 480w, ${mlgb960} 960w, ${mlgb1536} 1536w`, wide: true, width: SEO_COVERS.metlifeGroupBenefits.width, height: SEO_COVERS.metlifeGroupBenefits.height, alt: SEO_COVERS.metlifeGroupBenefits.alt },

@@ -2477,7 +2477,7 @@ export const ARTICLES = [
     category: 'Phishing',
     placeholder: false,
     thumb: 'securityBriefsEp001',
-    caption: 'Security Briefs EP. 001 / 90-second investigative short / OFFLINE THEORY',
+    caption: 'Security Briefs EP. 001 / 90-second investigative short / OFFLINE THEORY. Cover: cinematic monochrome still of a suited figure silhouetted against venetian-blind shadows / OFFLINE THEORY.',
     video: {
       src: 'media/security-briefs/ep001/ep001-the-hook-that-steals-your-data-1080p.mp4',
       captions: 'media/security-briefs/ep001/ep001-the-hook-that-steals-your-data.en.vtt',
@@ -2526,7 +2526,7 @@ export const ARTICLES = [
     category: 'Social Engineering',
     placeholder: false,
     thumb: 'securityBriefsEp002',
-    caption: 'Security Briefs EP. 002 / Social engineering, fake IT support and AI voice cloning / OFFLINE THEORY',
+    caption: 'Security Briefs EP. 002 / Social engineering, fake IT support and AI voice cloning / OFFLINE THEORY. Cover: cinematic monochrome still of a caller in profile holding a phone to his ear on a rain-soaked night street / OFFLINE THEORY.',
     video: {
       src: 'media/security-briefs/ep002/ep002-the-voice-on-the-other-end-1080p.mp4',
       captions: 'media/security-briefs/ep002/ep002-the-voice-on-the-other-end.en.vtt',
@@ -4574,7 +4574,7 @@ export const ARTICLES = [
     category: 'Password Reuse',
     placeholder: false,
     thumb: 'securityBriefsEp003',
-    caption: 'Security Briefs, Season 01 \u2014 The Human Element / EP. 003 Password Reuse / OFFLINE THEORY',
+    caption: 'Security Briefs, Season 01 — The Human Element / EP. 003 Password Reuse / OFFLINE THEORY. Cover: cinematic monochrome still of a ring of old skeleton keys hanging on a paneled door in a shaft of light / OFFLINE THEORY.',
     video: {
       src: 'media/security-briefs/ep003/ep003-one-password-everything-1080p.mp4',
       captions: 'media/security-briefs/ep003/ep003-one-password-everything.en.vtt',
@@ -4658,7 +4658,7 @@ export const ARTICLES = [
     category: 'Removable Media',
     placeholder: false,
     thumb: 'securityBriefsEp004',
-    caption: 'Security Briefs, Season 01 \u2014 The Human Element / EP. 004 Removable Media / OFFLINE THEORY',
+    caption: 'Security Briefs, Season 01 — The Human Element / EP. 004 Removable Media / OFFLINE THEORY. Cover: cinematic monochrome still of a USB flash drive lying in a pool of light on wet asphalt / OFFLINE THEORY.',
     video: {
       src: 'media/security-briefs/ep004/ep004-plugged-into-trouble-1080p-v1.mp4',
       captions: 'media/security-briefs/ep004/ep004-plugged-into-trouble-v1.en.vtt',
