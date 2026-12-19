@@ -283,6 +283,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of a Woolworths supermarket in Queanbeyan, Australia, its tiled facade and Woolworths sign set against a white sky, with WOOLWORTHS in huge serif type across the bottom and the line \'Customer database, 14 million records, Dec 4, 2026.\'',
   },
+  questDiagnosticsBreach: {
+    filePrefix: 'cover-quest-diagnostics-breach-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of a Quest Diagnostics Patient Service Center facade in Manteca, California, with its dimensional Quest Diagnostics sign above a dark awning, cut out against pure white, with QUEST in huge serif type across the bottom touching the faded glass storefront and the line \'Quanum LSM breach · 2.45 million patients · Dec 18, 2026.\'',
+  },
 }
 
 export function getSeoCover(thumbKey) {

@@ -4824,6 +4824,167 @@ export const ARTICLES = [
     ],
   },
 
+  {
+    slug: 'quest-diagnostics-quanum-data-breach-december-2026',
+    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
+    hideFromSection: true,
+    title: 'Quest Diagnostics Confirms October Lab-System Breach Exposed 2.45 Million Patients\u2019 Records',
+    seoTitle: 'Quest Diagnostics Quanum LSM Data Breach: 2.45 Million Patients Affected, December 2026',
+    section: 'news',
+    category: 'News',
+    placeholder: false,
+    thumb: 'questDiagnosticsBreach',
+    caption: 'Photo: \u201cQuest Diagnostics Manteca, California.jpg\u201d by TaurusEmerald, CC BY-SA 4.0, via Wikimedia Commons (cropped, sky removed, converted to black and white). A Quest Diagnostics Patient Service Center in Manteca, California. The breach involved Quest\u2019s Quanum Lab Services Manager system rather than a single clinic / OFFLINE THEORY',
+    incident: {
+      eyebrow: 'The incident',
+      status: 'Notifying affected patients',
+      title: 'Quest Diagnostics',
+      subtitle: 'Unauthorized access to the Quanum Lab Services Manager (LSM) system, discovered Oct. 21 and confirmed at 2.45 million affected individuals on Dec. 18',
+      facts: [
+        { label: 'People affected', value: 'Approximately 2.45 million individuals, according to Quest Diagnostics\u2019 Dec. 18 SEC Form 8-K filing' },
+        { label: 'Window of access', value: 'October 12 through October 21, 2026. Quest says it identified the unauthorized access on Oct. 21 and restored the system by Oct. 23' },
+        { label: 'Scale disclosed', value: 'Friday, Dec. 18, 2026, at 4:00 p.m. Eastern, via Quest\u2019s official breach notice, SEC Form 8-K filing and mailed patient letters' },
+        { label: 'Data exposed', value: 'Varies by individual; may include names, contact information, gender, dates of birth, Social Security numbers, lab tests ordered, diagnosis codes, test results, and health insurance plan names or group/member IDs' },
+        { label: 'Not exposed', value: 'Financial information such as credit card or bank account details, and driver\u2019s license numbers, according to Quest Diagnostics' },
+        { label: 'Evidence of misuse', value: 'None reported. Quest says it has no evidence that patient data remains with unauthorized parties or has been misused, sold or published' },
+        { label: 'Who did it', value: 'Not publicly known. Quest says it notified federal law enforcement and engaged a third-party forensics firm, but has not named a threat actor or explained how the intruder got in' },
+      ],
+      servicesLabel: 'What to do',
+      services: [
+        'Watch your mailbox for a Quest Diagnostics letter',
+        'Enroll in the complimentary Kroll identity monitoring',
+        'Freeze your credit at Equifax, Experian and TransUnion',
+        'Review health-insurance Explanation of Benefits statements',
+        'Get an IRS Identity Protection PIN before tax season',
+      ],
+      note: 'Based on Quest Diagnostics\u2019 Dec. 18 official notice, SEC Form 8-K filing, and reporting by Reuters, BleepingComputer and TechCrunch, checked Dec. 19. Times are Eastern.',
+    },
+    timelineLabel: 'Timeline (Eastern time)',
+    timeline: [
+      { date: 'Oct. 12\u201321', title: 'Unauthorized access', text: 'An unauthorized third party gains access to Quest Diagnostics\u2019 Quanum Lab Services Manager (LSM) system and is able to access patient information over a nine-day window.' },
+      { date: 'Wed., Oct. 21', title: 'Breach discovered', text: 'Quest identifies the unauthorized activity, initiates incident response, notifies federal law enforcement and brings in a third-party forensics firm.' },
+      { date: 'Thu., Oct. 22', title: 'Initial SEC filing', text: 'Quest files an initial Form 8-K disclosing the Quanum intrusion; Reuters reports the breach. At this stage, Quest has not yet determined how many patients are affected.' },
+      { date: 'Fri., Oct. 23', title: 'System restored', text: 'Quest terminates the unauthorized access, remediates and securely restores Quanum LSM, and resets user passwords. TechCrunch reports at 11:00 a.m. that Quest confirmed patient records were compromised.' },
+      { date: 'Dec. 18, 4:00 p.m.', title: '2.45 million confirmed', text: 'Quest files a follow-up Form 8-K, posts its official breach notice and begins mailing letters to approximately 2.45 million affected individuals, while notifying the HHS Office for Civil Rights and state attorneys general.' },
+      { date: 'Dec. 18, evening', title: 'National reporting', text: 'Reuters reports the 2.45 million figure at 4:56 p.m., followed by BleepingComputer at 5:41 p.m. Quest confirms credit card, banking and driver\u2019s license numbers were not involved.' },
+    ],
+    author: 'Jamiah McQuiller',
+    date: '2026-12-19',
+    readTime: 5,
+    dek: 'Quest Diagnostics confirmed Friday that an October intrusion into its Quanum Lab Services Manager platform exposed personal and medical records for roughly 2.45 million people. Social Security numbers, lab test results and health insurance details may be involved, though Quest says payment and banking records were untouched. Here is what is confirmed, what remains unknown and what patients should do.',
+    seoDescription: 'Quest Diagnostics confirmed on Dec. 18, 2026 that its October Quanum LSM breach exposed personal, Social Security and medical test data for about 2.45 million patients.',
+    tags: [
+      'quest diagnostics',
+      'data breach',
+      'healthcare',
+      'hipaa',
+      'medical records',
+      'social security numbers',
+      'quanum',
+      'sec 8-k',
+      'identity theft',
+      'incident',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: ['Clinical laboratory giant Quest Diagnostics confirmed late Friday afternoon that an October cyberattack on one of its provider portals exposed the personal and medical information of approximately 2.45 million people.'],
+      },
+      {
+        type: 'p',
+        text: ['In a ', { href: 'https://www.stocktitan.net/sec-filings/DGX/8-k-quest-diagnostics-inc-reports-material-event-72964dabd288.html', text: 'Form 8-K filing with the U.S. Securities and Exchange Commission' }, ' and an ', { href: 'https://www.questdiagnostics.com/links/quanum-notice', text: 'official breach notice posted at 4:00 p.m. Eastern on Dec. 18' }, ', the company said it began mailing notification letters that day to affected individuals and reporting the incident to federal and state regulators, including the Department of Health and Human Services Office for Civil Rights and state attorneys general.'],
+      },
+      {
+        type: 'p',
+        text: ['Quest Diagnostics is one of the largest clinical laboratory operators in the United States, serving roughly one in three American adults each year, according to ', { href: 'https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/', text: 'BleepingComputer' }, '. That nationwide footprint means patients who had routine blood work or diagnostic tests ordered through clinics across the country\u2014including Michigan\u2014may be among those receiving letters in the coming days.'],
+      },
+      { type: 'h2', text: 'What happened' },
+      {
+        type: 'p',
+        text: ['Quest says it detected unauthorized access to its Quanum Lab Services Manager (LSM) system on Wednesday, Oct. 21, 2026. Quanum LSM is an online platform healthcare providers use to place laboratory test orders and look up results.'],
+      },
+      {
+        type: 'p',
+        text: ['A forensic investigation later determined that the intruder had access to patient information inside the system for nine days, between Oct. 12 and Oct. 21. Quest says it contained the intrusion, terminated the unauthorized access, reset user passwords, and remediated and restored Quanum LSM by Friday, Oct. 23.'],
+      },
+      {
+        type: 'p',
+        text: ['The company first disclosed the intrusion in an Oct. 22 regulatory filing, when it did not yet know how many people were affected, as ', { href: 'https://techcrunch.com/2026/10/23/lab-testing-giant-quest-diagnostics-confirms-patients-personal-and-health-data-was-compromised-during-breach/', text: 'TechCrunch' }, ' reported on Oct. 23. Friday\u2019s filing and notice represent the first time Quest has put a number on the scope: about 2.45 million individuals, as also reported by ', { href: 'https://finance.yahoo.com/healthcare/articles/quest-diagnostics-says-over-2-215600417.html', text: 'Reuters' }, '.'],
+      },
+      {
+        type: 'p',
+        text: ['One detail in Quest\u2019s provider FAQ is worth reading closely: even clinics that do not use Quanum LSM directly\u2014connecting instead through electronic medical record (EMR) interfaces such as Epic or Cerner\u2014could still have affected patients. Quest says direct EMR interfaces were not compromised, but the underlying patient data sat in a repository accessible from Quanum LSM.'],
+      },
+      { type: 'h2', text: 'What was exposed, and what was not' },
+      {
+        type: 'p',
+        text: ['Quest says the exposed data varied by person and may have included:'],
+      },
+      {
+        type: 'ul',
+        items: [
+          'Demographic details: names, contact information, gender and dates of birth.',
+          'Social Security numbers.',
+          'Clinical test information: laboratory tests ordered, diagnosis codes and test results.',
+          'Health insurance details: plan names and group or member identification numbers.',
+        ],
+      },
+      {
+        type: 'p',
+        text: ['Quest specifically states that financial information\u2014such as credit card numbers or banking details\u2014and driver\u2019s license numbers were not involved. Individual notification letters will specify which data elements were exposed for each person.'],
+      },
+      { type: 'h2', text: 'What Quest has confirmed, and what is still unknown' },
+      {
+        type: 'p',
+        text: ['Quest says it notified federal law enforcement, hired an outside forensics firm and has \u201cno evidence or indication\u201d that the exposed patient information remains in unauthorized hands or has been misused, sold or published online. In its SEC filing, the company also said the incident has not materially disrupted operations or its ability to serve patients, and that it carries cyber insurance for certain potential costs.'],
+      },
+      {
+        type: 'p',
+        text: ['Quest also ruled out one rumored cause in its FAQ, stating that its investigation found the breach was not related to recent federal warnings about vulnerabilities in the PHP programming language.'],
+      },
+      {
+        type: 'p',
+        text: ['Several important questions remain unanswered:'],
+      },
+      {
+        type: 'ul',
+        items: [
+          'How the intruder got in. Quest has not disclosed the initial access vector, whether stolen credentials or a software flaw were involved, or why the access went undetected for nine days.',
+          'Who is behind the intrusion. Neither Quest nor law enforcement has attributed the attack, and no ransomware or extortion group has publicly claimed responsibility.',
+          'Whether the intruder copied data out of the repository. Quest says it has no evidence data remains with unauthorized individuals, but it has not explained what forensic evidence supports that conclusion or whether any ransom demand was made.',
+          'State-by-state totals. Quest has not published a state breakdown of the 2.45 million affected individuals, though state attorney general breach portals may publish local counts as filings are processed.',
+        ],
+      },
+      { type: 'h2', text: 'What patients should do now' },
+      {
+        type: 'p',
+        text: ['When Social Security numbers, dates of birth and health insurance IDs are exposed together, the risks are both financial identity theft and medical identity theft\u2014someone using your insurance details to obtain care or bill fraudulent claims. You do not need to wait for a letter to protect yourself:'],
+      },
+      {
+        type: 'ol',
+        items: [
+          'Watch your mail for a Quest Diagnostics notification letter. Letters began going out Dec. 18 to affected individuals with a valid mailing address on file, and will list the exact data involved for you along with enrollment instructions for complimentary Kroll identity monitoring (which includes credit monitoring, dark web monitoring, fraud consultation and identity theft restoration).',
+          'Call Quest\u2019s dedicated helpline if you have questions or moved recently. Quest set up a toll-free call center at (844) 971-8703, open Monday through Friday from 9:00 a.m. to 6:30 p.m. Eastern (8:00 a.m. to 5:30 p.m. Central), excluding major U.S. holidays.',
+          'Freeze your credit at all three major bureaus. A credit freeze at Equifax, Experian and TransUnion is free, does not affect your credit score and blocks new loans or credit cards opened in your name. Do not rely on credit monitoring alone, which only alerts you after an account is opened.',
+          'Review Explanation of Benefits (EOB) statements and medical bills closely. Look for unfamiliar doctor visits, lab orders, prescriptions or insurance claims\u2014classic signs of medical identity theft\u2014and dispute anything you do not recognize with your insurer right away.',
+          'Request an IRS Identity Protection PIN before tax season. A six-digit IP PIN from the IRS stops someone with your Social Security number from filing a fraudulent federal tax return in your name.',
+          'Be skeptical of calls, texts or emails claiming to be from Quest, your doctor or your insurer. Scammers routinely follow large healthcare breaches with phishing messages citing real lab names or asking you to \u201cverify\u201d your Social Security number or pay a lab balance. Hang up and call the number on the back of your insurance card or Quest\u2019s official helpline instead.',
+        ],
+      },
+      { type: 'h2', text: 'Sources' },
+      {
+        type: 'ul',
+        items: [
+          [{ href: 'https://www.questdiagnostics.com/links/quanum-notice', text: 'Quest Diagnostics: Notice of Quanum LSM Data Breach (Dec. 18, 2026, 4:00 p.m. ET)' }],
+          [{ href: 'https://www.stocktitan.net/sec-filings/DGX/8-k-quest-diagnostics-inc-reports-material-event-72964dabd288.html', text: 'SEC Form 8-K: Quest Diagnostics Incorporated, Item 8.01 (Dec. 18, 2026)' }],
+          [{ href: 'https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/', text: 'BleepingComputer: Quest Diagnostics breach exposes health data of 2.45 million patients (Dec. 18, 2026)' }],
+          [{ href: 'https://finance.yahoo.com/healthcare/articles/quest-diagnostics-says-over-2-215600417.html', text: 'Reuters (via Yahoo Finance): Quest Diagnostics says over 2 million people hit by October data breach (Dec. 18, 2026)' }],
+          [{ href: 'https://techcrunch.com/2026/10/23/lab-testing-giant-quest-diagnostics-confirms-patients-personal-and-health-data-was-compromised-during-breach/', text: 'TechCrunch: Lab testing giant Quest Diagnostics confirms patients\u2019 personal and health data was compromised during breach (Oct. 23, 2026)' }],
+        ],
+      },
+    ],
+  },
+
 ]
 
 export const PRODUCTS = [
