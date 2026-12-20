@@ -39,14 +39,15 @@ export default function ObjectHero() {
           loading="eager"
           decoding="async"
         />
-        <span className="object-hero__drip" />
+        <span className="object-hero__drip object-hero__drip--left" />
+        <span className="object-hero__drip object-hero__drip--right" />
       </div>
 
       <div className="object-hero__wordmark-wrap">
         <img
           src={wordmark1440}
           srcSet={wordmarkSrcSet}
-          sizes="(max-width: 700px) 94vw, 95vw"
+          sizes="(max-width: 700px) 96vw, 95vw"
           width="2097"
           height="276"
           alt="OFFLINE THEORY"
@@ -58,7 +59,7 @@ export default function ObjectHero() {
           <img
             src={wordmark1440}
             srcSet={wordmarkSrcSet}
-            sizes="(max-width: 700px) 94vw, 95vw"
+            sizes="(max-width: 700px) 96vw, 95vw"
             width="2097"
             height="276"
             alt=""
@@ -67,7 +68,8 @@ export default function ObjectHero() {
         </span>
       </div>
 
-      <span className="object-hero__ripple" aria-hidden="true" />
+      <span className="object-hero__ripple object-hero__ripple--left" aria-hidden="true" />
+      <span className="object-hero__ripple object-hero__ripple--right" aria-hidden="true" />
       <p className="object-hero__tag">
         <span className="object-hero__kicker">Security beyond the surface</span>
       </p>
