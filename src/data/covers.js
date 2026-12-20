@@ -45,6 +45,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Cinematic black-and-white film still: a small USB flash drive lies alone in a pool of light on wet, glistening asphalt, with USB DRIVE in large white serif across the lower half and the line EP. 004 · REMOVABLE MEDIA · SECURITY BRIEFS.',
   },
+  securityBriefsEp005: {
+    filePrefix: 'cover-security-briefs-ep005-1536',
+    width: 1536,
+    height: 864,
+    type: 'image/webp',
+    alt: 'Black-and-white cover: a security camera and a round convex mirror mounted on a wall, with EP. 005 — DIGITAL PRIVACY in large black serif on the right and the line SOMEONE IS WATCHING.',
+  },
   michiganStateSystems: {
     filePrefix: 'cover-michigan-state-systems-1536',
     width: 1536,

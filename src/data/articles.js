@@ -5021,6 +5021,90 @@ export const ARTICLES = [
       }
     ]
   },
+
+  {
+    slug: 'security-briefs-ep-005-someone-is-watching',
+    title: 'Someone Is Watching',
+    seoTitle: 'Digital Privacy: Someone Is Watching',
+    section: 'awareness-training',
+    volume: 'Security Briefs EP. 005',
+    category: 'Digital Privacy',
+    placeholder: false,
+    thumb: 'securityBriefsEp005',
+    caption: 'Security Briefs, Season 01 \u2014 The Human Element / EP. 005 Digital Privacy / OFFLINE THEORY. Cover: monochrome image of a security camera and convex mirror on a wall / OFFLINE THEORY.',
+    video: {
+      src: 'media/security-briefs/ep005/ep005-someone-is-watching-1080p-v1.mp4',
+      captions: 'media/security-briefs/ep005/ep005-someone-is-watching-v1.en.vtt',
+      label: 'Security Briefs EP. 005: Someone Is Watching (90 seconds, with English captions)',
+    },
+    // Knowledge check below the article. It stays locked until the full video has been watched.
+    quiz: {
+      title: 'Knowledge check',
+      perfect: 'Perfect. Privacy is choosing what you share.',
+      retry: 'Not quite. Rewatch the episode and try again.',
+      questions: [
+        {
+          q: "A flashlight app asks for your location, contacts, camera, and microphone. What should you do?",
+          options: ["Allow everything so the app works properly", "Don't allow what it doesn't need, and review its permissions in settings", "Allow it now and remember to check later"],
+          answer: 1,
+          explain: "An app should only get the access it needs to do its job. A flashlight doesn't need your contacts or microphone. Deny it, and turn off anything already granted.",
+        },
+        {
+          q: "How do trackers on websites affect your privacy?",
+          options: ["They follow you from site to site and build a profile of what you read and buy", "They only make pages load faster", "They can only see the one page you are on"],
+          answer: 0,
+          explain: "Third-party trackers on many sites can connect your visits into one profile. Checking your browser's privacy settings limits what they collect.",
+        },
+        {
+          q: "Which detail in a public photo could reveal where you live or go to school?",
+          options: ["The filter you used", "How many people liked it", "A street sign, a school, or a house number in the background"],
+          answer: 2,
+          explain: "Small details in the background can be pieced together with other information. Check what's in a photo before you post it.",
+        }
+      ],
+    },
+    author: 'Jamiah McQuiller',
+    date: '2026-12-20',
+    readTime: 2,
+    dek: 'Offline Theory Security Briefs, Season 01 \u2014 The Human Element, Episode 005: why the watching that matters most rarely looks like a camera, how location history, app permissions, website trackers and the details in public posts can be pieced together into a profile of your life, and how reviewing permissions, checking privacy settings, sharing less and covering your camera keep you in control of what you share.',
+    seoDescription: 'Security Briefs, Episode 005: how apps, trackers and public posts reveal your digital life, and how to review permissions and privacy settings.',
+    tags: ['security briefs', 'digital privacy', 'app permissions', 'location tracking', 'trackers', 'privacy settings', 'video', 'awareness', 'training'],
+    body: [
+      { type: 'quote', text: 'Privacy isn\u2019t hiding. It\u2019s choosing what you share.' },
+      { type: 'p', text: 'Episode 005 of Security Briefs, from Season 01 \u2014 The Human Element, is about the watching that is easy to miss. A camera on a wall is obvious. The phone face-up on the table, the apps you open and the sites you visit don\u2019t look like cameras, but they can record where you go, what you do and what you share. Watch the 90-second brief, then take the short knowledge check at the end of this page.' },
+      { type: 'h2', text: 'How your digital life gets watched' },
+      { type: 'list', items: [
+        'Your phone knows where it has been. Apps with location access can record it again and again, until home, work and school become a map of your routine.',
+        'Apps ask for permissions. A flashlight that wants your location, contacts, camera and microphone is asking for too much.',
+        'Some access continues even when the app is closed.',
+        'Your browser is watched too. Trackers follow you from site to site, building a profile of what you read and buy.',
+        'What you post fills in the rest. A photo can show a street sign, a school or a house number. Small pieces, put together, describe a life.',
+      ] },
+      { type: 'h2', text: 'What to do' },
+      { type: 'list', items: [
+        'Review your app permissions and location access, and turn off what an app doesn\u2019t need.',
+        'Check your privacy settings in your browser and on your accounts.',
+        'Share less, and think before you post.',
+        'Cover your camera when it\u2019s not in use.',
+        'Keep your software updated.',
+      ] },
+      { type: 'p', text: 'The phone screens, maps, permission prompts and profiles shown in the brief are fictional. They illustrate how apps and websites may collect information; they are not real products or brands.' },
+      { type: 'h2', text: 'Transcript' },
+      { type: 'p', text: 'A camera watches a corridor. A mirror catches what it misses. Some watching is easy to see.' },
+      { type: 'p', text: 'Most of it isn\u2019t. It sits face-up on the table, in the apps you open and the sites you visit. None of it looks like a camera.' },
+      { type: 'p', text: 'Your phone knows where it has been. Apps with location access can record it, again and again. Home. Work. School. Your routine becomes a map.' },
+      { type: 'p', text: 'Apps ask for permissions. A flashlight that wants your location, contacts, camera, and microphone is asking for too much. And some access continues even when the app is closed.' },
+      { type: 'p', text: 'Your browser is watched too. Trackers follow you from site to site, building a profile of what you read and buy.' },
+      { type: 'p', text: 'What you post fills in the rest. A photo can show a street sign, a school, a house number. Small pieces, put together, describe a life.' },
+      { type: 'p', text: 'So review your app permissions and location access. Turn off what an app doesn\u2019t need. Check your privacy settings, and share less. Think before you post. Cover your camera when it\u2019s not in use, and keep your software updated.' },
+      { type: 'p', text: 'Privacy isn\u2019t hiding. It\u2019s choosing what you share. Stay offline. Stay informed.' },
+      { type: 'quote', text: 'Stay offline. Stay informed.' },
+      { type: 'downloads', label: 'Downloads', items: [
+        { text: 'Captions (WebVTT)', href: 'media/security-briefs/ep005/ep005-someone-is-watching-v1.en.vtt' },
+        { text: 'Thumbnail (1920 \u00d7 1080, JPG)', href: 'media/security-briefs/ep005/ep005-someone-is-watching-thumbnail-v1.jpg' },
+      ] },
+    ],
+  },
 ]
 
 export const PRODUCTS = [
