@@ -1,42 +1,56 @@
-/* Below The Object hero, the existing journal and latest lists keep their
-   content and components. They now sit in two editorial columns where the
-   former masthead/book centerpiece used to be. */
+/* Let typography wrap instead of stretching the fr tracks past the reference widths. */
 .home-grid > * { min-width: 0; }
 
 .home-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
-  column-gap: clamp(48px, 8vw, 120px);
+  /* Reference at 1024px: 196 | 23 | 554 | 24 | 171 (gutters as tracks so they scale with the columns) */
+  grid-template-columns: 196fr 23fr 554fr 24fr 171fr;
   align-items: start;
-  max-width: 1080px;
-  margin: clamp(36px, 5vw, 72px) auto 0;
+  margin-top: -1px;
   padding-bottom: 18px;
-  scroll-margin-top: 24px;
+  /* Layering: the whole grid (including the hand cutout) paints ABOVE the
+     masthead (z-index 1), so the hand can sit in front of the THEORY
+     lettering. position: relative does not move the grid; it only makes
+     this z-index apply. The masthead stays layer 1, the photo layer 2,
+     the hand (z-index 10 inside this grid) layer 3. */
+  position: relative;
+  z-index: 2;
 }
-
+.home-grid__journal { grid-column: 1; }
+.home-grid__hero { grid-column: 3; padding-top: 0; }
+.home-grid__latest { grid-column: 5; }
 .home-grid .col-label { height: 43px; }
 .home-grid .meta { font-size: 7.5px; line-height: 1.2; }
 
+/* Tablet: hero spans the top, journal and latest side by side beneath it */
 @media (max-width: 900px) {
   .home-grid {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 32px;
-    row-gap: 28px;
-    margin-top: 32px;
+    grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 28px; margin-top: 16px;
   }
-
+  .home-grid__journal { grid-column: 1; }
+  .home-grid__latest { grid-column: 2; }
+  .home-grid__hero { grid-column: 1 / -1; grid-row: 1; }
   .journal__title { max-width: none; font-size: 14px; line-height: 1.2; }
   .latest__title { max-width: none; font-size: 17px; line-height: 1.2; }
 }
 
-/* Mobile keeps the current reading order below the hero: latest, then journal. */
+/* Mobile: single column, hero → latest → journal */
 @media (max-width: 640px) {
-  .home-grid {
-    grid-template-columns: 1fr;
-    row-gap: 32px;
-    margin-top: 28px;
-  }
-
-  .home-grid__latest { grid-row: 1; }
-  .home-grid__journal { grid-row: 2; }
+  /* The hand OVERLAPS the masthead here — do not re-introduce a clear gap.
+     The hand layer stays at the book's-corner alignment (top -9.890% of a
+     ~224px hero, so the hand's top sits ~22px above the hero) and the hero
+     is pulled up toward the masthead so the fingers/wrist reach INTO the
+     bottom of the THEORY lettering. Verified by rendering in a real browser
+     and measuring the actual positions: the O's ink bottom sits ~12px above
+     the masthead's bottom edge, so at margin-top 0px the hand's top overlaps
+     the O's bottom by ~10px (fingers into the bottom of the letters).
+     The hand is in front of the letters (see z-index in HeroBook.css).
+     The v2 value of 27px was wrong — it left a ~16px gap. */
+  .home-grid { grid-template-columns: 1fr; row-gap: 32px; margin-top: 0px; }
+  .home-grid__hero, .home-grid__latest, .home-grid__journal { grid-column: 1; }
+  .home-grid__latest { grid-row: 2; }
+  .home-grid__journal { grid-row: 3; }
+  /* keep the desktop crop so the whole book, hand and stone stay visible */
+  .hero-book__text { width: 76%; font-size: 3.7cqw; top: 30%; }
+  .hero-book__text hr { width: 30cqw; }
 }
