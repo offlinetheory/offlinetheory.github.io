@@ -132,6 +132,9 @@ import delpb1536 from '../assets/images/cover-deloitte-payroll-breach-1536.webp'
 import konami480 from '../assets/images/cover-konami-style-breach-480.webp'
 import konami960 from '../assets/images/cover-konami-style-breach-960.webp'
 import konami1536 from '../assets/images/cover-konami-style-breach-1536.webp'
+import questb480 from '../assets/images/cover-quest-diagnostics-breach-480.webp'
+import questb960 from '../assets/images/cover-quest-diagnostics-breach-960.webp'
+import questb1536 from '../assets/images/cover-quest-diagnostics-breach-1536.webp'
 import { SEO_COVERS } from './covers.js'
 
 export const THUMBS = {
@@ -185,4 +188,5 @@ export const THUMBS = {
   huggingFaceMaliciousModels: { src: hfmm960, srcSet: `${hfmm480} 480w, ${hfmm960} 960w, ${hfmm1536} 1536w`, wide: true, width: SEO_COVERS.huggingFaceMaliciousModels.width, height: SEO_COVERS.huggingFaceMaliciousModels.height, alt: SEO_COVERS.huggingFaceMaliciousModels.alt },
   deloittePayrollBreach: { src: delpb960, srcSet: `${delpb480} 480w, ${delpb960} 960w, ${delpb1536} 1536w`, wide: true, width: SEO_COVERS.deloittePayrollBreach.width, height: SEO_COVERS.deloittePayrollBreach.height, alt: SEO_COVERS.deloittePayrollBreach.alt },
   konamiStyleBreach: { src: konami960, srcSet: `${konami480} 480w, ${konami960} 960w, ${konami1536} 1536w`, wide: true, width: SEO_COVERS.konamiStyleBreach.width, height: SEO_COVERS.konamiStyleBreach.height, alt: SEO_COVERS.konamiStyleBreach.alt },
+  questDiagnosticsBreach: { src: questb960, srcSet: `${questb480} 480w, ${questb960} 960w, ${questb1536} 1536w`, wide: true, width: SEO_COVERS.questDiagnosticsBreach.width, height: SEO_COVERS.questDiagnosticsBreach.height, alt: SEO_COVERS.questDiagnosticsBreach.alt },
 }

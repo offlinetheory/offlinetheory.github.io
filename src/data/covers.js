@@ -297,6 +297,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of Konami\u2019s headquarters tower at Tokyo Midtown East, cut out cleanly on a white background, with KONAMI in huge serif type across the bottom touching the faded base of the building and the line \'KONAMI STYLE \u00b7 UP TO 2.24M ACCOUNTS \u00b7 2003\u20132026 \u00b7 DEC 2026.\'',
   },
+  questDiagnosticsBreach: {
+    filePrefix: 'cover-quest-diagnostics-breach-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of a Quest Diagnostics Patient Service Center facade in Manteca, California, with its dimensional Quest Diagnostics sign above a dark awning, cut out against pure white, with QUEST in huge serif type across the bottom touching the faded glass storefront and the line \'Quanum LSM breach · 2.45 million patients · Dec 18, 2026.\'',
+  },
 }
 
 export function getSeoCover(thumbKey) {
