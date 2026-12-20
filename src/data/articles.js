@@ -4903,7 +4903,7 @@ export const ARTICLES = [
     ],
     "author": "Jamiah McQuiller",
     "date": "2026-12-20",
-    "readTime": "4 min read",
+    "readTime": 4,
     "dek": "Konami Digital Entertainment took its official Japan online store offline after unauthorized access exposed up to 2.24 million customer registrations, 6 million shipping records and digital game codes spanning 23 years.",
     "tags": [
       "konami",
