@@ -4824,6 +4824,203 @@ export const ARTICLES = [
     ],
   },
 
+  {
+    "slug": "konami-style-data-breach-december-2026",
+    "title": "Konami Confirms Online Store Breach Affecting Up to 2.24 Million Accounts Dating Back to 2003",
+    "seoTitle": "Konami Style Data Breach: Up to 2.24 Million Accounts and 6 Million Shipping Records Exposed (December 2026)",
+    "section": "news",
+    "category": "News",
+    "placeholder": false,
+    "thumb": "konamiStyleBreach",
+    "caption": "Photo: “Headquarters of KONAMI CORPORATION.JPG” by Tokumeigakarinoaoshima, CC0 1.0 Public Domain, via Wikimedia Commons (cut out, converted to black and white). Konami’s Tokyo Midtown East tower. The breach affected the Konami Style online storefront in Japan / OFFLINE THEORY",
+    "incident": {
+      "eyebrow": "The incident",
+      "status": "Service suspended; notifying affected customers",
+      "title": "Konami Digital Entertainment (Konami Style)",
+      "subtitle": "Unauthorized access to Konami’s official Japan online store, potentially exposing 23 years of customer registration and shipping records",
+      "facts": [
+        {
+          "label": "Records affected",
+          "value": "Up to ~2.24 million customer registration records and up to ~6 million cumulative shipping transaction records (Konami notes the two sets may overlap)"
+        },
+        {
+          "label": "Date range",
+          "value": "July 24, 2003 through Dec. 16, 2026 (23 years of storefront data)"
+        },
+        {
+          "label": "When it happened",
+          "value": "Unauthorized access occurred Wednesday, Dec. 16, 2026 (Japan time). Konami immediately blocked external access, suspended Konami Style and began emergency maintenance"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Konami published its official notice Thursday, Dec. 17 at 5:30 a.m. Eastern (7:30 p.m. JST) and reported the breach to Japan’s Personal Information Protection Commission; BleepingComputer reported the disclosure globally Saturday, Dec. 19 at 10:17 a.m. Eastern"
+        },
+        {
+          "label": "Data exposed",
+          "value": "Names, dates of birth, phone numbers, physical addresses, email addresses, purchase histories (product ID, amount, date), login IDs, shipping contact records and some already-sold digital game and DLC codes"
+        },
+        {
+          "label": "Not exposed",
+          "value": "Passwords and credit card information were not leaked, according to Konami"
+        },
+        {
+          "label": "Who did it",
+          "value": "Not publicly known. Konami has not named an attacker or attack vector, and no ransomware or extortion group has claimed responsibility"
+        }
+      ],
+      "servicesLabel": "What to do",
+      "services": [
+        "Ignore unsolicited emails, texts or calls claiming to be from Konami",
+        "Do not click links or share personal details in messages about the breach",
+        "Wait for Konami’s individual email notice confirming whether your account was impacted",
+        "Enable multi-factor authentication on accounts sharing your Konami email or login ID",
+        "Check any unredeemed PC or DLC digital codes bought through Konami Style"
+      ],
+      "note": "Based on Konami Digital Entertainment’s Dec. 17 official notice and reporting by BleepingComputer on Dec. 19. Times are converted to Eastern."
+    },
+    "timelineLabel": "Timeline (Eastern time)",
+    "timeline": [
+      {
+        "date": "July 24, 2003",
+        "title": "Earliest exposed records",
+        "text": "The potentially compromised Konami Style customer registration and shipping records stretch back more than 23 years to this date."
+      },
+      {
+        "date": "Dec. 16 (JST)",
+        "title": "Unauthorized access detected",
+        "text": "Third-party unauthorized access hits the Konami Style online storefront. Konami blocks external access, takes the store offline and starts emergency maintenance."
+      },
+      {
+        "date": "Dec. 17, 5:30 a.m.",
+        "title": "Konami discloses breach",
+        "text": "Konami Digital Entertainment publishes its formal notice (7:30 p.m. JST) warning that up to 2.24 million registration records, 6 million shipping records and some digital game codes may have been exposed, and notifies Japan’s Personal Information Protection Commission."
+      },
+      {
+        "date": "Dec. 19, 10:17 a.m.",
+        "title": "Global reporting",
+        "text": "BleepingComputer reports the disclosure internationally, noting it is the third major Japanese gaming breach disclosed in three months following Capcom and SEGA."
+      }
+    ],
+    "author": "Jamiah McQuiller",
+    "date": "2026-12-20",
+    "readTime": "4 min read",
+    "dek": "Konami Digital Entertainment took its official Japan online store offline after unauthorized access exposed up to 2.24 million customer registrations, 6 million shipping records and digital game codes spanning 23 years.",
+    "tags": [
+      "konami",
+      "gaming",
+      "data breach",
+      "ecommerce",
+      "japan",
+      "customer data",
+      "phishing",
+      "incident"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": [
+          "Japanese gaming giant Konami Digital Entertainment has confirmed a data breach at its official online store, Konami Style, that may have exposed more than 23 years of customer records, according to an ",
+          {
+            "href": "https://www.konami.com/games/corporate/ja/news/notice/20261217/",
+            "text": "official company notice"
+          },
+          " and ",
+          {
+            "href": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+            "text": "reporting by BleepingComputer"
+          },
+          " on Saturday, Dec. 19."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "Konami says the intrusion could affect up to approximately 2.24 million customer registration records and up to approximately 6 million shipping transaction records dating from July 24, 2003, through Dec. 16, 2026. The company also warned that attackers may have accessed digital game codes for PC titles and downloadable content, including codes that had already been sold."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "The breach is notable not only for its size but for its span: retaining over two decades of customer profiles and shipping logs on an active storefront turned a single December intrusion into a 23-year exposure."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What happened"
+      },
+      {
+        "type": "p",
+        "text": [
+          "In its statement published at 5:30 a.m. Eastern (7:30 p.m. Japan Standard Time) on Thursday, Dec. 17, Konami said unauthorized third-party access hit Konami Style on Wednesday, Dec. 16 (Japan time). Upon detecting the intrusion, the company blocked external access, suspended the storefront, initiated emergency maintenance and began investigating the cause and scope."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "Konami also reported the incident to Japan’s Personal Information Protection Commission on Dec. 17 and said it plans to notify affected customers individually by email once its investigation confirms which accounts were impacted."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What data was exposed — and what was not"
+      },
+      {
+        "type": "p",
+        "text": [
+          "Konami Style is the company’s official storefront in Japan, shipping to domestic Japanese addresses for fans of franchises such as Metal Gear Solid, Silent Hill, Castlevania, eFootball, Bomberman and the Yu-Gi-Oh! trading card game. According to Konami’s disclosure, two overlapping sets of customer records may have been leaked:"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Customer registration records (up to ~2.24 million): names, dates of birth, telephone numbers, physical addresses, email addresses, purchase histories (product ID, amount and date) and login IDs.",
+          "Shipping transaction records (up to ~6 million cumulative entries): names, telephone numbers and physical addresses tied to delivery slips and shipments. Konami noted that individuals in the shipping records may overlap with the 2.24 million registration records.",
+          "Non-personal store data: some digital codes for PC games and downloadable content (DLC), including codes already sold to customers."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "Konami confirmed two important limits: passwords were not included in the potentially exposed registration data, and no credit card information was leaked."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What is still unknown"
+      },
+      {
+        "type": "p",
+        "text": [
+          "Konami has not disclosed how attackers broke into Konami Style, whether a software vulnerability or stolen credentials were involved, or the exact number of unique people affected after deduplicating registration and shipping records. No ransomware or extortion group has publicly claimed the attack as of Dec. 20."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "As BleepingComputer noted, the disclosure is the third major breach reported by a Japanese gaming publisher in three months: Capcom disclosed a CAPCOM ID breach affecting 11.7 million accounts in October, and SEGA confirmed in November that a third-party newsletter provider breach exposed 2.2 million subscriber email addresses."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What affected customers should do"
+      },
+      {
+        "type": "p",
+        "text": [
+          "Even without passwords or payment cards, a dataset combining full names, birth dates, email addresses, phone numbers, home addresses and exact purchase histories is tailor-made for targeted phishing and social engineering. Anyone who ordered from Konami Style between 2003 and December 2026 should take a few practical precautions:"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Treat unexpected Konami outreach with skepticism. Konami specifically warned customers to watch for suspicious emails, SMS messages or phone calls impersonating the company or Konami Style, and not to click links, reply or share personal information.",
+          "Wait for official confirmation. Konami said it will email affected customers individually once it determines the exact scope, and directed inquiries to its official customer support portal.",
+          "Protect accounts sharing the same email or login ID. Even though Konami says passwords were not exposed, enabling multi-factor authentication and using a unique password on every gaming and email account cuts off credential-stuffing and account-recovery attacks.",
+          "Check digital game and DLC codes. If you bought PC or DLC codes through Konami Style and have not redeemed them yet, verify their status once the storefront and support channels provide guidance."
+        ]
+      }
+    ]
+  },
 ]
 
 export const PRODUCTS = [

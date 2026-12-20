@@ -283,6 +283,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of a Woolworths supermarket in Queanbeyan, Australia, its tiled facade and Woolworths sign set against a white sky, with WOOLWORTHS in huge serif type across the bottom and the line \'Customer database, 14 million records, Dec 4, 2026.\'',
   },
+  konamiStyleBreach: {
+    filePrefix: 'cover-konami-style-breach-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of Konami\u2019s headquarters tower at Tokyo Midtown East, cut out cleanly on a white background, with KONAMI in huge serif type across the bottom touching the faded base of the building and the line \'KONAMI STYLE \u00b7 UP TO 2.24M ACCOUNTS \u00b7 2003\u20132026 \u00b7 DEC 2026.\'',
+  },
 }
 
 export function getSeoCover(thumbKey) {
