@@ -21,7 +21,7 @@ Each breach article separates what a company has confirmed from what is only cla
 - [When County Government Goes Dark](https://offlinetheory.org/article/genesee-county-2019-ransomware-attack-analysis/): The 2019 Genesee County ransomware attack, from public records
 - [Two Ransomware Attacks in a Year: What McLaren's Breaches Mean for Flint](https://offlinetheory.org/article/mclaren-ransomware-attacks-flint-analysis/): McLaren Health Care's ransomware incidents and the Flint impact
 - [LG Energy Solution Shuts Down Its Systems Worldwide After a Cyberattack](https://offlinetheory.org/article/lg-energy-solution-cyberattack-december-2026/): Includes the company's Michigan sites in Holland, Lansing and Troy
-- [Cyberattacks Disrupted Unemployment Systems in at Least 17 States. A Separate Vendor Outage Left Michigan's SIGMA Offline.](https://offlinetheory.org/article/state-unemployment-cgi-payment-outage-december-2026/): State unemployment systems and the Michigan SIGMA outage
+- [Michigan SIGMA Outage: The State Says Its Payment System Is Back Online After a CGI Shutdown. Cyberattacks Hit Unemployment Systems in at Least 17 States.](https://offlinetheory.org/article/state-unemployment-cgi-payment-outage-december-2026/): State unemployment systems and the Michigan SIGMA outage
 
 ## Guides for readers
 
