@@ -1,7 +1,7 @@
-import plug300 from '../assets/images/object-plug-300.webp'
-import wordmark960 from '../assets/images/object-wordmark-960.webp'
-import wordmark1440 from '../assets/images/object-wordmark-1440.webp'
-import wordmark2097 from '../assets/images/object-wordmark-2097.webp'
+import plug300 from '../assets/images/object-plug-300.png'
+import wordmark960 from '../assets/images/object-wordmark-960.png'
+import wordmark1440 from '../assets/images/object-wordmark-1440.png'
+import wordmark2097 from '../assets/images/object-wordmark-2097.png'
 import './ObjectHero.css'
 
 const wordmarkSrcSet = `${wordmark960} 960w, ${wordmark1440} 1440w, ${wordmark2097} 2097w`
@@ -36,6 +36,7 @@ export default function ObjectHero() {
           height="1190"
           alt=""
           fetchpriority="high"
+          loading="eager"
           decoding="async"
         />
         <span className="object-hero__drip" />
@@ -45,18 +46,19 @@ export default function ObjectHero() {
         <img
           src={wordmark1440}
           srcSet={wordmarkSrcSet}
-          sizes="(max-width: 700px) 94vw, min(95vw, 1600px)"
+          sizes="(max-width: 700px) 94vw, 95vw"
           width="2097"
           height="276"
           alt="OFFLINE THEORY"
           fetchpriority="high"
+          loading="eager"
           decoding="async"
         />
         <span className="object-hero__sheen" aria-hidden="true">
           <img
             src={wordmark1440}
             srcSet={wordmarkSrcSet}
-            sizes="(max-width: 700px) 94vw, min(95vw, 1600px)"
+            sizes="(max-width: 700px) 94vw, 95vw"
             width="2097"
             height="276"
             alt=""
