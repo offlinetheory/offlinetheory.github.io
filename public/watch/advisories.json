@@ -1,16 +1,16 @@
 {
   "feed": "offline-theory-watch",
   "version": "1.0.0",
-  "generatedAt": "2026-12-20T23:35:36.533Z",
+  "generatedAt": "2026-12-21T05:40:10.938Z",
   "catalogVersion": "2026.12.18",
   "catalogDateReleased": "2026-12-18T19:46:51.5617Z",
   "source": "CISA Known Exploited Vulnerabilities (KEV) catalog, plus curated vendor advisories for critical or exploited vulnerabilities not yet in KEV. CVSS scores and affected versions come from NVD where available; entries without a CVSS score were not yet enriched and are marked as not available, never estimated. Curated entries carry the vendor advisory as their source.",
   "counts": {
     "total": 1861,
-    "withCvss": 1046,
+    "withCvss": 1076,
     "knownRansomware": 366,
     "curated": 0,
-    "dueSoon": 14
+    "dueSoon": 11
   },
   "advisories": [
     {
@@ -43640,8 +43640,17 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2020-9934",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 5.5,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "iOS unspecified",
+        "macOS unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -43670,8 +43679,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-26258",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -43700,8 +43717,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-27593",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.1,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Photo Station unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -43731,8 +43756,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-3075",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.6,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Chrome unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -43763,8 +43796,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2020-28949",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -43796,8 +43837,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2020-36193",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -43831,8 +43880,17 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-31010",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "macOS unspecified",
+        "watchOS unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -43861,8 +43919,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-38406",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "DOPSoft 2 unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -43891,8 +43957,17 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-39226",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.3,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "grafana >= 8.0.0, < 8.1.6",
+        "grafana < 7.5.11"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -43921,8 +43996,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-2294",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Chrome unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -43951,8 +44034,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-22963",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Spring Cloud Function Spring  Cloud Function versions 3.1.6, 3.2.2 and all old and unsupported versions"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -43981,8 +44072,18 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-24112",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Apache APISIX Apache APISIX 2.12",
+        "Apache APISIX Apache APISIX 2.10",
+        "Apache APISIX 1.3"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44011,8 +44112,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-24706",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Apache CouchDB Apache CouchDB"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44042,8 +44151,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-26352",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44072,8 +44189,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-0028",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.6,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "PAN-OS 8.1",
+        "PAN-OS 9.0",
+        "PAN-OS 9.1",
+        "PAN-OS 10.0",
+        "PAN-OS 10.1",
+        "PAN-OS 10.2",
+        "pan-os 8.1.0",
+        "pan-os 9.0.0",
+        "pan-os 9.1.0",
+        "pan-os 10.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44100,8 +44234,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2017-15944",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44130,8 +44272,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-21971",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "Windows 10 Version 1809 10.0.17763.0",
+        "Windows 10 Version 1809 10.0.0",
+        "Windows Server 2019 10.0.17763.0",
+        "Windows Server 2019 (Server Core installation) 10.0.17763.0",
+        "Windows 10 Version 1909 10.0.0",
+        "Windows 10 Version 21H1 10.0.0",
+        "Windows Server 2022 10.0.20348.0",
+        "Windows 10 Version 20H2 10.0.0",
+        "Windows Server version 20H2 10.0.0",
+        "Windows 11 version 21H2 10.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44160,8 +44319,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-22536",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 10,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "SAP NetWeaver and ABAP Platform KERNEL 7.22",
+        "SAP NetWeaver and ABAP Platform 8.04",
+        "SAP NetWeaver and ABAP Platform 7.49",
+        "SAP NetWeaver and ABAP Platform 7.53",
+        "SAP NetWeaver and ABAP Platform 7.77",
+        "SAP NetWeaver and ABAP Platform 7.81",
+        "SAP NetWeaver and ABAP Platform 7.85",
+        "SAP NetWeaver and ABAP Platform 7.86",
+        "SAP NetWeaver and ABAP Platform 7.87",
+        "SAP NetWeaver and ABAP Platform KRNL64UC 8.04"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44190,8 +44366,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-26923",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "Windows 10 Version 1809 10.0.17763.0",
+        "Windows 10 Version 1809 10.0.0",
+        "Windows Server 2019 10.0.17763.0",
+        "Windows Server 2019 (Server Core installation) 10.0.17763.0",
+        "Windows 10 Version 1909 10.0.0",
+        "Windows 10 Version 21H1 10.0.0",
+        "Windows Server 2022 10.0.20348.0",
+        "Windows 10 Version 20H2 10.0.0",
+        "Windows Server version 20H2 10.0.0",
+        "Windows 11 version 21H2 10.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44220,8 +44413,18 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-2856",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 6.5,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Chrome unspecified",
+        "chrome 0",
+        "fedora 37"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44252,8 +44455,18 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-32893",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Safari unspecified",
+        "iOS and iPadOS unspecified",
+        "macOS unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44284,8 +44497,17 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-32894",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "iOS and iPadOS unspecified",
+        "macOS unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44314,8 +44536,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-27925",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.2,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44344,8 +44574,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-37042",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44375,8 +44613,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-30333",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44403,8 +44649,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-34713",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "Windows 10 Version 1809 10.0.17763.0",
+        "Windows 10 Version 1809 10.0.0",
+        "Windows Server 2019 10.0.17763.0",
+        "Windows Server 2019 (Server Core installation) 10.0.17763.0",
+        "Windows 10 Version 21H1 10.0.0",
+        "Windows Server 2022 10.0.20348.0",
+        "Windows 10 Version 20H2 10.0.0",
+        "Windows Server version 20H2 10.0.0",
+        "Windows 11 version 21H2 10.0.0",
+        "Windows 10 Version 21H2 10.0.19043.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44433,8 +44696,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-27924",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44463,8 +44734,18 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-26138",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Questions For Confluence 2.7.34",
+        "Questions For Confluence 2.7.35",
+        "Questions For Confluence 3.0.2"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44493,8 +44774,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-22047",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "Windows 10 Version 1809 10.0.17763.0",
+        "Windows 10 Version 1809 10.0.0",
+        "Windows Server 2019 10.0.17763.0",
+        "Windows Server 2019 (Server Core installation) 10.0.17763.0",
+        "Windows 10 Version 21H1 10.0.0",
+        "Windows Server 2022 10.0.20348.0",
+        "Windows 10 Version 20H2 10.0.0",
+        "Windows Server version 20H2 10.0.0",
+        "Windows 11 version 21H2 10.0.0",
+        "Windows 10 Version 21H2 10.0.19043.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -44522,8 +44820,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-26925",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 5.9,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Windows 10 Version 1809 10.0.17763.0",
+        "Windows 10 Version 1809 10.0.0",
+        "Windows Server 2019 10.0.17763.0",
+        "Windows Server 2019 (Server Core installation) 10.0.17763.0",
+        "Windows 10 Version 1909 10.0.0",
+        "Windows 10 Version 21H1 10.0.0",
+        "Windows Server 2022 10.0.20348.0",
+        "Windows 10 Version 20H2 10.0.0",
+        "Windows Server version 20H2 10.0.0",
+        "Windows 11 version 21H2 10.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
