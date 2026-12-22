@@ -36,3 +36,6 @@
    matches the form's own scheme, so the backdrop stays transparent and the
    page background shows through. */
 .newsletter__embed iframe { color-scheme: light; }
+
+.newsletter{background:#fff;color:#000}
+@media(max-width:640px){.newsletter__embed{max-width:100%}.newsletter__title{line-height:1.35}}

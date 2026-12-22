@@ -10,3 +10,13 @@
 .search-dialog__results .meta{color:#bbb}.search-dialog__title{font:700 18px/1.15 var(--font-sans)}
 .search-dialog__results a:hover .search-dialog__title{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.search-dialog{width:100vw}.search-dialog__inner{padding:20px}.search-dialog__form{flex-direction:column}}
+
+@media(max-width:640px){
+ .search-dialog{left:0;right:0;width:100dvw;max-width:none;margin:0}
+ .search-dialog__inner{padding:18px}
+ .search-dialog__form{flex-direction:row}
+ .search-dialog__form input{height:52px;font-size:18px}
+ .search-dialog__form .btn{height:52px;padding:0 16px;flex:none}
+ .search-dialog__results a{grid-template-columns:34px 1fr auto;gap:4px 10px}
+ .search-dialog__title{font-size:16px;overflow-wrap:anywhere}
+}
