@@ -12,7 +12,7 @@
 @media(max-width:700px){
  .home-poster{height:calc(100dvh - 58px);min-height:0}
  .home-poster__title{top:5%;font-size:18.6vw;line-height:.8}
- .home-poster__chair{height:54dvh;max-width:94vw}
+ .home-poster__chair{height:54dvh;max-width:95vw}
  .home-poster__dispatch{left:18px;bottom:78px;max-width:68vw;background:rgba(255,255,255,.9);padding:7px 9px}
  .home-poster__explore{left:auto;right:18px;bottom:18px;padding:16px 20px;text-align:center}
 }
@@ -26,4 +26,11 @@
  .home-poster__dispatch{left:16px;bottom:16px;max-width:44vw;background:none;padding:0;font-size:9px;color:#000;text-shadow:0 1px 7px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.95)}
  .home-poster__explore{text-decoration:none;right:16px;bottom:16px;padding:11px 14px;font-size:9px;background:#fff;color:#000;border:1px solid #000}
  .home-poster__explore:hover{background:#000;color:#fff}
+}
+
+/* Mobile Home scale: full wordmark, smaller chair, slight overlap */
+@media(max-width:700px){
+ .home-poster__title{top:calc(100% - 106vw);font-size:21vw;line-height:.8}
+ .home-poster__chair{left:50%;width:95vw;height:auto;max-width:none}
+ .home-poster__dispatch{max-width:46vw}
 }
