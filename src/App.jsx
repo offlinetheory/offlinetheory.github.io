@@ -25,8 +25,11 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  const isThreatMap = pathname.replace(/\/+$/, '') === '/threat-map'
+
   return (
-    <>
+    <div className={isThreatMap ? 'app-shell app-shell--threat-map' : 'app-shell'}>
       <a href="#main" className="skip-link">Skip to content</a>
       <ScrollToTop />
       <Header />
@@ -59,6 +62,6 @@ export default function App() {
         </Routes>
       </main>
       <div className="page"><Footer /></div>
-    </>
+    </div>
   )
 }

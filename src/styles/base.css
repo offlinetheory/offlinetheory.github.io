@@ -72,6 +72,47 @@ h2.label, h3.label {
 .btn--ghost { background: transparent; color: var(--ink); }
 .btn--ghost:hover { background: var(--ink); color: var(--bg); }
 
+/* Threat Map route only: the whole page sits on black with white links,
+   matching the map itself. App.jsx adds this class only on /threat-map;
+   every other route keeps the device light/dark theme untouched. The
+   token overrides cascade into the header, nav, search dialog, the
+   below-map InfoBar/Newsletter/credit block, and the site footer. */
+.app-shell--threat-map {
+  --bg: #000000;
+  --ink: #FFFFFF;
+  --gray: #D8D8D8;
+  --gray-light: #8A8A8A;
+  --beige: #111111;
+  --beige-dark: #444444;
+  --rule: #FFFFFF;
+  --ink-soft: #EEEEEE;
+  --shadow: rgba(0, 0, 0, .5);
+  --backdrop: rgba(0, 0, 0, .6);
+  --btn-hover: #D8D8D8;
+  background: #000000;
+  color: #FFFFFF;
+  min-height: 100svh;
+  color-scheme: dark;
+}
+.app-shell--threat-map .site-header,
+.app-shell--threat-map .site-footer {
+  background: #000000;
+  color: #FFFFFF;
+}
+.app-shell--threat-map a { color: #FFFFFF; }
+.app-shell--threat-map .site-nav a:hover,
+.app-shell--threat-map .icon-btn:hover,
+.app-shell--threat-map .site-footer a:hover { color: #D8D8D8; }
+.app-shell--threat-map .site-nav a.is-active { border-bottom-color: #FFFFFF; }
+.app-shell--threat-map .icon-btn { color: #FFFFFF; }
+/* The wordmark is black line art in an <img>; invert it to white here
+   (the dark-device rule in Logo.css already does this, this covers
+   light devices on this route). */
+.app-shell--threat-map .logo img { filter: invert(1); }
+.app-shell--threat-map .site-footer { border-top-color: #FFFFFF; color: #FFFFFF; }
+.app-shell--threat-map .site-footer .site-footer__home,
+.app-shell--threat-map .site-footer .site-footer__home:hover { color: #FFFFFF; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
