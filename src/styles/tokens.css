@@ -1,17 +1,21 @@
+/* Pure white site background in light mode (Miah, Dec 22, 2026).
+   Dark device mode below is unchanged; the Threat Map route keeps
+   its black page with white links via .app-shell--threat-map in
+   base.css, which overrides these tokens on that route only. */
 :root {
-  --bg: #F7F5F0;
-  --ink: #080808;
+  --bg: #FFFFFF;
+  --ink: #000000;
   --gray: #6E6B66;
   --gray-light: #A9A59E;
-  --beige: #E6DFD3;
-  --beige-dark: #CFC6B7;
-  --rule: #080808;
+  --beige: #FFFFFF;
+  --beige-dark: #E5E5E5;
+  --rule: #000000;
 
   /* Body/dek text that is a touch softer than full ink. */
   --ink-soft: #2d2b28;
   /* Shadows and scrims. */
-  --shadow: rgba(8, 8, 8, .12);
-  --backdrop: rgba(8, 8, 8, .35);
+  --shadow: rgba(0, 0, 0, .12);
+  --backdrop: rgba(0, 0, 0, .35);
   --btn-hover: #2a2a2a;
 
   /* Incident status pills. */
@@ -92,13 +96,13 @@
    dark mode so a future restore renders exactly as designed. */
 @media (prefers-color-scheme: dark) {
   :root .mag {
-    --bg: #F7F5F0;
-    --ink: #080808;
+    --bg: #FFFFFF;
+    --ink: #000000;
     --gray: #6E6B66;
     --gray-light: #A9A59E;
-    --beige: #E6DFD3;
-    --beige-dark: #CFC6B7;
-    --rule: #080808;
+    --beige: #FFFFFF;
+    --beige-dark: #E5E5E5;
+    --rule: #000000;
   }
 }
 
