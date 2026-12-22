@@ -1,124 +1,124 @@
-import { useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import { getSection } from '../data/sections.js'
 import { SECTION_PAGE_SIZE, sectionPageCount, sectionPagePath } from '../data/pagination.js'
 import { articlesInSection, formatDate } from '../data/articles.js'
 import { THUMBS } from '../data/images.js'
-import { NAV } from '../data/nav.js'
 import { Link } from '../components/SlashLink.jsx'
-import PageHeader from '../components/PageHeader.jsx'
-import ArticleRow from '../components/ArticleRow.jsx'
-import Newsletter from '../components/Newsletter.jsx'
 import { useMeta, siteOrigin } from '../hooks/useMeta.js'
 import NotFound from './NotFound.jsx'
 import { collectionJsonLd, pageTitle } from '../data/seo.js'
 import './SectionPage.css'
 
-const TOOLKIT = [
-  { name: 'KeePassXC', use: 'Password manager', license: 'GPL-3.0', verdict: 'Recommended' },
-  { name: 'age', use: 'File encryption', license: 'BSD-3', verdict: 'Recommended' },
-  { name: 'Wireshark', use: 'Network analysis', license: 'GPL-2.0', verdict: 'Recommended' },
-  { name: 'restic', use: 'Encrypted backups', license: 'BSD-2', verdict: 'Recommended' },
-  { name: 'Nmap', use: 'Network discovery', license: 'NPSL', verdict: 'For your own networks' },
-]
+const subject = (a) => {
+  const stop = new Set(['confirms','says','finds','used','shuts','failed','the','a','an','more','than'])
+  const words = a.title.replace(/[:’']/g, '').split(/\s+/)
+  const picked = []
+  for (const w of words) {
+    if (stop.has(w.toLowerCase())) break
+    picked.push(w)
+    if (picked.length === 2) break
+  }
+  return (picked.join(' ') || words[0]).toUpperCase()
+}
+const cover = (a, cls, sizes) => {
+  const t = a.thumb && THUMBS[a.thumb]
+  return t ? <img className={cls} src={t.src} srcSet={t.srcSet} sizes={sizes} alt={t.alt || ''} loading="lazy" decoding="async" /> : null
+}
 
-const NEWS_INITIAL = 7
-const NEWS_STEP = 8
-
-/** News only: LCLA-style index. Huge NEWS with real count, cover left that
- * swaps on row hover/focus, hairline table, show more, centered signoff,
- * numbered index of the live nine-tab menu. Header/footer unchanged. */
-function NewsLcla({ items, section, current }) {
-  const [visible, setVisible] = useState(() =>
-    Math.min(items.length, Math.max(NEWS_INITIAL, current * SECTION_PAGE_SIZE)))
-  const [selected, setSelected] = useState(0)
-  const story = items[selected]
-  const expanded = visible >= items.length
+function NewsPage({ items }) {
+  const [active, setActive] = useState(0)
+  const shown = items.slice(0, 10)
+  const story = shown[active]; const next = shown[(active + 1) % shown.length]
   return (
-    <>
-      <section className="news-top">
-        <div className="news-micro" aria-hidden="true">
-          <span>News</span><span>Independent cybersecurity journal</span>
-          <span>Offline Theory</span><span>Flint, Michigan</span><span>Menu</span>
-        </div>
-        <h1>News<sup>{String(items.length).padStart(3, '0')}</sup></h1>
-        <p className="news-lede">Breaches, attacks, outages, and what is actually confirmed.</p>
-      </section>
-      <div className="news-layout">
-        <figure className="news-figure">
-          <div className="news-frame">
-            {items.map((a, i) => {
-              const t = a.thumb && THUMBS[a.thumb]
-              return t ? (
-                <img key={a.slug} src={t.src} srcSet={t.srcSet} sizes="(max-width: 980px) 100vw, 50vw"
-                  alt={t.alt || ''} loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
-                  className={i === selected ? 'on' : ''} />
-              ) : (
-                <span key={a.slug} className={`news-cover-fallback${i === selected ? ' on' : ''}`}>{a.title}</span>
-              )
-            })}
-          </div>
-          <figcaption>
-            <span>{String(selected + 1).padStart(3, '0')} / {section.name}</span>
-            <span>{formatDate(story.date)}</span>
-          </figcaption>
-          <p className="news-dek">{story.dek}</p>
-        </figure>
-        <div>
-          <div className="news-table" role="table" aria-label="News stories">
-            <div className="news-head" role="row">
-              <span>No</span><span>Article</span><span className="h-section">Section</span>
-              <span className="h-year">Year</span>
-            </div>
-            {items.slice(0, visible).map((a, i) => (
-              <Link key={a.slug} to={`/article/${a.slug}`}
-                className={`news-row${i === selected ? ' selected' : ''}`}
-                onMouseEnter={() => setSelected(i)} onFocus={() => setSelected(i)}>
-                <span className="no">{String(i + 1).padStart(3, '0')}</span>
-                <span className="title">{a.title}<small>{formatDate(a.date)}</small></span>
-                <span className="section">{a.category || section.name}</span>
-                <span className="year">{a.date.slice(0, 4)}</span>
-              </Link>
-            ))}
-          </div>
-          {items.length > NEWS_INITIAL && (
-            <button className="news-more" type="button" aria-expanded={expanded}
-              onClick={() => setVisible(expanded ? NEWS_INITIAL : Math.min(items.length, visible + NEWS_STEP))}>
-              {expanded ? 'Show less news −' : 'Show more news +'}
-            </button>
-          )}
-        </div>
-      </div>
-      <div className="news-signoff">
-        <p>Offline Theory<br />Flint, Michigan<br />
-          <a href="mailto:hello@offlinetheory.org">hello@offlinetheory.org</a></p>
-      </div>
-      <nav className="news-index" aria-label="Numbered index">
-        {NAV.map((n, i) => (
-          <Link key={n.to} to={n.to} className={n.to === '/news' ? 'active' : undefined}
-            aria-current={n.to === '/news' ? 'page' : undefined}>
-            <b>{String(i + 1).padStart(2, '0')}</b>{n.label}
-          </Link>
+    <section className="news-stack" aria-label="News">
+      <h1 className="sr-only">News</h1>
+      <div className="news-stack__cover news-stack__cover--left">{cover(story, '', '30vw')}</div>
+      <div className="news-stack__cover news-stack__cover--right">{cover(next, '', '30vw')}</div>
+      <ol>
+        {shown.map((a, i) => (
+          <li key={a.slug} className={i === 5 ? 'is-band' : ''} style={{ '--shift': `${[0,4,1,6,2,0,5,1,4,2][i]}vw` }}>
+            <Link to={`/article/${a.slug}`} className={i === active ? 'is-active' : ''}
+              onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+              <small>{String(i + 1).padStart(2, '0')} / {formatDate(a.date)}</small>
+              <span>{subject(a)}</span>
+            </Link>
+          </li>
         ))}
-      </nav>
-    </>
+      </ol>
+      <p className="news-stack__caption"><strong>{story.title}</strong><span>{story.dek}</span></p>
+    </section>
+  )
+}
+
+function AnalysisPage({ items }) {
+  const [offset, setOffset] = useState(0)
+  const [hover, setHover] = useState(null)
+  const lastY = useRef(null)
+  const rows = useMemo(() => Array.from({ length: 15 }, (_, i) => items[i % items.length]), [items])
+  const center = ((Math.round(offset) % items.length) + items.length) % items.length
+  const activeIndex = hover ?? center
+  const onMove = (e) => {
+    if (lastY.current !== null) setOffset((v) => v + (e.clientY - lastY.current) / 90)
+    lastY.current = e.clientY
+  }
+  return (
+    <section className="analysis-wheel" aria-label="Analysis"
+      onMouseMove={onMove} onMouseLeave={() => { setHover(null); lastY.current = null }}>
+      <h1 className="sr-only">Analysis</h1>
+      {hover !== null && cover(items[hover], 'analysis-wheel__picture', '40vw')}
+      <ol>
+        {rows.map((a, i) => {
+          const rel = i - 7 - (offset - Math.round(offset))
+          const articleIndex = ((Math.round(offset) + i - 7) % items.length + items.length) % items.length
+          const article = items[articleIndex]
+          return (
+            <li key={i} style={{ transform: `translateX(${Math.abs(rel) * 1.15}vw) rotate(${rel * 7.5}deg)`, opacity: Math.max(.18, 1 - Math.abs(rel) * .11) }}>
+              <Link to={`/article/${article.slug}`} className={articleIndex === activeIndex && Math.abs(rel) < 1.6 ? 'is-active' : ''}
+                onMouseEnter={() => setHover(articleIndex)} onFocus={() => setHover(articleIndex)}>
+                {subject(article)}<sup>{String(articleIndex + 1).padStart(2, '0')}</sup>
+              </Link>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
+}
+
+function ToolsPage({ items }) {
+  const all = items.filter((a) => !/passport/i.test(`${a.slug} ${a.title}`))
+  const [active, setActive] = useState(0)
+  return (
+    <section className="tools-schedule" aria-label="Tools">
+      <h1 className="sr-only">Tools</h1>
+      <div className="tools-schedule__cover">{cover(all[active], '', '34vw')}</div>
+      <ol>
+        {all.map((a, i) => (
+          <li key={a.slug}>
+            <Link to={`/article/${a.slug}`} className={i === active ? 'is-active' : ''}
+              onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+              <span>{String(i + 1).padStart(2, '0')}<small>{formatDate(a.date)}</small></span>
+              <strong>{subject(a)}</strong>
+              <em>{a.title}</em>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }
 
 export default function SectionPage({ slug }) {
   const section = getSection(slug)
   const items = articlesInSection(slug)
-  // /<section>/page/<n>/: pageParam is undefined on the section's own address (page 1).
   const { page: pageParam } = useParams()
   const totalPages = sectionPageCount(items.length)
   const page = pageParam === undefined ? 1 : (/^[1-9]\d*$/.test(pageParam) ? Number(pageParam) : NaN)
   const redirectToFirst = page === 1 && pageParam !== undefined
   const missing = !redirectToFirst && !(page >= 1 && page <= totalPages)
   const current = missing || redirectToFirst ? 1 : page
-  const start = (current - 1) * SECTION_PAGE_SIZE
-  const pageItems = items.slice(start, start + SECTION_PAGE_SIZE)
-  const baseTitle = section.seoTitle || section.title
-  const headTitle = current > 1 ? `${baseTitle} — Page ${current}` : baseTitle
+  const headTitle = current > 1 ? `${section.seoTitle || section.title} — Page ${current}` : (section.seoTitle || section.title)
   const headDesc = section.seoDescription || section.description
   const pageUrl = `${siteOrigin()}${sectionPagePath(section.slug, current)}`
   useMeta({
@@ -126,87 +126,10 @@ export default function SectionPage({ slug }) {
     description: missing ? 'This page is offline.' : headDesc,
     jsonLd: missing ? undefined : collectionJsonLd({ name: pageTitle(headTitle), description: headDesc, url: pageUrl }),
   })
-
-  // /news/page/1/ is the same as /news/: send it to the section's own address.
   if (redirectToFirst) return <Navigate to={`/${slug}/`} replace />
   if (missing) return <NotFound />
-
-  if (slug === 'news') {
-    return (
-      <div className="section-page section-page--news news-lcla">
-        <NewsLcla items={items} section={section} current={current} />
-        <div className="section-page__newsletter"><Newsletter compact /></div>
-      </div>
-    )
-  }
-
-  return (
-    <div className={`section-page section-page--${slug}`}>
-      <PageHeader kicker={`${section.kicker} / ${items.length} stories`} title={section.title} description={section.hideDescription ? undefined : section.description} />
-
-      <div className="section-page__layout">
-        <div className="section-page__list">
-          {pageItems.map((a, i) => <ArticleRow key={a.slug} article={a} index={start + i + 1} headingLevel={2} />)}
-          {totalPages > 1 && (
-            <nav className="section-pager" aria-label={`${section.name} pages`}>
-              {current > 1 ? (
-                <Link className="section-pager__step" to={sectionPagePath(slug, current - 1)} rel="prev">&larr; Previous</Link>
-              ) : (
-                <span className="section-pager__step is-disabled" aria-disabled="true">&larr; Previous</span>
-              )}
-              <ol className="section-pager__pages">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-                  <li key={n}>
-                    {n === current ? (
-                      <span className="section-pager__num is-current" aria-current="page">{n}</span>
-                    ) : (
-                      <Link className="section-pager__num" to={sectionPagePath(slug, n)} aria-label={`Page ${n}`}>{n}</Link>
-                    )}
-                  </li>
-                ))}
-              </ol>
-              <span className="section-pager__count">Page {current} of {totalPages}</span>
-              {current < totalPages ? (
-                <Link className="section-pager__step" to={sectionPagePath(slug, current + 1)} rel="next">Next &rarr;</Link>
-              ) : (
-                <span className="section-pager__step is-disabled" aria-disabled="true">Next &rarr;</span>
-              )}
-            </nav>
-          )}
-        </div>
-
-        {/* Guides has no sidebar module; the empty column keeps the list width the same as the other sections. */}
-        {slug === 'guides' ? <div className="section-page__aside" aria-hidden="true" /> : slug === 'awareness-training' ? <div className="section-page__aside" aria-hidden="true" /> : (
-        <aside className="section-page__aside" aria-label={`${section.name} extras`}>
-          {slug === 'tools' && (
-            <section>
-              <h2 className="label col-label">The working toolkit</h2>
-              <table className="toolkit">
-                <thead><tr><th scope="col">Tool</th><th scope="col">Use</th><th scope="col">License</th></tr></thead>
-                <tbody>
-                  {TOOLKIT.map((t) => (
-                    <tr key={t.name}><th scope="row">{t.name}</th><td>{t.use}</td><td className="mono">{t.license}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="aside-note">Editorial picks. Some links on the site are affiliate links; see our <Link to="/disclosure">disclosure</Link>.</p>
-            </section>
-          )}
-          {(slug === 'news' || slug === 'analysis') && (
-            <section>
-              <h2 className="label col-label">Editor&rsquo;s note</h2>
-              <p className="aside-quote">
-                {slug === 'news'
-                  ? '\u201cWe report what changed, who it affects, and what to do. Nothing more.\u201d'
-                  : '\u201cSlow reading for fast systems. Every essay starts from a question, not a headline.\u201d'}
-              </p>
-            </section>
-          )}
-        </aside>
-        )}
-      </div>
-
-      <div className="section-page__newsletter"><Newsletter compact /></div>
-    </div>
-  )
+  if (slug === 'news') return <NewsPage items={items} />
+  if (slug === 'analysis') return <AnalysisPage items={items} />
+  if (slug === 'tools') return <ToolsPage items={items} />
+  return <NotFound />
 }

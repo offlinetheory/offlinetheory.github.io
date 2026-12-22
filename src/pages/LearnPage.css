@@ -1,0 +1,21 @@
+.learn-page{background:#fff;color:#000;margin:0 calc(var(--margin) * -1);padding:24px var(--margin) 34px;min-height:calc(100svh - 64px)}
+.learn-guides{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;min-height:62svh}
+.learn-intro{max-width:560px;font:500 17px/1.45 var(--font-sans);margin:34px 0 90px 18%}
+.learn-counter{font:700 13px var(--font-sans)}
+.learn-guides h1{font:900 clamp(72px,9vw,164px)/.85 var(--font-display);letter-spacing:-.05em;text-transform:uppercase}
+.learn-guides ol{margin-top:22px;border-top:1px solid #000}
+.learn-guides li a{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:15px 12px;border-bottom:1px solid #000;font-family:var(--font-sans)}
+.learn-guides li a.is-active,.learn-guides li a:hover{background:#000;color:#fff}
+.learn-guides__cover img{width:100%;height:min(58svh,640px);object-fit:contain;background:#fff}
+.learn-guides figcaption{display:flex;align-items:center;gap:18px;padding-top:12px;font:600 12px var(--font-sans);text-transform:uppercase}
+.learn-guides figcaption button{background:none;border:0;border-bottom:2px solid #000;cursor:pointer;font-size:18px}
+.learn-open{margin-left:auto;border-bottom:2px solid #000}
+.learn-training{margin-top:28px}
+.learn-training h2{display:flex;gap:34px;align-items:baseline;font:900 30px var(--font-display);text-transform:uppercase}
+.learn-training h2 span{font:700 12px var(--font-sans);letter-spacing:.18em}
+.learn-training ol{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:14px}
+.learn-training a{display:block;font-family:var(--font-sans)}
+.learn-ep-no{font-weight:700;font-size:12px}
+.learn-training img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff;margin:6px 0 10px}
+.learn-training strong,.learn-training small{display:block}.learn-training small{text-transform:uppercase;margin-top:4px}
+@media(max-width:760px){.learn-page{padding:18px}.learn-guides{grid-template-columns:1fr;gap:24px}.learn-intro{margin:10px 0 42px}.learn-guides__cover img{height:44svh}.learn-training ol{grid-template-columns:1fr 1fr}.learn-guides figcaption{flex-wrap:wrap}}
