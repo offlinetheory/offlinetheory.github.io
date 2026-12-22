@@ -1,21 +1,76 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from '../components/SlashLink.jsx'
-import PageHeader from '../components/PageHeader.jsx'
-import WatchRow from '../components/WatchRow.jsx'
 import Newsletter from '../components/Newsletter.jsx'
 import { useMeta } from '../hooks/useMeta.js'
 import {
+  exploitationLabel,
   filterAdvisories,
+  formatDate,
   formatDateTime,
   isStale,
   isDueSoon,
   daysSince,
+  severityOf,
   useWatchListFeed,
   vendorCounts,
 } from '../data/watch.js'
 import './WatchPage.css'
 
 const PAGE_SIZE = 25
+const SECTIONS = [
+  ['CRITICAL', 'Critical'],
+  ['HIGH', 'High'],
+  ['MEDIUM', 'Medium'],
+  ['LOW', 'Low'],
+  ['Not scored', 'Not scored'],
+]
+
+function stackedDate(iso) {
+  if (!iso || iso.length < 10) return { top: '—', bottom: '' }
+  return { top: `${iso.slice(8, 10)}.${iso.slice(5, 7)}`, bottom: iso.slice(2, 4) }
+}
+
+function periodLabel(iso) {
+  const d = iso ? new Date(iso) : null
+  if (!d || Number.isNaN(d.getTime())) return 'The Watch'
+  return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+}
+
+function FluxumRow({ advisory: a }) {
+  const severity = severityOf(a)
+  const date = stackedDate(a.dateAdded)
+  return (
+    <article className="wf-row" data-severity={severity}>
+      <div className="wf-thumb" aria-hidden="true">
+        <b>{a.cvss ? a.cvss.baseScore.toFixed(1) : '—'}</b>
+        <span>{a.cvss ? `CVSS ${severity}` : 'CVSS not available'}</span>
+      </div>
+      <div className="wf-date">
+        {date.top}
+        <span>{date.bottom}</span>
+        <span className="wf-date__sr">Added {formatDate(a.dateAdded)}</span>
+      </div>
+      <div className="wf-main">
+        <p className="wf-cve">{a.cveId}</p>
+        <h3>
+          <Link to={`/watch/${a.cveId}`}>
+            {a.vulnerabilityName || 'Vulnerability name not provided in the source'}
+          </Link>
+        </h3>
+        <div className="wf-chips">
+          {a.vendor && <span>{a.vendor}</span>}
+          <span>{a.product || 'Product not stated'}</span>
+          {a.knownRansomwareCampaignUse && <span>Known ransomware use</span>}
+          {a.dueDate && <span>Fix due {formatDate(a.dueDate)}</span>}
+        </div>
+      </div>
+      <div className="wf-desc">
+        <p>{a.description || 'Description is in the full feed and loads with this page. Open the advisory for the complete record.'}</p>
+        <p className="wf-source-line">{exploitationLabel(a)}</p>
+      </div>
+    </article>
+  )
+}
 
 export default function WatchPage() {
   const { status, data: feed, full, error, retry, loadFull } = useWatchListFeed()
@@ -32,10 +87,11 @@ export default function WatchPage() {
     description: 'Known exploited vulnerabilities with CVSS scores, fixes and official sources, updated hourly from the CISA KEV catalog.',
   })
 
-  // The page opens on a slim index (everything rows, stats and filters need).
-  // Descriptions live only in the full feed, so it is fetched in the background
-  // as soon as someone clicks into the search box, and searches use it once it arrives.
+  // Fluxum rows carry the description column, which lives only in the full
+  // feed. The slim index paints first, then the full feed loads behind it
+  // and descriptions fill in. Search uses it as soon as it arrives.
   const advisories = useMemo(() => full?.advisories || feed?.advisories || [], [full, feed])
+  useEffect(() => { if (status === 'ready') loadFull() }, [status, loadFull])
   useEffect(() => { if (q.trim() !== '') loadFull() }, [q, loadFull])
   const vendors = useMemo(() => vendorCounts(advisories), [advisories])
   const filtered = useMemo(
@@ -51,6 +107,9 @@ export default function WatchPage() {
 
   const stale = feed ? isStale(feed.generatedAt) : false
   const visible = filtered.slice(0, shown)
+  const grouped = SECTIONS
+    .map(([key, label]) => [key, label, visible.filter((a) => severityOf(a) === key)])
+    .filter(([, , rows]) => rows.length > 0)
   const hasFilters = q.trim() !== '' || vendor !== 'all' || severity !== 'all' || date !== 'all' || ransomwareOnly
 
   const clearFilters = () => {
@@ -58,17 +117,30 @@ export default function WatchPage() {
   }
 
   return (
-    <div className="watch-page">
-      <PageHeader
-        kicker="Intelligence feed"
-        title="The Watch"
-        description="Known exploited vulnerabilities, tracked as they happen. Most entries come from the CISA Known Exploited Vulnerabilities catalog, with CVSS scores from NVD where available. A small number of curated vendor advisories cover critical or exploited vulnerabilities not yet in the catalog. Nothing here is invented."
-      >
+    <div className="watch-page wf">
+      <div className="wf-top">
+        <p className="wf-logo">
+          Offline Theory
+          <span>The Watch</span>
+        </p>
         <p className="watch-page__links">
           <Link className="btn btn--ghost" to="/watch/daily-signal">Read The Daily Signal</Link>
           <a className="btn btn--ghost" href={`${import.meta.env.BASE_URL}watch/advisories.json`} target="_blank" rel="noreferrer">JSON feed</a>
         </p>
-      </PageHeader>
+      </div>
+
+      <div className="wf-period">
+        <p className="wf-period__left">
+          Advisories tracked
+          <small>
+            Known exploited vulnerabilities, tracked as they happen. Most entries come from the
+            CISA Known Exploited Vulnerabilities catalog, with CVSS scores from NVD where
+            available. A small number of curated vendor advisories cover critical or exploited
+            vulnerabilities not yet in the catalog. Nothing here is invented.
+          </small>
+        </p>
+        <h1>{feed ? periodLabel(feed.generatedAt) : 'The Watch'}</h1>
+      </div>
 
       {status === 'loading' && (
         <div className="watch-state" role="status" aria-live="polite">
@@ -100,16 +172,16 @@ export default function WatchPage() {
             </div>
           )}
 
-          <dl className="watch-stats">
-            <div><dt className="label">Tracked advisories</dt><dd>{stats.total}</dd></div>
-            <div><dt className="label">Added in the last 7 days</dt><dd>{stats.new7}</dd></div>
-            <div><dt className="label">Fix due within 7 days</dt><dd>{stats.dueSoon}</dd></div>
-            <div><dt className="label">Known ransomware use</dt><dd>{stats.ransomware}</dd></div>
+          <dl className="wf-stats">
+            <div><dd>{stats.total.toLocaleString('en-US')}</dd><dt>Tracked advisories</dt></div>
+            <div><dd>{stats.new7.toLocaleString('en-US')}</dd><dt>Added in the last 7 days</dt></div>
+            <div><dd>{stats.dueSoon.toLocaleString('en-US')}</dd><dt>Fix due within 7 days</dt></div>
+            <div><dd>{stats.ransomware.toLocaleString('en-US')}</dd><dt>Known ransomware use</dt></div>
           </dl>
 
-          <form className="watch-filters" onSubmit={(e) => e.preventDefault()}>
-            <label className="watch-filters__search">
-              <span className="label">Search</span>
+          <form className="wf-filters" onSubmit={(e) => e.preventDefault()}>
+            <label className="wf-filters__search">
+              <span>Search</span>
               <input
                 type="search"
                 value={q}
@@ -120,7 +192,7 @@ export default function WatchPage() {
               />
             </label>
             <label>
-              <span className="label">Vendor</span>
+              <span>Vendor</span>
               <select value={vendor} onChange={(e) => { setVendor(e.target.value); setShown(PAGE_SIZE) }} aria-label="Filter by vendor">
                 <option value="all">All vendors</option>
                 {vendors.map(([name, count]) => (
@@ -129,7 +201,7 @@ export default function WatchPage() {
               </select>
             </label>
             <label>
-              <span className="label">Severity</span>
+              <span>Severity</span>
               <select value={severity} onChange={(e) => { setSeverity(e.target.value); setShown(PAGE_SIZE) }} aria-label="Filter by severity">
                 <option value="all">All severities</option>
                 <option value="CRITICAL">Critical</option>
@@ -140,7 +212,7 @@ export default function WatchPage() {
               </select>
             </label>
             <label>
-              <span className="label">Date added</span>
+              <span>Date added</span>
               <select value={date} onChange={(e) => { setDate(e.target.value); setShown(PAGE_SIZE) }} aria-label="Filter by date added">
                 <option value="all">All time</option>
                 <option value="7">Last 7 days</option>
@@ -150,14 +222,14 @@ export default function WatchPage() {
               </select>
             </label>
             <label>
-              <span className="label">Sort</span>
+              <span>Sort</span>
               <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort advisories">
                 <option value="newest">Newest first</option>
                 <option value="due">Fix due soonest</option>
                 <option value="cvss">Highest CVSS first</option>
               </select>
             </label>
-            <label className="watch-filters__check">
+            <label className="wf-filters__check">
               <input
                 type="checkbox"
                 checked={ransomwareOnly}
@@ -165,13 +237,12 @@ export default function WatchPage() {
               />
               <span>Known ransomware use only</span>
             </label>
+            <p className="wf-count" role="status">
+              {filtered.length.toLocaleString('en-US')} {filtered.length === 1 ? 'advisory' : 'advisories'}
+              {hasFilters && ' match these filters'}
+              {' '} / Last updated {formatDateTime(feed.generatedAt)}
+            </p>
           </form>
-
-          <p className="watch-count meta">
-            {filtered.length} {filtered.length === 1 ? 'advisory' : 'advisories'}
-            {hasFilters && ' match these filters'}
-            {' '} / Last updated {formatDateTime(feed.generatedAt)}
-          </p>
 
           {filtered.length === 0 ? (
             <div className="watch-state" role="status">
@@ -184,21 +255,29 @@ export default function WatchPage() {
             </div>
           ) : (
             <>
-              <div className="watch-list">
-                {visible.map((a, i) => <WatchRow key={a.cveId} advisory={a} index={i + 1} />)}
-              </div>
+              {grouped.map(([key, label, rows], sectionIndex) => (
+                <section key={key} aria-label={`${label} severity advisories`}>
+                  <div className={`wf-section-head${sectionIndex === 0 ? ' first' : ''}`}>
+                    <p>{rows.length} shown</p>
+                    <h2>{label}</h2>
+                  </div>
+                  <div className="wf-list">
+                    {rows.map((a) => <FluxumRow key={a.cveId} advisory={a} />)}
+                  </div>
+                </section>
+              ))}
               {filtered.length > shown && (
                 <p className="watch-more">
                   <button type="button" className="btn" onClick={() => setShown((s) => s + PAGE_SIZE)}>
-                    Show more ({filtered.length - shown} remaining)
+                    Show more ({(filtered.length - shown).toLocaleString('en-US')} remaining)
                   </button>
                 </p>
               )}
             </>
           )}
 
-          <p className="watch-source">
-            Source: CISA Known Exploited Vulnerabilities catalog ({feed.catalogVersion || 'version not stated'}),
+          <p className="wf-note">
+            <b>Source.</b> CISA Known Exploited Vulnerabilities catalog ({feed.catalogVersion || 'version not stated'}),
             released {formatDateTime(feed.catalogDateReleased)}, plus curated vendor advisories for critical or
             exploited vulnerabilities not yet in the catalog. CVSS scores from NVD where available.
             Entries without a score were not yet enriched, never estimated. Feed generated {formatDateTime(feed.generatedAt)}.
