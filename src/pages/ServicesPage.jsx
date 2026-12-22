@@ -1,125 +1,65 @@
-import PageHeader from '../components/PageHeader.jsx'
+import { useState } from 'react'
+import { Link } from '../components/SlashLink.jsx'
+import Newsletter from '../components/Newsletter.jsx'
 import { useMeta } from '../hooks/useMeta.js'
 import './ServicesPage.css'
 
 const SERVICES = [
-  {
-    title: 'Vulnerability & risk assessments',
-    intro:
-      'A clear-eyed look at where your organisation actually stands: what is exposed, what matters most, and what to fix first — written so a non-specialist can act on it.',
-    items: [
-      'A prioritised list of findings, ranked by risk',
-      'Risk ratings explained in plain language',
-      'Remediation steps for each finding',
-      'A written report you can hand to leadership or an auditor',
-    ],
-  },
-  {
-    title: 'Compliance & policy writing',
-    intro:
-      'Policies and controls mapped to the framework you are working toward — SOC 2, HIPAA, or NIST — written for the organisation you actually run, not a template.',
-    items: [
-      'Policies drafted to your chosen framework',
-      'Access control, acceptable use, and incident response',
-      'Evidence-ready wording for audits',
-      'Review and revision of policies you already have',
-    ],
-  },
-  {
-    title: 'Security documentation & SOPs',
-    intro:
-      'Procedures your team can follow without a translator: patch management, onboarding and offboarding, and the day-to-day routines that keep the basics covered.',
-    items: [
-      'Step-by-step procedures, written to how you work',
-      'Patch management and change routines',
-      'Documentation that stays readable after handover',
-      'Templates you can reuse and adapt',
-    ],
-  },
-]
-
-const PROCESS = [
-  ['Inquiry', 'Write to the address below with a sentence or two about what you need.'],
-  ['Scoping call', 'A short call to agree on the scope, the timeline, and what a good result looks like.'],
-  ['Written proposal', 'A proposal in writing: scope, deliverables, and price — before any work starts.'],
-  ['Work', 'The work itself, with the agreed deliverables and a chance to ask questions as it goes.'],
+  ['REMEDY', 'In development', 'Website and vulnerability assessments with evidence, remediation guidance, and re-scan verification.', 'Basic $599 · Standard $1,199 · Premium $2,499 · Re-scan $299 · Quarterly $399/month'],
+  ['BLACKOUT', 'Prototype', 'Breach and attack simulation scenarios for validating exposure before someone else runs them.', ''],
+  ['AFTERHOURS', 'Prototype', 'Endpoint protection for small teams. Threats do not clock out.', ''],
+  ['PRECINCT', 'In development', 'PATROL endpoint management and DISPATCH IT service management, independent platforms with an optional bundle.', ''],
+  ['CryptKey', 'In development', 'Authentication-first account security.', ''],
+  ['Trace', 'Prototype', 'Public safety reporting prototype in fixture mode.', ''],
+  ['xJ9', 'In development', 'Authorized asset scanning and operator tooling.', ''],
 ]
 
 export default function ServicesPage() {
-  useMeta({ title: 'Services', description: 'Consulting services from the editor of Offline Theory: vulnerability and risk assessments, compliance and policy writing, and security documentation.' })
+  const [open, setOpen] = useState(0)
+  useMeta({ title: 'Services', description: 'Offline Theory services and products: REMEDY assessments, BLACKOUT, AFTERHOURS, PRECINCT, CryptKey, Trace, and xJ9.' })
   return (
-    <div className="services">
-      <PageHeader
-        kicker="Services"
-        title="Services"
-        description="Consulting work from the editor of Offline Theory, offered alongside the journal — not instead of it. The blog stays a blog; this is the work behind it."
-      />
-      <div className="services__grid">
-        <section className="services__about" aria-labelledby="about-h">
-          <h2 id="about-h" className="label col-label">About the work</h2>
-          <p className="services__lead">
-            Practical security help for small teams, in plain language.
-          </p>
-          <p>
-            Offline Theory is written by Jamiah McQuiller, a CompTIA Security+ (SY0-701, September 2026) certified
-            IT End User Computing Technician at Genesee County, where she manages endpoint, vulnerability, and patch
-            management across about 1,392 endpoints — work that reduced identified vulnerabilities from 1,050 to 105.
-            She is completing an M.S. in Cybersecurity at the University of Michigan–Flint and is based in Flint, Michigan.
-          </p>
-          <p>
-            The services below are the same kind of work, done for organisations that do not have a security team of
-            their own. Everything is written to be read and used, not filed away.
-          </p>
-        </section>
-        <section aria-labelledby="process-h">
-          <h2 id="process-h" className="label col-label">How it works</h2>
-          <dl className="services__steps">
-            {PROCESS.map(([t, d], i) => (
-              <div key={t}>
-                <dt><span className="meta">{String(i + 1).padStart(2, '0')}</span> <span className="serif-head">{t}</span></dt>
-                <dd>{d}</dd>
+    <section className="services-roman" aria-label="Services">
+      <div className="services-main">
+        <h1>Services</h1>
+        <div className="services-right">
+          <p>Practical security work and independent tools from Offline Theory, written and built to be used, not filed away.</p>
+          <a className="services-quote" href="mailto:hello@offlinetheory.org?subject=Request%20assessment">Request assessment</a>
+          <div className="services-accordion">
+            {SERVICES.map(([name, status, desc, price], i) => (
+              <div key={name} className="services-item">
+                <button type="button" aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
+                  <span>{name}</span><span aria-hidden="true">{open === i ? '↑' : '↓'}</span>
+                </button>
+                {open === i && (
+                  <div className="services-panel">
+                    <p className="services-status">{status}</p>
+                    <p>{desc}</p>
+                    {price && <p className="services-price">{price}</p>}
+                  </div>
+                )}
               </div>
             ))}
-          </dl>
-        </section>
-        <section aria-labelledby="details-h">
-          <h2 id="details-h" className="label col-label">Details</h2>
-          <dl className="services__details">
-            <div>
-              <dt className="meta">Pricing</dt>
-              <dd className="serif-head">Pricing on request</dd>
-            </div>
-            <div>
-              <dt className="meta">Availability</dt>
-              <dd className="serif-head">Inquiries welcome</dd>
-            </div>
-          </dl>
-          <h2 className="label col-label services__contact-h">Contact</h2>
-          <p className="services__contact">
-            <a href="mailto:hello@offlinetheory.org">hello@offlinetheory.org</a>
-          </p>
-          <p className="services__contact">
-            <a href="https://www.linkedin.com/in/jamiahmcquiller" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </p>
-        </section>
-      </div>
-      <section className="services__list" aria-labelledby="offerings-h">
-        <h2 id="offerings-h" className="label col-label">What is offered</h2>
-        <div className="services__cards">
-          {SERVICES.map((s, i) => (
-            <article key={s.title} className="services__card">
-              <p className="meta">{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="serif-head">{s.title}</h3>
-              <p>{s.intro}</p>
-              <ul>
-                {s.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+      <footer className="services-footer">
+        <nav aria-label="Sitemap">
+          <h2>Sitemap</h2>
+          <Link to="/news">News</Link><Link to="/analysis">Analysis</Link><Link to="/tools">Tools</Link>
+          <Link to="/threat-map">Threat Map</Link><Link to="/watch">The Watch</Link><Link to="/learn">Learn</Link>
+          <Link to="/about">About</Link>
+        </nav>
+        <div>
+          <h2>Social</h2>
+          <a href="https://www.linkedin.com/company/offlinetheory/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+        <div className="services-newsletter"><Newsletter compact /></div>
+        <div>
+          <h2>Have a project in mind?</h2>
+          <a href="mailto:hello@offlinetheory.org">hello@offlinetheory.org</a>
+          <p>© 2026 Offline Theory. Flint, Michigan.</p>
+        </div>
+      </footer>
+    </section>
   )
 }

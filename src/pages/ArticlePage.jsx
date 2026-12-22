@@ -119,138 +119,103 @@ export default function ArticlePage() {
   if (!a) return <NotFound />
 
   const section = getSection(a.section)
-  const related = [...articlesInSection(a.section), ...listedArticles()].filter((x, i, arr) => x.slug !== a.slug && arr.indexOf(x) === i).slice(0, 3)
-  // Optional timeline sits just before the first section heading (or after the intro).
+  const sectionItems = articlesInSection(a.section)
+  const indexInSection = Math.max(0, sectionItems.findIndex((x) => x.slug === a.slug))
+  const next = sectionItems[(indexInSection + 1) % sectionItems.length]
+  const related = [...sectionItems, ...listedArticles()].filter((x, i, arr) => x.slug !== a.slug && arr.indexOf(x) === i).slice(0, 3)
   const firstH2 = a.body.findIndex((b) => b.type === 'h2')
-  // Optional incident card and timeline share one slot: just before the first section heading.
   const factsAt = firstH2 === -1 ? Math.min(1, a.body.length - 1) : firstH2
-
-  // Magazine spread headline: every title word becomes one giant vertical
-  // column, split across the two pages of the spread. Type size adapts to
-  // the longest word (column height) and the words per page (column width),
-  // so a three-word headline and a 27-word headline both fill the spread.
   const words = a.title.split(/\s+/).filter(Boolean)
-  const splitAt = Math.ceil(words.length / 2)
-  const longest = Math.max(...words.map((w) => w.length), 1)
-  const perPage = Math.max(splitAt, words.length - splitAt, 1)
-  const hwSize = `min(${(62 / (longest * 0.58)).toFixed(2)}vh, ${(40.5 / (perPage * 0.78)).toFixed(2)}vw, 168px)`
-  const hwPhone = `min(15.5vw, ${(92 / (longest * 0.58)).toFixed(2)}vw)`
   const pullQuote = a.body.find((b) => b.type === 'quote')?.text
-
+  const backTo = a.section === 'guides' || a.section === 'awareness-training' ? '/learn' : `/${section.slug}`
+  const layout = a.section === 'news' ? 'news' : a.section === 'analysis' ? 'analysis' : a.section === 'tools' ? 'tools' : 'story'
+  const media = thumb ? (
+    a.video ? (
+      <video ref={videoRef} key={a.slug} className="article-media" controls playsInline preload="metadata"
+        poster={thumb.poster || largestSrc(thumb.srcSet, thumb.src)} width={thumb.width} height={thumb.height}
+        aria-label={a.video.label || a.title}>
+        <source src={mediaUrl(a.video.src)} type="video/mp4" />
+        {a.video.captions && <track kind="captions" src={mediaUrl(a.video.captions)} srcLang="en" label="English" default />}
+        <a href={mediaUrl(a.video.src)}>Download the video</a>
+      </video>
+    ) : (
+      <img className="article-media" src={thumb.src} srcSet={thumb.srcSet}
+        sizes="(max-width: 900px) 100vw, 720px" width={thumb.width || 960} height={thumb.height || 640}
+        alt={thumb.alt} fetchPriority="high" />
+    )
+  ) : null
+  const byline = (
+    <p className="article-byline">By {a.author} · <time dateTime={a.date}>{formatDate(a.date)}</time> · {section.name} · {a.readTime} min read</p>
+  )
+  const body = (
+    <div className="article-body">
+      {a.body.map((b, i) => (
+        <Fragment key={i}>
+          {i === factsAt && a.incident && <div className="article-span"><IncidentCard incident={a.incident} /></div>}
+          {i === factsAt && a.timeline?.length > 0 && <div className="article-span"><Timeline steps={a.timeline} label={a.timelineLabel || 'Timeline'} /></div>}
+          <Block block={b} />
+        </Fragment>
+      ))}
+      {a.quiz && a.video && <div className="article-span"><WatchQuiz key={a.slug} quiz={a.quiz} unlocked={watch.complete} percent={watch.percent} /></div>}
+      {a.placeholder !== false && <p className="article-fiction">Editorial placeholder: this article is sample copy for the Offline Theory site build.</p>}
+      <ul className="article-tags" aria-label="Tags">
+        {a.tags.map((t) => <li key={t}><Link to={`/search?q=${encodeURIComponent(t)}`}>{t}</Link></li>)}
+      </ul>
+    </div>
+  )
   return (
-    <article className="article article--spread">
-      <div className="article__bar">
-        <nav className="article__crumbs label" aria-label="Breadcrumb">
-          <Link to="/">Offline Theory</Link> <span aria-hidden="true">/</span>{' '}
-          <Link to={`/${section.slug}`}>{section.name}</Link>
-          {a.volume && <> <span aria-hidden="true">/</span> <span>{a.volume}</span></>}
-        </nav>
-        <p className="meta article__cat">{a.category || section.name} / {a.readTime} min read</p>
+    <article className={`article article--${layout}`}>
+      <div className="article-bar">
+        <Link to={backTo}>Back</Link>
+        <span>{section.name} / {String(indexInSection + 1).padStart(2, '0')}</span>
       </div>
-
-      <section className="spread spread--one" aria-label="Article opening">
-        <p className="spread__kicker spread__kicker--left" aria-hidden="true">Offline Theory</p>
-        <p className="spread__kicker spread__kicker--right" aria-hidden="true">{section.name}</p>
-        <h1
-          className="spread__headline"
-          aria-label={a.title}
-          style={{ '--hw-size': hwSize, '--hw-phone': hwPhone, '--hw-len': longest }}
-        >
-          <span className="spread__hcols" aria-hidden="true">
-            {words.slice(0, splitAt).map((w, i) => <span className="spread__hw" key={i}>{w}</span>)}
-          </span>
-          <span className="spread__hcols" aria-hidden="true">
-            {words.slice(splitAt).map((w, i) => <span className="spread__hw" key={i}>{w}</span>)}
-          </span>
-        </h1>
-
-        <div className="spread__foot">
-          <div className="spread__foot-left">
-            <div className="spread__byline">
-              <p className="spread__by">By{' '}<br />{a.author}</p>
-              <p className="spread__by-meta">
-                <time dateTime={a.date}>{formatDate(a.date)}</time><br />
-                {section.name}{a.volume ? <> · {a.volume}</> : null}
-              </p>
-            </div>
-            <div className="spread__dek"><p>{a.dek}</p></div>
+      {layout === 'news' && (
+        <header className="article-news-open">
+          <div className="article-vertical" aria-hidden="true">{words.slice(0, 6).map((w, i) => <span key={i}>{w}</span>)}</div>
+          <div>
+            <p className="article-kicker">In short</p>
+            <h1>{a.title}</h1>{byline}<p className="article-dek">{a.dek}</p>
           </div>
-          <div className="spread__foot-right">
-            {thumb && (
-              <figure className="article__figure">
-                <div className="article__frame">
-                  {a.video ? (
-                    <video
-                      ref={videoRef}
-                      key={a.slug}
-                      className="article__video"
-                      controls
-                      playsInline
-                      preload="metadata"
-                      poster={thumb.poster || largestSrc(thumb.srcSet, thumb.src)}
-                      width={thumb.width}
-                      height={thumb.height}
-                      aria-label={a.video.label || a.title}
-                    >
-                      <source src={mediaUrl(a.video.src)} type="video/mp4" />
-                      {a.video.captions && <track kind="captions" src={mediaUrl(a.video.captions)} srcLang="en" label="English" default />}
-                      <a href={mediaUrl(a.video.src)}>Download the video</a>
-                    </video>
-                  ) : (
-                    <img
-                      src={thumb.src}
-                      srcSet={thumb.srcSet}
-                      sizes="(max-width: 900px) 100vw, 480px"
-                      width={thumb.width || 480}
-                      height={thumb.height || 480}
-                      alt={thumb.alt}
-                      fetchPriority="high"
-                    />
-                  )}
-                </div>
-                <figcaption className="meta">{a.caption || `${a.volume || section.name} / The Digital Security Journal`}</figcaption>
-              </figure>
-            )}
-            {pullQuote && (
-              <blockquote className="spread__pull">
-                <p>{pullQuote}</p>
-                <cite>{a.category || section.name} · Offline Theory</cite>
-              </blockquote>
-            )}
+          <figure>{media}{a.caption && <figcaption>{a.caption}</figcaption>}</figure>
+        </header>
+      )}
+      {layout === 'analysis' && (
+        <header className="article-analysis-open">
+          <h1>{a.title}</h1>
+          <div className="article-analysis-grid">
+            <div>{pullQuote && <blockquote>{pullQuote}</blockquote>}{byline}<p className="article-dek">{a.dek}</p>
+              <p className="article-number">{String(indexInSection + 1).padStart(2, '0')}</p></div>
+            <figure>{media}{a.caption && <figcaption>{a.caption}</figcaption>}</figure>
           </div>
-        </div>
-        <p className="spread__folio spread__folio--left" aria-hidden="true">{a.volume || section.name}</p>
-        <p className="spread__folio spread__folio--right" aria-hidden="true">{a.readTime} min</p>
-      </section>
-
-      <section className="spread spread--body" aria-label="Article text">
-        <p className="spread__kicker spread__kicker--left" aria-hidden="true">Offline Theory</p>
-        <p className="spread__kicker spread__kicker--right" aria-hidden="true">{section.name}</p>
-        <div className="article__body">
-          {a.body.map((b, i) => (
-            <Fragment key={i}>
-              {i === factsAt && a.incident && <div className="spread__span"><IncidentCard incident={a.incident} /></div>}
-              {i === factsAt && a.timeline?.length > 0 && <div className="spread__span"><Timeline steps={a.timeline} label={a.timelineLabel || 'Timeline'} /></div>}
-              <Block block={b} />
-            </Fragment>
-          ))}
-          {a.quiz && a.video && <div className="spread__span"><WatchQuiz key={a.slug} quiz={a.quiz} unlocked={watch.complete} percent={watch.percent} /></div>}
-          {a.placeholder !== false && (
-            <p className="article__fiction meta">Editorial placeholder: this article is sample copy for the Offline Theory site build.</p>
-          )}
-          <ul className="article__tags" aria-label="Tags">
-            {a.tags.map((t) => <li key={t}><Link to={`/search?q=${encodeURIComponent(t)}`} className="meta">{t}</Link></li>)}
-          </ul>
-        </div>
-        <p className="spread__folio spread__folio--left" aria-hidden="true">{section.name}</p>
-        <p className="spread__folio spread__folio--right" aria-hidden="true">End</p>
-      </section>
-
-      <section className="article__related" aria-labelledby="related-h">
-        <h2 id="related-h" className="label col-label">Continue reading</h2>
+        </header>
+      )}
+      {layout === 'tools' && (
+        <header className="article-tools-open">
+          <div><p className="article-kicker">{String(indexInSection + 1).padStart(2, '0')} / Tools</p>
+            <h1>{words.map((w, i) => <span key={i}>{w} </span>)}</h1>{byline}</div>
+          <div><p className="article-date">{formatDate(a.date)}</p><p className="article-dek">{a.dek}</p></div>
+          <figure>{media}{a.caption && <figcaption>{a.caption}</figcaption>}</figure>
+        </header>
+      )}
+      {layout === 'story' && (
+        <header className="article-story-open">
+          <div className="article-story-text">{byline}<p className="article-dek">{a.dek}</p>
+            {pullQuote && <blockquote>{pullQuote}</blockquote>}</div>
+          <figure>{media}{a.caption && <figcaption>{a.caption}</figcaption>}</figure>
+          <h1>{a.title}</h1>
+        </header>
+      )}
+      {body}
+      {next && next.slug !== a.slug && (
+        <Link className="article-next" to={`/article/${next.slug}`}>
+          <span>Next story</span><strong>{next.title}</strong><span aria-hidden="true">→</span>
+        </Link>
+      )}
+      <section className="article-related" aria-labelledby="related-h">
+        <h2 id="related-h">Continue reading</h2>
         {related.map((r) => <ArticleRow key={r.slug} article={r} />)}
       </section>
-      <div className="article__newsletter"><Newsletter compact /></div>
+      <div className="article-newsletter"><Newsletter compact /></div>
     </article>
   )
 }

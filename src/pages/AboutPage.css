@@ -1,6 +1,23 @@
-/* About page: the PDF flip-book (Miah's own Canva pages) sits inside the
-   normal site layout (header + footer). The flip-book component owns its
-   own sizing; this file only keeps the page wrapper. */
-.about {
-  width: 100%;
-}
+.about-silo{position:relative;background:#fff;color:#000;margin:0 calc(var(--margin) * -1);padding:20px var(--margin) 80px;font-family:var(--font-sans);overflow:hidden}
+.about-scatter{position:relative;height:190px;font:900 170px/.8 var(--font-display);letter-spacing:-.06em}
+.about-scatter span{position:absolute}
+.about-scatter span:nth-child(1){left:0;top:28px;transform:rotate(-8deg)}
+.about-scatter span:nth-child(2){left:105px;top:0}
+.about-scatter span:nth-child(3){left:225px;top:48px;transform:rotate(6deg)}
+.about-scatter span:nth-child(4){left:325px;top:8px}
+.about-scatter span:nth-child(5){left:455px;top:42px;transform:rotate(-5deg)}
+.about-scatter span:nth-child(6){left:565px;top:0}
+.about-subscribe{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+.about-season{text-align:center;font:800 clamp(30px,4vw,64px)/1 var(--font-display);letter-spacing:-.04em;margin:44px 0 34px}
+.about-season span{font-weight:500}
+.about-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:34px}
+.about-cols h3{font:800 24px var(--font-display)}
+.about-cols hr{border:0;border-top:2px solid #000;margin:12px 0}
+.about-cols p{line-height:1.45}.about-count{margin-top:18px;font-size:12px;text-transform:uppercase;font-weight:700}
+.about-cols a{display:inline-block;margin-top:12px;font-size:24px}
+.about-silo h1{font:900 clamp(110px,19vw,340px)/.82 var(--font-display);letter-spacing:-.06em;text-transform:uppercase;margin-top:70px}
+.about-text{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:34px;font-size:18px;line-height:1.6}
+.about-text hr{border:0;border-top:2px solid #000;margin-bottom:20px}
+.about-manifesto{font:900 clamp(34px,4vw,64px)/1 var(--font-display);letter-spacing:-.04em;text-transform:uppercase;margin-bottom:22px}
+.about-text a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){.about-scatter{height:110px;font-size:96px}.about-scatter span:nth-child(2){left:58px}.about-scatter span:nth-child(3){left:126px}.about-scatter span:nth-child(4){left:182px}.about-scatter span:nth-child(5){left:256px}.about-scatter span:nth-child(6){left:318px}.about-cols{grid-template-columns:1fr 1fr}.about-text{grid-template-columns:1fr;gap:34px}}
