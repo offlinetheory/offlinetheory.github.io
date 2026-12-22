@@ -17,3 +17,13 @@
  .home-poster__explore{left:auto;right:18px;bottom:18px;padding:16px 20px;text-align:center}
 }
 @media(max-width:700px){.home-poster__title{top:8%;font-size:20vw}.home-poster__chair{height:57dvh}}
+
+/* Mobile composition: chair overlaps THEORY, one filled screen */
+@media(max-width:700px){
+ .home-poster{height:calc(100dvh - 58px);min-height:0}
+ .home-poster__title{top:24%;font-size:24vw;line-height:.78;z-index:1}
+ .home-poster__chair{left:55%;bottom:0;width:158vw;height:auto;max-width:none;z-index:2}
+ .home-poster__dispatch{left:16px;bottom:16px;max-width:44vw;background:none;padding:0;font-size:9px;color:#000;text-shadow:0 1px 7px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.95)}
+ .home-poster__explore{text-decoration:none;right:16px;bottom:16px;padding:11px 14px;font-size:9px;background:#fff;color:#000;border:1px solid #000}
+ .home-poster__explore:hover{background:#000;color:#fff}
+}
