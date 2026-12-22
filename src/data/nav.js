@@ -4,8 +4,7 @@ export const NAV = [
   { to: '/tools', label: 'Tools' },
   { to: '/threat-map', label: 'Threat Map' },
   { to: '/watch', label: 'The Watch' },
-  { to: '/guides', label: 'Guides' },
-  { to: '/awareness-training', label: 'Training' },
+  { to: '/learn', label: 'Learn' },
   { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
 ]

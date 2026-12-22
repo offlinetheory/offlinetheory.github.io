@@ -44,6 +44,15 @@ export const SECTIONS = [
     kicker: 'Security Briefs',
     description: 'Short investigative video briefs and training on the attacks that target people, starting with the Offline Theory Security Briefs series.',
   },
+  {
+    slug: 'learn',
+    name: 'Learn',
+    title: 'Learn',
+    seoTitle: 'Cybersecurity Guides and Training',
+    kicker: 'Guides and Security Briefs',
+    description: 'Plain-language guides and Security Briefs training videos on the attacks that target people, and the habits that stop them.',
+    seoDescription: 'Cybersecurity guides and Security Briefs training videos: phishing, social engineering, ransomware, and practical habits that stop them.',
+  },
 ]
 
 export const getSection = (slug) => SECTIONS.find((s) => s.slug === slug)
