@@ -125,77 +125,126 @@ export default function ArticlePage() {
   // Optional incident card and timeline share one slot: just before the first section heading.
   const factsAt = firstH2 === -1 ? Math.min(1, a.body.length - 1) : firstH2
 
+  // Magazine spread headline: every title word becomes one giant vertical
+  // column, split across the two pages of the spread. Type size adapts to
+  // the longest word (column height) and the words per page (column width),
+  // so a three-word headline and a 27-word headline both fill the spread.
+  const words = a.title.split(/\s+/).filter(Boolean)
+  const splitAt = Math.ceil(words.length / 2)
+  const longest = Math.max(...words.map((w) => w.length), 1)
+  const perPage = Math.max(splitAt, words.length - splitAt, 1)
+  const hwSize = `min(${(62 / (longest * 0.58)).toFixed(2)}vh, ${(40.5 / (perPage * 0.78)).toFixed(2)}vw, 168px)`
+  const hwPhone = `min(15.5vw, ${(92 / (longest * 0.58)).toFixed(2)}vw)`
+  const pullQuote = a.body.find((b) => b.type === 'quote')?.text
+
   return (
-    <article className={`article ${thumb ? (thumb.wide ? 'article--hero' : 'article--inset') : 'article--plain'}`}>
-      <div className="article__spread">
-        <header className="article__head">
-          <nav className="article__crumbs label" aria-label="Breadcrumb">
-            <Link to="/">Offline Theory</Link> <span aria-hidden="true">/</span>{' '}
-            <Link to={`/${section.slug}`}>{section.name}</Link>
-            {a.volume && <> <span aria-hidden="true">/</span> <span>{a.volume}</span></>}
-          </nav>
-          <p className="meta article__cat">{a.category || section.name} / {a.readTime} min read</p>
-          <h1 className="article__title">{a.title}</h1>
-          <p className="article__dek">{a.dek}</p>
-          <div className="article__byline">
-            <span className="meta">By {a.author}</span>
-            <time className="meta" dateTime={a.date}>{formatDate(a.date)}</time>
-          </div>
-        </header>
+    <article className="article article--spread">
+      <div className="article__bar">
+        <nav className="article__crumbs label" aria-label="Breadcrumb">
+          <Link to="/">Offline Theory</Link> <span aria-hidden="true">/</span>{' '}
+          <Link to={`/${section.slug}`}>{section.name}</Link>
+          {a.volume && <> <span aria-hidden="true">/</span> <span>{a.volume}</span></>}
+        </nav>
+        <p className="meta article__cat">{a.category || section.name} / {a.readTime} min read</p>
+      </div>
 
-        {thumb && (
-          <figure className="article__figure">
-            <div className="article__frame" style={thumb.wide && thumb.width ? { aspectRatio: `${thumb.width} / ${thumb.height}` } : undefined}>
-              {a.video ? (
-                <video
-                  ref={videoRef}
-                  key={a.slug}
-                  className="article__video"
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={thumb.poster || largestSrc(thumb.srcSet, thumb.src)}
-                  width={thumb.width}
-                  height={thumb.height}
-                  aria-label={a.video.label || a.title}
-                >
-                  <source src={mediaUrl(a.video.src)} type="video/mp4" />
-                  {a.video.captions && <track kind="captions" src={mediaUrl(a.video.captions)} srcLang="en" label="English" default />}
-                  <a href={mediaUrl(a.video.src)}>Download the video</a>
-                </video>
-              ) : (
-              <img
-                src={thumb.src}
-                srcSet={thumb.srcSet}
-                sizes={thumb.wide ? '(max-width: 900px) 100vw, 64vw' : '(max-width: 900px) 100vw, 480px'}
-                width={thumb.width || 480}
-                height={thumb.height || 480}
-                alt={thumb.alt}
-                fetchPriority="high"
-              />
-              )}
+      <section className="spread spread--one" aria-label="Article opening">
+        <p className="spread__kicker spread__kicker--left" aria-hidden="true">Offline Theory</p>
+        <p className="spread__kicker spread__kicker--right" aria-hidden="true">{section.name}</p>
+        <h1
+          className="spread__headline"
+          aria-label={a.title}
+          style={{ '--hw-size': hwSize, '--hw-phone': hwPhone, '--hw-len': longest }}
+        >
+          <span className="spread__hcols" aria-hidden="true">
+            {words.slice(0, splitAt).map((w, i) => <span className="spread__hw" key={i}>{w}</span>)}
+          </span>
+          <span className="spread__hcols" aria-hidden="true">
+            {words.slice(splitAt).map((w, i) => <span className="spread__hw" key={i}>{w}</span>)}
+          </span>
+        </h1>
+
+        <div className="spread__foot">
+          <div className="spread__foot-left">
+            <div className="spread__byline">
+              <p className="spread__by">By{' '}<br />{a.author}</p>
+              <p className="spread__by-meta">
+                <time dateTime={a.date}>{formatDate(a.date)}</time><br />
+                {section.name}{a.volume ? <> · {a.volume}</> : null}
+              </p>
             </div>
-            <figcaption className="meta">{a.caption || `${a.volume} / The Digital Security Journal`}</figcaption>
-          </figure>
-        )}
-      </div>
+            <div className="spread__dek"><p>{a.dek}</p></div>
+          </div>
+          <div className="spread__foot-right">
+            {thumb && (
+              <figure className="article__figure">
+                <div className="article__frame">
+                  {a.video ? (
+                    <video
+                      ref={videoRef}
+                      key={a.slug}
+                      className="article__video"
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={thumb.poster || largestSrc(thumb.srcSet, thumb.src)}
+                      width={thumb.width}
+                      height={thumb.height}
+                      aria-label={a.video.label || a.title}
+                    >
+                      <source src={mediaUrl(a.video.src)} type="video/mp4" />
+                      {a.video.captions && <track kind="captions" src={mediaUrl(a.video.captions)} srcLang="en" label="English" default />}
+                      <a href={mediaUrl(a.video.src)}>Download the video</a>
+                    </video>
+                  ) : (
+                    <img
+                      src={thumb.src}
+                      srcSet={thumb.srcSet}
+                      sizes="(max-width: 900px) 100vw, 480px"
+                      width={thumb.width || 480}
+                      height={thumb.height || 480}
+                      alt={thumb.alt}
+                      fetchPriority="high"
+                    />
+                  )}
+                </div>
+                <figcaption className="meta">{a.caption || `${a.volume || section.name} / The Digital Security Journal`}</figcaption>
+              </figure>
+            )}
+            {pullQuote && (
+              <blockquote className="spread__pull">
+                <p>{pullQuote}</p>
+                <cite>{a.category || section.name} · Offline Theory</cite>
+              </blockquote>
+            )}
+          </div>
+        </div>
+        <p className="spread__folio spread__folio--left" aria-hidden="true">{a.volume || section.name}</p>
+        <p className="spread__folio spread__folio--right" aria-hidden="true">{a.readTime} min</p>
+      </section>
 
-      <div className="article__body">
-        {a.body.map((b, i) => (
-          <Fragment key={i}>
-            {i === factsAt && a.incident && <IncidentCard incident={a.incident} />}
-            {i === factsAt && a.timeline?.length > 0 && <Timeline steps={a.timeline} label={a.timelineLabel || 'Timeline'} />}
-            <Block block={b} />
-          </Fragment>
-        ))}
-        {a.quiz && a.video && <WatchQuiz key={a.slug} quiz={a.quiz} unlocked={watch.complete} percent={watch.percent} />}
-        {a.placeholder !== false && (
-          <p className="article__fiction meta">Editorial placeholder: this article is sample copy for the Offline Theory site build.</p>
-        )}
-        <ul className="article__tags" aria-label="Tags">
-          {a.tags.map((t) => <li key={t}><Link to={`/search?q=${encodeURIComponent(t)}`} className="meta">{t}</Link></li>)}
-        </ul>
-      </div>
+      <section className="spread spread--body" aria-label="Article text">
+        <p className="spread__kicker spread__kicker--left" aria-hidden="true">Offline Theory</p>
+        <p className="spread__kicker spread__kicker--right" aria-hidden="true">{section.name}</p>
+        <div className="article__body">
+          {a.body.map((b, i) => (
+            <Fragment key={i}>
+              {i === factsAt && a.incident && <div className="spread__span"><IncidentCard incident={a.incident} /></div>}
+              {i === factsAt && a.timeline?.length > 0 && <div className="spread__span"><Timeline steps={a.timeline} label={a.timelineLabel || 'Timeline'} /></div>}
+              <Block block={b} />
+            </Fragment>
+          ))}
+          {a.quiz && a.video && <div className="spread__span"><WatchQuiz key={a.slug} quiz={a.quiz} unlocked={watch.complete} percent={watch.percent} /></div>}
+          {a.placeholder !== false && (
+            <p className="article__fiction meta">Editorial placeholder: this article is sample copy for the Offline Theory site build.</p>
+          )}
+          <ul className="article__tags" aria-label="Tags">
+            {a.tags.map((t) => <li key={t}><Link to={`/search?q=${encodeURIComponent(t)}`} className="meta">{t}</Link></li>)}
+          </ul>
+        </div>
+        <p className="spread__folio spread__folio--left" aria-hidden="true">{section.name}</p>
+        <p className="spread__folio spread__folio--right" aria-hidden="true">End</p>
+      </section>
 
       <section className="article__related" aria-labelledby="related-h">
         <h2 id="related-h" className="label col-label">Continue reading</h2>
