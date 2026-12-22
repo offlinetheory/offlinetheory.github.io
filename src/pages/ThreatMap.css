@@ -440,3 +440,18 @@
   .tm__tl-grid { grid-template-columns: 1fr 72px; }
   .tm__alerts a { white-space: normal; }
 }
+
+@media(max-width:900px){
+ .tm__stage{height:calc(100dvh - 58px);min-height:0}
+ .tm__brand{max-width:190px}
+ .tm__mobile-bottom{padding-bottom:env(safe-area-inset-bottom)}
+ .tm__types,.tm__alerts,.tm__timeline,.tm__rail{bottom:150px;max-height:calc(100dvh - 280px);overflow:auto}
+ .tm__rail{top:96px}
+}
+@media(max-width:900px){
+ .tm__stage{height:calc(100dvh - 112px)}
+ .tm__site-footer{padding:8px 18px 10px}
+ .tm__site-footer .info-bar,.tm__site-footer .newsletter{display:none}
+ .tm__site-footer-credit{font-size:9.5px;line-height:1.35;margin:0}
+ .app-shell--threat-map .site-footer{display:none}
+}

@@ -26,3 +26,23 @@
 .watch-state{padding:50px 0;font-weight:700}.watch-state button{margin-top:14px;background:#000;color:#fff;border:0;padding:12px 20px;cursor:pointer;text-transform:uppercase;font-weight:700}
 @media(max-width:900px){.watch-band{grid-template-columns:1fr 1fr}.watch-col{margin-top:0!important}.watch-micro{align-items:flex-start;flex-direction:column}.watch-micro form{justify-content:flex-start}}
 @media(max-width:560px){.watch-band{grid-template-columns:1fr}.watch-title-row h1{font-size:19vw}.watch-mark{font-size:24px}.watch-strip span{padding:8px 12px;border-left:0}}
+
+@media(max-width:760px){
+ .watch-timetable{padding:12px 18px 22px;min-height:0}
+ .watch-micro{gap:10px;font-size:10px}
+ .watch-micro form{gap:10px;width:100%}
+ .watch-micro input{width:150px;font-size:16px;padding:7px 2px}
+ .watch-micro button{padding:8px 2px}
+ .watch-title-row{gap:14px}
+ .watch-title-row h1{font-size:15.5vw}
+ .watch-title-row p{font-size:13px;line-height:1.4;max-width:58vw}
+ .watch-mark{font-size:20px;flex:none}
+ .watch-band{grid-template-columns:1fr 1fr;gap:26px 20px;margin-top:22px}
+ .watch-col h2{font-size:27px;margin:7px 0 10px}
+ .watch-col li a{grid-template-columns:58px 1fr;gap:8px;font-size:11px;padding:6px 0}
+ .watch-col strong{font-size:12px;overflow-wrap:anywhere}
+ .watch-strip{gap:8px 0;margin-top:24px}
+ .watch-strip span{padding:6px 12px 6px 0}
+ .watch-home{margin-left:0}
+}
+@media(max-width:430px){.watch-band{grid-template-columns:1fr 1fr}.watch-col h2{font-size:24px}}

@@ -47,3 +47,14 @@
 .article-tools-open h1 span{display:inline}
 .article-next{margin-left:-18px;margin-right:-18px;padding:24px 18px}
 }
+
+@media(max-width:900px){
+ .article h1{font-size:42px;overflow-wrap:anywhere}
+ .article-analysis-open h1{font-size:46px}
+ .article-story-open h1{font-size:15vw;margin-top:8px;overflow-wrap:anywhere}
+ .article-media{max-height:56dvh}
+ .article-dek{font-size:19px}
+ .article-body{margin-top:42px;font-size:17px;line-height:1.65}
+ .article-next{grid-template-columns:1fr;gap:10px}
+ .article-bar{gap:18px}
+}

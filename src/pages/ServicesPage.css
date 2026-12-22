@@ -14,3 +14,13 @@
 .services-footer a{display:block;padding:5px 0}.services-footer a:hover{text-decoration:underline}
 .services-newsletter .newsletter{border:0;padding:0}
 @media(max-width:820px){.services-main{grid-template-columns:1fr;gap:34px}.services-footer{grid-template-columns:1fr 1fr}}
+
+@media(max-width:820px){
+ .services-roman{padding:30px 18px 0}
+ .services-main{min-height:0;gap:28px}
+ .services-main h1{font-size:17vw}
+ .services-right>p{font-size:17px}
+ .services-item>button{padding:18px 2px;font-size:27px}
+ .services-footer{gap:28px;margin-top:48px;padding:34px 0 42px}
+}
+@media(max-width:560px){.services-footer{grid-template-columns:1fr}}

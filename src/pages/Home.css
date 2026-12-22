@@ -8,3 +8,12 @@
 .home-poster__explore:hover{background:#333}
 @media(prefers-color-scheme:dark){.home-poster{background:#fff;color:#000}}
 @media(max-width:700px){.home-poster{height:calc(100svh - 58px);min-height:520px}.home-poster__title{top:9%;font-size:24vw}.home-poster__chair{height:58svh;max-width:96vw}.home-poster__dispatch{left:18px;bottom:84px;max-width:62vw}.home-poster__explore{left:0;right:0;text-align:center;padding:22px}}
+
+@media(max-width:700px){
+ .home-poster{height:calc(100dvh - 58px);min-height:0}
+ .home-poster__title{top:5%;font-size:18.6vw;line-height:.8}
+ .home-poster__chair{height:54dvh;max-width:94vw}
+ .home-poster__dispatch{left:18px;bottom:78px;max-width:68vw;background:rgba(255,255,255,.9);padding:7px 9px}
+ .home-poster__explore{left:auto;right:18px;bottom:18px;padding:16px 20px;text-align:center}
+}
+@media(max-width:700px){.home-poster__title{top:8%;font-size:20vw}.home-poster__chair{height:57dvh}}
