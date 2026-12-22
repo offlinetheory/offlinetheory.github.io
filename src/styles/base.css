@@ -116,3 +116,7 @@ h2.label, h3.label {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+body{background:#fff;color:#000}
+.app-shell--threat-map{background:#000;color:#fff}
+@media(max-width:640px){.page{padding:0 18px}}
