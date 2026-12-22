@@ -17,6 +17,7 @@ import WatchPage from './pages/WatchPage.jsx'
 import WatchDetailPage from './pages/WatchDetailPage.jsx'
 import DailySignalPage from './pages/DailySignalPage.jsx'
 import NotFound from './pages/NotFound.jsx'
+import LearnPage from './pages/LearnPage.jsx'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -42,10 +43,11 @@ export default function App() {
           <Route path="/analysis/page/:page" element={<SectionPage slug="analysis" />} />
           <Route path="/tools" element={<SectionPage slug="tools" />} />
           <Route path="/tools/page/:page" element={<SectionPage slug="tools" />} />
-          <Route path="/guides" element={<SectionPage slug="guides" />} />
-          <Route path="/guides/page/:page" element={<SectionPage slug="guides" />} />
-          <Route path="/awareness-training" element={<SectionPage slug="awareness-training" />} />
-          <Route path="/awareness-training/page/:page" element={<SectionPage slug="awareness-training" />} />
+          <Route path="/learn" element={<LearnPage />} />
+          <Route path="/guides" element={<LearnPage legacy="guides" />} />
+          <Route path="/guides/page/:page" element={<LearnPage legacy="guides" />} />
+          <Route path="/awareness-training" element={<LearnPage legacy="awareness-training" />} />
+          <Route path="/awareness-training/page/:page" element={<LearnPage legacy="awareness-training" />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/search" element={<SearchPage />} />
@@ -61,7 +63,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <div className="page"><Footer /></div>
+      {!['/','/news','/analysis','/tools','/learn','/guides','/awareness-training','/watch','/services'].includes(pathname.replace(/\/+$/,'') || '/') && <div className="page"><Footer /></div>}
     </div>
   )
 }
