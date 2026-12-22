@@ -1,24 +1,19 @@
-import Masthead from '../components/Masthead.jsx'
-import JournalList from '../components/JournalList.jsx'
-import HeroBook from '../components/HeroBook.jsx'
-import LatestList from '../components/LatestList.jsx'
-import InfoBar from '../components/InfoBar.jsx'
-import Newsletter from '../components/Newsletter.jsx'
+import { Link } from '../components/SlashLink.jsx'
 import { useMeta } from '../hooks/useMeta.js'
+import chair from '../assets/images/home-pink-chair.png'
 import './Home.css'
 
 export default function Home() {
   useMeta({})
   return (
-    <>
-      <Masthead />
-      <div className="home-grid">
-        <div className="home-grid__journal"><JournalList /></div>
-        <div className="home-grid__hero"><HeroBook /></div>
-        <div className="home-grid__latest"><LatestList /></div>
-      </div>
-      <InfoBar />
-      <Newsletter />
-    </>
+    <section className="home-poster" aria-label="Offline Theory">
+      <h1 className="home-poster__title"><span>Offline</span><span>Theory</span></h1>
+      <img className="home-poster__chair" src={chair} alt="Pink furry chair" />
+      <p className="home-poster__dispatch">
+        <strong>Stay offline, in the know.</strong>
+        <span>A weekly dispatch on security, tech, and the internet.</span>
+      </p>
+      <Link className="home-poster__explore" to="/news">Explore Collection</Link>
+    </section>
   )
 }

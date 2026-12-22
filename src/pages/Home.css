@@ -1,56 +1,10 @@
-/* Let typography wrap instead of stretching the fr tracks past the reference widths. */
-.home-grid > * { min-width: 0; }
-
-.home-grid {
-  display: grid;
-  /* Reference at 1024px: 196 | 23 | 554 | 24 | 171 (gutters as tracks so they scale with the columns) */
-  grid-template-columns: 196fr 23fr 554fr 24fr 171fr;
-  align-items: start;
-  margin-top: -1px;
-  padding-bottom: 18px;
-  /* Layering: the whole grid (including the hand cutout) paints ABOVE the
-     masthead (z-index 1), so the hand can sit in front of the THEORY
-     lettering. position: relative does not move the grid; it only makes
-     this z-index apply. The masthead stays layer 1, the photo layer 2,
-     the hand (z-index 10 inside this grid) layer 3. */
-  position: relative;
-  z-index: 2;
-}
-.home-grid__journal { grid-column: 1; }
-.home-grid__hero { grid-column: 3; padding-top: 0; }
-.home-grid__latest { grid-column: 5; }
-.home-grid .col-label { height: 43px; }
-.home-grid .meta { font-size: 7.5px; line-height: 1.2; }
-
-/* Tablet: hero spans the top, journal and latest side by side beneath it */
-@media (max-width: 900px) {
-  .home-grid {
-    grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 28px; margin-top: 16px;
-  }
-  .home-grid__journal { grid-column: 1; }
-  .home-grid__latest { grid-column: 2; }
-  .home-grid__hero { grid-column: 1 / -1; grid-row: 1; }
-  .journal__title { max-width: none; font-size: 14px; line-height: 1.2; }
-  .latest__title { max-width: none; font-size: 17px; line-height: 1.2; }
-}
-
-/* Mobile: single column, hero → latest → journal */
-@media (max-width: 640px) {
-  /* The hand OVERLAPS the masthead here — do not re-introduce a clear gap.
-     The hand layer stays at the book's-corner alignment (top -9.890% of a
-     ~224px hero, so the hand's top sits ~22px above the hero) and the hero
-     is pulled up toward the masthead so the fingers/wrist reach INTO the
-     bottom of the THEORY lettering. Verified by rendering in a real browser
-     and measuring the actual positions: the O's ink bottom sits ~12px above
-     the masthead's bottom edge, so at margin-top 0px the hand's top overlaps
-     the O's bottom by ~10px (fingers into the bottom of the letters).
-     The hand is in front of the letters (see z-index in HeroBook.css).
-     The v2 value of 27px was wrong — it left a ~16px gap. */
-  .home-grid { grid-template-columns: 1fr; row-gap: 32px; margin-top: 0px; }
-  .home-grid__hero, .home-grid__latest, .home-grid__journal { grid-column: 1; }
-  .home-grid__latest { grid-row: 2; }
-  .home-grid__journal { grid-row: 3; }
-  /* keep the desktop crop so the whole book, hand and stone stay visible */
-  .hero-book__text { width: 76%; font-size: 3.7cqw; top: 30%; }
-  .hero-book__text hr { width: 30cqw; }
-}
+.home-poster{position:relative;height:calc(100svh - 64px);min-height:560px;overflow:hidden;background:#fff;color:#000;margin:0 calc(var(--margin) * -1)}
+.home-poster__title{position:absolute;left:50%;top:7%;transform:translateX(-50%);z-index:1;text-align:center;font:900 clamp(90px,17.5vw,330px)/.78 var(--font-display);letter-spacing:-.065em;text-transform:uppercase;white-space:nowrap}
+.home-poster__title span{display:block}
+.home-poster__chair{position:absolute;z-index:2;left:50%;bottom:0;transform:translateX(-50%);height:min(68svh,760px);width:auto;max-width:88vw;object-fit:contain;object-position:bottom}
+.home-poster__dispatch{position:absolute;z-index:3;left:28px;bottom:24px;font:600 10px/1.35 var(--font-sans);letter-spacing:.04em;text-transform:uppercase}
+.home-poster__dispatch strong,.home-poster__dispatch span{display:block}.home-poster__dispatch span{font-weight:500;text-transform:none;letter-spacing:0}
+.home-poster__explore{position:absolute;z-index:3;right:0;bottom:0;background:#000;color:#fff;padding:24px 54px;font:700 11px/1 var(--font-sans);letter-spacing:.18em;text-transform:uppercase}
+.home-poster__explore:hover{background:#333}
+@media(prefers-color-scheme:dark){.home-poster{background:#fff;color:#000}}
+@media(max-width:700px){.home-poster{height:calc(100svh - 58px);min-height:520px}.home-poster__title{top:9%;font-size:24vw}.home-poster__chair{height:58svh;max-width:96vw}.home-poster__dispatch{left:18px;bottom:84px;max-width:62vw}.home-poster__explore{left:0;right:0;text-align:center;padding:22px}}
