@@ -1,18 +1,98 @@
 {
   "feed": "offline-theory-watch",
   "version": "1.0.0",
-  "generatedAt": "2026-12-22T11:36:58.303Z",
-  "catalogVersion": "2026.12.18",
-  "catalogDateReleased": "2026-12-18T19:46:51.5617Z",
+  "generatedAt": "2026-12-22T19:21:43.318Z",
+  "catalogVersion": "2026.12.22",
+  "catalogDateReleased": "2026-12-22T17:44:22.387Z",
   "source": "CISA Known Exploited Vulnerabilities (KEV) catalog, plus curated vendor advisories for critical or exploited vulnerabilities not yet in KEV. CVSS scores and affected versions come from NVD where available; entries without a CVSS score were not yet enriched and are marked as not available, never estimated. Curated entries carry the vendor advisory as their source.",
   "counts": {
-    "total": 1861,
-    "withCvss": 1196,
+    "total": 1863,
+    "withCvss": 1226,
     "knownRansomware": 366,
     "curated": 0,
-    "dueSoon": 3
+    "dueSoon": 5
   },
   "advisories": [
+    {
+      "cveId": "CVE-2026-138442",
+      "vendor": "ServiceNow",
+      "product": "ServiceNow AI Platform",
+      "vulnerabilityName": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "description": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "dueDate": "2026-12-25",
+      "dateAdded": "2026-12-22",
+      "knownRansomwareCampaignUse": false,
+      "forensicTriage": true,
+      "cwes": [
+        "CWE-470"
+      ],
+      "notes": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "sourceUrls": [
+        "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
+      ],
+      "vendorSourceUrl": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "exploitationStatus": "known-exploited",
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 9.3,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "psirt@servicenow.com"
+      },
+      "affectedVersions": [
+        "AI Platform 0"
+      ],
+      "deploymentRisks": null,
+      "firstSeen": "2026-12-22",
+      "lastUpdated": "2026-12-22",
+      "revision": 1
+    },
+    {
+      "cveId": "CVE-2026-145459",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS",
+      "vulnerabilityName": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "description": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "dueDate": "2026-12-25",
+      "dateAdded": "2026-12-22",
+      "knownRansomwareCampaignUse": false,
+      "forensicTriage": true,
+      "cwes": [
+        "CWE-89"
+      ],
+      "notes": "https://support.apple.com/en-us/150281 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+      "sourceUrls": [
+        "https://support.apple.com/en-us/150281",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
+      ],
+      "vendorSourceUrl": "https://support.apple.com/en-us/150281",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+      "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "exploitationStatus": "known-exploited",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+      },
+      "affectedVersions": [
+        "iOS and iPadOS 0"
+      ],
+      "deploymentRisks": null,
+      "firstSeen": "2026-12-22",
+      "lastUpdated": "2026-12-22",
+      "revision": 1
+    },
     {
       "cveId": "CVE-2026-146857",
       "vendor": "Mitel",
@@ -219,7 +299,7 @@
       "vendor": "Acronis",
       "product": "Acronis Backup",
       "vulnerabilityName": "Acronis Backup Improper Authorization Vulnerability",
-      "description": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.",
+      "description": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collection that allows for local privilege escalation.",
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "dueDate": "2027-01-01",
       "dateAdded": "2026-12-18",
@@ -251,8 +331,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-18",
-      "lastUpdated": "2026-12-18",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2026-152079",
@@ -903,7 +983,7 @@
       "product": "Next.js",
       "vulnerabilityName": "Vercel Next.js Improper Authorization Vulnerability",
       "description": "\"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources.",
-      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "dueDate": "2026-12-19",
       "dateAdded": "2026-12-16",
       "knownRansomwareCampaignUse": false,
@@ -937,8 +1017,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-16",
-      "lastUpdated": "2026-12-16",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2025-4123",
@@ -3685,9 +3765,11 @@
       "cwes": [
         "CWE-356"
       ],
-      "notes": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-124194 ; https://nvd.nist.gov/vuln/detail/CVE-2026-124194",
+      "notes": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-124194 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-124194",
       "sourceUrls": [
         "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-124194",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-124194"
       ],
       "vendorSourceUrl": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-124194",
@@ -3708,8 +3790,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2026-125350",
@@ -5261,11 +5343,14 @@
       "cwes": [
         "CWE-290"
       ],
-      "notes": "https:/forums.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935 ; https://nvd.nist.gov/vuln/detail/CVE-2026-104935",
+      "notes": "https://forums.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-104935",
       "sourceUrls": [
+        "https://forums.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-104935"
       ],
-      "vendorSourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-104935",
+      "vendorSourceUrl": "https://forums.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-104935",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
@@ -5284,8 +5369,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2026-96951",
@@ -5301,9 +5386,11 @@
       "cwes": [
         "CWE-77"
       ],
-      "notes": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-96951 ; BOD 26-04: BOD 26-04: Prioritizing Security Updates Based on Risk | CISA ; Forensics Triage Requirements: BOD 26-04: Implementation Guidance for Prioritizing Security Updates Based on Risk | CISA ;  https://nvd.nist.gov/vuln/detail/CVE-2026-96951",
+      "notes": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-96951 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ;  https://nvd.nist.gov/vuln/detail/CVE-2026-96951",
       "sourceUrls": [
         "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-96951",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-96951"
       ],
       "vendorSourceUrl": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-96951",
@@ -5331,8 +5418,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2015-3306",
@@ -7322,7 +7409,7 @@
       "vendor": "Kludex",
       "product": "Starlette",
       "vulnerabilityName": "Kludex Starlette HTTP Request/Response Smuggling Vulnerability",
-      "description": "Kludex Starlette contains a HTTP request/response smuggling vulnerability that could allow attackers to inject paths into the host part, prepending the actual path leading to issues such as authentication bypass when the authentication depends on the reconstructed URL’s path. This vulnerability could be chaned with CVE-2026-42271.",
+      "description": "Kludex Starlette contains a HTTP request/response smuggling vulnerability that could allow attackers to inject paths into the host part, prepending the actual path leading to issues such as authentication bypass when the authentication depends on the reconstructed URL’s path. This vulnerability could be chained with CVE-2026-42271.",
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "dueDate": "2026-09-16",
       "dateAdded": "2026-09-02",
@@ -7360,8 +7447,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2026-49869",
@@ -12455,7 +12542,7 @@
     {
       "cveId": "CVE-2026-20122",
       "vendor": "Cisco",
-      "product": "Catalyst SD-WAN Manger",
+      "product": "Catalyst SD-WAN Manager",
       "vulnerabilityName": "Cisco Catalyst SD-WAN Manager Incorrect Use of Privileged APIs Vulnerability",
       "description": "Cisco Catalyst SD-WAN Manager contains an incorrect use of privileged APIs vulnerability due to improper file handling on the API interface of an affected system. An attacker could exploit this vulnerability by uploading a malicious file on the local file system. A successful exploit could allow the attacker to overwrite arbitrary files on the affected system and gain vmanage user privileges.",
       "requiredAction": "Please adhere to CISA’s guidelines to assess exposure and mitigate risks associated with Cisco SD-WAN devices as outlines in CISA’s Emergency Directive 26-03 (URL listed below in Notes) and CISA’s “Hunt & Hardening Guidance for Cisco SD-WAN Devices (URL listed below in Notes). Adhere to the applicable BOD 22-01 guidance for cloud services or discontinue use of the product if mitigations are not available.",
@@ -12498,8 +12585,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2026-20128",
@@ -17538,7 +17625,7 @@
       "cveId": "CVE-2025-54236",
       "vendor": "Adobe",
       "product": "Commerce and Magento",
-      "vulnerabilityName": "Adobe Commerce and Magento Improper Input Validation Vulnerability",
+      "vulnerabilityName": "Adobe Commerce and Magento Improper Input Validation Vulnerability",
       "description": "Adobe Commerce and Magento Open Source contain an improper input validation vulnerability that could allow an attacker to take over customer accounts through the Commerce REST API.",
       "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
       "dueDate": "2025-11-14",
@@ -17569,8 +17656,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2025-59287",
@@ -19579,9 +19666,9 @@
     {
       "cveId": "CVE-2025-8875",
       "vendor": "N-able",
-      "product": "N-Central",
-      "vulnerabilityName": "N-able N-Central Insecure Deserialization Vulnerability",
-      "description": "N-able N-Central contains an insecure deserialization vulnerability that could lead to command execution.",
+      "product": "N-central",
+      "vulnerabilityName": "N-able N-central Insecure Deserialization Vulnerability",
+      "description": "N-able N-central contains an insecure deserialization vulnerability that could lead to command execution.",
       "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
       "dueDate": "2025-08-20",
       "dateAdded": "2025-08-13",
@@ -19609,15 +19696,15 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2025-8876",
       "vendor": "N-able",
-      "product": "N-Central",
-      "vulnerabilityName": "N-able N-Central Command Injection Vulnerability",
-      "description": "N-able N-Central contains a command injection vulnerability via improper sanitization of user input.",
+      "product": "N-central",
+      "vulnerabilityName": "N-able N-central Command Injection Vulnerability",
+      "description": "N-able N-central contains a command injection vulnerability via improper sanitization of user input.",
       "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
       "dueDate": "2025-08-20",
       "dateAdded": "2025-08-13",
@@ -19645,8 +19732,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2007-0671",
@@ -28836,7 +28923,7 @@
       "cveId": "CVE-2014-0497",
       "vendor": "Adobe",
       "product": "Flash Player",
-      "vulnerabilityName": "Adobe Flash Player Integer Underflow Vulnerablity",
+      "vulnerabilityName": "Adobe Flash Player Integer Underflow Vulnerability",
       "description": "Adobe Flash Player contains an integer underflow vulnerability that allows a remote attacker to execute arbitrary code.",
       "requiredAction": "The impacted product is end-of-life (EoL) and/or end-of-service (EoS). Users should discontinue utilization of the product.",
       "dueDate": "2024-10-08",
@@ -28869,14 +28956,14 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2014-0502",
       "vendor": "Adobe",
       "product": "Flash Player",
-      "vulnerabilityName": "Adobe Flash Player Double Free Vulnerablity",
+      "vulnerabilityName": "Adobe Flash Player Double Free Vulnerability",
       "description": "Adobe Flash Player contains a double free vulnerability that allows a remote attacker to execute arbitrary code.",
       "requiredAction": "The impacted product is end-of-life (EoL) and/or end-of-service (EoS). Users should discontinue utilization of the product.",
       "dueDate": "2024-10-08",
@@ -28911,8 +28998,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2024-43461",
@@ -32518,7 +32605,7 @@
       "cveId": "CVE-2021-36380",
       "vendor": "Sunhillo",
       "product": "SureLine",
-      "vulnerabilityName": "Sunhillo SureLine OS Command Injection Vulnerablity",
+      "vulnerabilityName": "Sunhillo SureLine OS Command Injection Vulnerability",
       "description": "Sunhillo SureLine contains an OS command injection vulnerability that allows an attacker to cause a denial-of-service or utilize the device for persistence on the network via shell metacharacters in ipAddr or dnsAddr in /cgi/networkDiag.cgi.",
       "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
       "dueDate": "2024-03-26",
@@ -32550,8 +32637,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2023-21237",
@@ -43073,7 +43160,7 @@
       "vendor": "Linux",
       "product": "Kernel",
       "vulnerabilityName": "Linux Kernel Privilege Escalation Vulnerability",
-      "description": "Linux kernel fails to check all 64 bits of attr.config passed by user space, resulting to out-of-bounds access of the perf_swevent_enabled array in sw_perf_event_destroy(). Explotation allows for privilege escalation.",
+      "description": "Linux kernel fails to check all 64 bits of attr.config passed by user space, resulting to out-of-bounds access of the perf_swevent_enabled array in sw_perf_event_destroy(). Exploitation allows for privilege escalation.",
       "requiredAction": "Apply updates per vendor instructions.",
       "dueDate": "2022-10-06",
       "dateAdded": "2022-09-15",
@@ -43103,8 +43190,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2013-2596",
@@ -45643,7 +45730,7 @@
       "vendor": "Microsoft",
       "product": "PowerPoint",
       "vulnerabilityName": "Microsoft PowerPoint Buffer Overflow Vulnerability",
-      "description": "Microsoft PowerPoint contains a buffer overflow vulnerability that alllows for remote code execution.",
+      "description": "Microsoft PowerPoint contains a buffer overflow vulnerability that allows for remote code execution.",
       "requiredAction": "Apply updates per vendor instructions.",
       "dueDate": "2022-06-22",
       "dateAdded": "2022-06-08",
@@ -45672,8 +45759,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2010-2883",
@@ -47079,7 +47166,7 @@
       "vendor": "Microsoft",
       "product": "Internet Explorer",
       "vulnerabilityName": "Microsoft Internet Explorer Privilege Escalation Vulnerability",
-      "description": "Microsoft Internet Explorer cotains an unspecified vulnerability that allows remote attackers to gain privileges via a crafted web site.",
+      "description": "Microsoft Internet Explorer contains an unspecified vulnerability that allows remote attackers to gain privileges via a crafted web site.",
       "requiredAction": "Apply updates per vendor instructions.",
       "dueDate": "2022-06-15",
       "dateAdded": "2022-05-25",
@@ -47108,8 +47195,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2014-3153",
@@ -49394,8 +49481,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-1048",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Android Android kernel"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49423,8 +49518,17 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-30883",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "iOS and iPadOS unspecified",
+        "macOS unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49452,8 +49556,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-20821",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 6.5,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "IOS XR Software n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49481,8 +49593,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-22947",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 10,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Spring Cloud Gateway Spring cloud gateway versions 3.1.x prior to 3.1.1+, 3.0.x prior to 3.0.7+ and all old and unsupported versions"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49510,8 +49630,23 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-30525",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "USG FLEX 100(W) firmware 5.00 through 5.21 Patch 1",
+        "USG FLEX 200 firmware 5.00 through 5.21 Patch 1",
+        "USG FLEX 500 firmware 5.00 through 5.21 Patch 1",
+        "USG FLEX 700 firmware 5.00 through 5.21 Patch 1",
+        "ATP series firmware 5.10 through 5.21 Patch 1",
+        "VPN series firmware 4.60 through 5.21 Patch 1",
+        "USG FLEX 50(W) firmware 5.10 through 5.21 Patch 1",
+        "USG 20(W)-VPN firmware 5.10 through 5.21 Patch 1"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49539,8 +49674,21 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-1388",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "f5sirt@f5.com"
+      },
+      "affectedVersions": [
+        "BIG-IP 16.1.x",
+        "BIG-IP 15.1.x",
+        "BIG-IP 14.1.x",
+        "BIG-IP 13.1.x",
+        "BIG-IP 12.1.x",
+        "BIG-IP 11.6.x"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49568,8 +49716,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2014-0160",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49597,8 +49753,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2014-0322",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49626,8 +49790,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2014-4113",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49655,8 +49827,21 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2019-8506",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "iOS unspecified",
+        "tvOS unspecified",
+        "watchOS unspecified",
+        "Safari unspecified",
+        "iTunes for Windows unspecified",
+        "iCloud for Windows unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49684,8 +49869,17 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-1789",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "iOS and iPadOS unspecified",
+        "macOS unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49711,8 +49905,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2019-1003029",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.9,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Jenkins Script Security Plugin 1.53 and earlier"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49738,8 +49940,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-40450",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "Windows 10 Version 1809 10.0.0",
+        "Windows Server 2019 10.0.0",
+        "Windows Server 2019 (Server Core installation) 10.0.0",
+        "Windows 10 Version 1909 10.0.0",
+        "Windows 10 Version 21H1 10.0.0",
+        "Windows Server 2022 10.0.0",
+        "Windows 10 Version 2004 10.0.0",
+        "Windows Server version 2004 10.0.0",
+        "Windows 10 Version 20H2 10.0.0",
+        "Windows Server version 20H2 10.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49765,8 +49984,22 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2021-41357",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "Windows 10 Version 21H1 10.0.0",
+        "Windows Server 2022 10.0.0",
+        "Windows 10 Version 2004 10.0.0",
+        "Windows Server version 2004 10.0.0",
+        "Windows 10 Version 20H2 10.0.0",
+        "Windows Server version 20H2 10.0.0",
+        "Windows 11 version 21H2 10.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49794,8 +50027,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-0847",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "kernel Linux Kernel 5.17 rc6"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49823,8 +50064,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-21919",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "Windows 10 Version 1809 10.0.17763.0",
+        "Windows 10 Version 1809 10.0.0",
+        "Windows Server 2019 10.0.17763.0",
+        "Windows Server 2019 (Server Core installation) 10.0.17763.0",
+        "Windows 10 Version 1909 10.0.0",
+        "Windows 10 Version 21H1 10.0.0",
+        "Windows Server 2022 10.0.20348.0",
+        "Windows 10 Version 20H2 10.0.0",
+        "Windows Server version 20H2 10.0.0",
+        "Windows 11 version 21H2 10.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49852,8 +50110,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-26904",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "Windows 10 Version 1809 10.0.17763.0",
+        "Windows 10 Version 1809 10.0.0",
+        "Windows Server 2019 10.0.17763.0",
+        "Windows Server 2019 (Server Core installation) 10.0.17763.0",
+        "Windows 10 Version 1909 10.0.0",
+        "Windows 10 Version 21H1 10.0.0",
+        "Windows Server 2022 10.0.20348.0",
+        "Windows 10 Version 20H2 10.0.0",
+        "Windows Server version 20H2 10.0.0",
+        "Windows 11 version 21H2 10.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49881,8 +50156,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-29464",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49910,8 +50193,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2018-6882",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 6.1,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49939,8 +50230,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2019-3568",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "WhatsApp for Android 2.19.134",
+        "WhatsApp for Android unspecified",
+        "WhatsApp Business for Android 2.19.44",
+        "WhatsApp Business for Android unspecified",
+        "WhatsApp for iOS 2.19.51",
+        "WhatsApp for iOS unspecified",
+        "WhatsApp Business for iOS 2.19.51",
+        "WhatsApp Business for iOS unspecified",
+        "WhatsApp for Windows Phone 2.18.348",
+        "WhatsApp for Windows Phone unspecified"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49966,8 +50274,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-22718",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "source": "secure@microsoft.com"
+      },
+      "affectedVersions": [
+        "Windows 10 Version 1809 10.0.17763.0",
+        "Windows 10 Version 1809 10.0.0",
+        "Windows Server 2019 10.0.17763.0",
+        "Windows Server 2019 (Server Core installation) 10.0.17763.0",
+        "Windows 10 Version 1909 10.0.0",
+        "Windows 10 Version 21H1 10.0.0",
+        "Windows Server 2022 10.0.20348.0",
+        "Windows 10 Version 20H2 10.0.0",
+        "Windows Server version 20H2 10.0.0",
+        "Windows 11 version 21H2 10.0.0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -49995,8 +50320,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2007-3010",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -50024,8 +50357,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2010-5330",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -50053,8 +50394,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2014-0780",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Web Studio 7.1"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -50082,8 +50431,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2016-4523",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -50111,8 +50468,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2018-7841",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "Builder software version 1.3.4 U.motion Builder software version 1.3.4"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -50140,8 +50505,16 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2019-16057",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "n/a n/a"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -50169,8 +50542,25 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2019-3929",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "affectedVersions": [
+        "AirMedia, Barco WePresent, Extron ShareLink, Teq AV IT WIPS710, SHARP PN-L703WA, Optoma WPS-Pro, Blackbox HD WPS, InFocus LiteShow3, and InFocus LiteShow4. Crestron AM-100 firmware 1.6.0.2",
+        "AirMedia, Barco WePresent, Extron ShareLink, Teq AV IT WIPS710, SHARP PN-L703WA, Optoma WPS-Pro, Blackbox HD WPS, InFocus LiteShow3, and InFocus LiteShow4. Crestron AM-101 firmware 2.7.0.1",
+        "AirMedia, Barco WePresent, Extron ShareLink, Teq AV IT WIPS710, SHARP PN-L703WA, Optoma WPS-Pro, Blackbox HD WPS, InFocus LiteShow3, and InFocus LiteShow4. Barco wePresent WiPG-1000P firmware 2.3.0.10",
+        "AirMedia, Barco WePresent, Extron ShareLink, Teq AV IT WIPS710, SHARP PN-L703WA, Optoma WPS-Pro, Blackbox HD WPS, InFocus LiteShow3, and InFocus LiteShow4. Barco wePresent WiPG-1600W before firmware 2.4.1.19",
+        "AirMedia, Barco WePresent, Extron ShareLink, Teq AV IT WIPS710, SHARP PN-L703WA, Optoma WPS-Pro, Blackbox HD WPS, InFocus LiteShow3, and InFocus LiteShow4. Extron ShareLink 200/250 firmware 2.0.3.4",
+        "AirMedia, Barco WePresent, Extron ShareLink, Teq AV IT WIPS710, SHARP PN-L703WA, Optoma WPS-Pro, Blackbox HD WPS, InFocus LiteShow3, and InFocus LiteShow4. Teq AV IT WIPS710 firmware 1.1.0.7",
+        "AirMedia, Barco WePresent, Extron ShareLink, Teq AV IT WIPS710, SHARP PN-L703WA, Optoma WPS-Pro, Blackbox HD WPS, InFocus LiteShow3, and InFocus LiteShow4. SHARP PN-L703WA firmware 1.4.2.3",
+        "AirMedia, Barco WePresent, Extron ShareLink, Teq AV IT WIPS710, SHARP PN-L703WA, Optoma WPS-Pro, Blackbox HD WPS, InFocus LiteShow3, and InFocus LiteShow4. Optoma WPS-Pro firmware 1.0.0.5",
+        "AirMedia, Barco WePresent, Extron ShareLink, Teq AV IT WIPS710, SHARP PN-L703WA, Optoma WPS-Pro, Blackbox HD WPS, InFocus LiteShow3, and InFocus LiteShow4. Blackbox HD WPS firmware 1.0.0.5",
+        "AirMedia, Barco WePresent, Extron ShareLink, Teq AV IT WIPS710, SHARP PN-L703WA, Optoma WPS-Pro, Blackbox HD WPS, InFocus LiteShow3, and InFocus LiteShow4. InFocus LiteShow3 firmware 1.0.16"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
       "lastUpdated": "2026-12-08",
@@ -51651,7 +52041,7 @@
       "vendor": "Microsoft",
       "product": "Internet Explorer",
       "vulnerabilityName": "Microsoft Internet Explorer Memory Corruption Vulnerability",
-      "description": "The Microsoft JScript nd VBScript engines, as used in Internet Explorer and other products, allow attackers to execute remote code or cause a denial of service (memory corruption) via a crafted web site.",
+      "description": "The Microsoft JScript and VBScript engines, as used in Internet Explorer and other products, allow attackers to execute remote code or cause a denial of service (memory corruption) via a crafted web site.",
       "requiredAction": "Apply updates per vendor instructions.",
       "dueDate": "2022-04-18",
       "dateAdded": "2022-03-28",
@@ -51672,8 +52062,8 @@
       "affectedVersions": null,
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2016-7200",
@@ -56159,7 +56549,7 @@
     {
       "cveId": "CVE-2017-12231",
       "vendor": "Cisco",
-      "product": "IOS software",
+      "product": "IOS Software",
       "vulnerabilityName": "Cisco IOS Software Network Address Translation Denial-of-Service Vulnerability",
       "description": "A vulnerability in the implementation of Network Address Translation (NAT) functionality in Cisco IOS could allow an unauthenticated, remote attacker to cause a denial of service.",
       "requiredAction": "Apply updates per vendor instructions.",
@@ -56182,8 +56572,8 @@
       "affectedVersions": null,
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2017-12232",
@@ -56650,7 +57040,7 @@
     {
       "cveId": "CVE-2017-6744",
       "vendor": "Cisco",
-      "product": "IOS software",
+      "product": "IOS Software",
       "vulnerabilityName": "Cisco IOS Software SNMP Remote Code Execution Vulnerability",
       "description": "The Simple Network Management Protocol (SNMP) subsystem of Cisco IOS 1 contains a vulnerability that could allow an authenticated, remote attacker to remotely execute code on an affected system or cause an affected system to reload. An attacker could exploit these vulnerabilities by sending a crafted SNMP packet to an affected system via IPv4 or IPv6.",
       "requiredAction": "Apply updates per vendor instructions.",
@@ -56673,8 +57063,8 @@
       "affectedVersions": null,
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2017-8540",
@@ -58580,9 +58970,9 @@
     {
       "cveId": "CVE-2021-20038",
       "vendor": "SonicWall",
-      "product": "SMA 100 Appliances",
-      "vulnerabilityName": "SonicWall SMA 100 Appliances Stack-Based Buffer Overflow Vulnerability",
-      "description": "SonicWall SMA 100 devies are vulnerable to an unauthenticated stack-based buffer overflow vulnerability where exploitation can result in code execution.",
+      "product": "SMA100 Appliances",
+      "vulnerabilityName": "SonicWall SMA100 Appliances Stack-Based Buffer Overflow Vulnerability",
+      "description": "SonicWall SMA100 devies are vulnerable to an unauthenticated stack-based buffer overflow vulnerability where exploitation can result in code execution.",
       "requiredAction": "Apply updates per vendor instructions.",
       "dueDate": "2022-02-11",
       "dateAdded": "2022-01-28",
@@ -58603,8 +58993,8 @@
       "affectedVersions": null,
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2022-22587",
@@ -60087,7 +60477,7 @@
       "vendor": "Apache",
       "product": "Apache",
       "vulnerabilityName": "Apache HTTP Server-Side Request Forgery (SSRF)",
-      "description": "A crafted request uri-path can cause mod_proxy to forward the request to an origin server choosen by the remote user. This issue affects Apache HTTP Server 2.4.48 and earlier.",
+      "description": "A crafted request uri-path can cause mod_proxy to forward the request to an origin server chosen by the remote user. This issue affects Apache HTTP Server 2.4.48 and earlier.",
       "requiredAction": "Apply updates per vendor instructions.",
       "dueDate": "2021-12-15",
       "dateAdded": "2021-12-01",
@@ -60108,8 +60498,8 @@
       "affectedVersions": null,
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2021-44077",
@@ -61501,9 +61891,9 @@
     {
       "cveId": "CVE-2018-7600",
       "vendor": "Drupal",
-      "product": "Drupal Core",
-      "vulnerabilityName": "Drupal Core Remote Code Execution Vulnerability",
-      "description": "Drupal Core contains a remote code execution vulnerability that could allow an attacker to exploit multiple attack vectors on a Drupal site, resulting in complete site compromise.",
+      "product": "Drupal core",
+      "vulnerabilityName": "Drupal core Remote Code Execution Vulnerability",
+      "description": "Drupal core contains a remote code execution vulnerability that could allow an attacker to exploit multiple attack vectors on a Drupal site, resulting in complete site compromise.",
       "requiredAction": "Apply updates per vendor instructions.",
       "dueDate": "2022-05-03",
       "dateAdded": "2021-11-03",
@@ -61524,8 +61914,8 @@
       "affectedVersions": null,
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2018-8653",
@@ -63852,7 +64242,7 @@
       "cveId": "CVE-2020-16013",
       "vendor": "Google",
       "product": "Chromium V8",
-      "vulnerabilityName": "Google Chromium V8 Incorrect Implementation Vulnerabililty",
+      "vulnerabilityName": "Google Chromium V8 Incorrect Implementation Vulnerability",
       "description": "Google Chromium V8 Engine contains an inappropriate implementation vulnerability that allows a remote attacker to potentially exploit heap corruption via a crafted HTML page. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.",
       "requiredAction": "Apply updates per vendor instructions.",
       "dueDate": "2022-05-03",
@@ -63874,8 +64264,8 @@
       "affectedVersions": null,
       "deploymentRisks": null,
       "firstSeen": "2026-12-08",
-      "lastUpdated": "2026-12-08",
-      "revision": 1
+      "lastUpdated": "2026-12-22",
+      "revision": 2
     },
     {
       "cveId": "CVE-2020-16017",
