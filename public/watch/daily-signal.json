@@ -2,179 +2,19 @@
   "feed": "offline-theory-daily-signal",
   "version": "1.0.0",
   "date": "2026-12-21",
-  "generatedAt": "2026-12-21T22:41:43.033Z",
+  "generatedAt": "2026-12-22T04:00:02.846Z",
   "source": "CISA Known Exploited Vulnerabilities catalog and curated vendor advisories, enriched with NVD CVSS data where available.",
   "summary": {
     "newToday": 0,
     "updatedToday": 0,
-    "dueSoon": 11,
-    "urgent": 712,
+    "dueSoon": 3,
+    "urgent": 706,
     "urgentShown": 25,
     "totalTracked": 1861
   },
   "newToday": [],
   "updatedToday": [],
   "dueSoon": [
-    {
-      "cveId": "CVE-2026-146857",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab SQL Injection Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 7.2,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146859",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab OS Command Injection Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 7.2,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146868",
-      "vendor": "Mitel",
-      "product": "MiCollab and MiVoice",
-      "vulnerabilityName": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 9.9,
-        "baseSeverity": "CRITICAL",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146879",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 6.5,
-        "baseSeverity": "MEDIUM",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146888",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab OS Command Injection Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 9,
-        "baseSeverity": "CRITICAL",
-        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-155111",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 8.1,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-155112",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab OS Command Injection Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 8.8,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-155117",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab Untrusted Search Path Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 7.8,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
     {
       "cveId": "CVE-2026-0342",
       "vendor": "Palo Alto Networks",
@@ -237,166 +77,6 @@
     }
   ],
   "urgent": [
-    {
-      "cveId": "CVE-2026-146868",
-      "vendor": "Mitel",
-      "product": "MiCollab and MiVoice",
-      "vulnerabilityName": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 9.9,
-        "baseSeverity": "CRITICAL",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146888",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab OS Command Injection Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 9,
-        "baseSeverity": "CRITICAL",
-        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-155112",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab OS Command Injection Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 8.8,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-155111",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 8.1,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-155117",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab Untrusted Search Path Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 7.8,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146857",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab SQL Injection Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 7.2,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146859",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab OS Command Injection Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 7.2,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146879",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "vulnerabilityName": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 6.5,
-        "baseSeverity": "MEDIUM",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-        "source": "cve@mitre.org"
-      },
-      "dueDate": "2026-12-21",
-      "dateAdded": "2026-12-18",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
     {
       "cveId": "CVE-2026-144435",
       "vendor": "F5",
@@ -516,6 +196,26 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
       "vendorSourceUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+    },
+    {
+      "cveId": "CVE-2026-146868",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "vulnerabilityName": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.9,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "source": "cve@mitre.org"
+      },
+      "dueDate": "2026-12-21",
+      "dateAdded": "2026-12-18",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
+      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
     },
     {
       "cveId": "CVE-2022-0342",
@@ -736,81 +436,149 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406",
       "vendorSourceUrl": "https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved"
+    },
+    {
+      "cveId": "CVE-2026-133303",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "vulnerabilityName": "Mitel MiCollab XML Injection Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "dueDate": "2026-11-28",
+      "dateAdded": "2026-11-25",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133303",
+      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"
+    },
+    {
+      "cveId": "CVE-2026-133323",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "vulnerabilityName": "Mitel MiCollab OS Command Injection Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "dueDate": "2026-11-28",
+      "dateAdded": "2026-11-25",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133323",
+      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"
+    },
+    {
+      "cveId": "CVE-2026-133469",
+      "vendor": "Vates",
+      "product": "Xen Orchestra",
+      "vulnerabilityName": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "security-advisories@github.com"
+      },
+      "dueDate": "2026-11-28",
+      "dateAdded": "2026-11-25",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133469",
+      "vendorSourceUrl": "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/"
+    },
+    {
+      "cveId": "CVE-2026-131914",
+      "vendor": "Idunno",
+      "product": "AntiCsrf",
+      "vulnerabilityName": "Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "dueDate": "2026-11-27",
+      "dateAdded": "2026-11-24",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-131914",
+      "vendorSourceUrl": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md"
+    },
+    {
+      "cveId": "CVE-2026-132165",
+      "vendor": "Drupal",
+      "product": "Core",
+      "vulnerabilityName": "Drupal Core Remote Code Execution Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "dueDate": "2026-11-27",
+      "dateAdded": "2026-11-24",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-132165",
+      "vendorSourceUrl": "https://www.drupal.org/sa-core-2026-017"
+    },
+    {
+      "cveId": "CVE-2026-133968",
+      "vendor": "Project MONAI",
+      "product": "MONAI Label",
+      "vulnerabilityName": "Project MONAI MONAI Label Path Traversal Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "cve@mitre.org"
+      },
+      "dueDate": "2026-11-26",
+      "dateAdded": "2026-11-23",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133968",
+      "vendorSourceUrl": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94"
+    },
+    {
+      "cveId": "CVE-2024-3157",
+      "vendor": "Google",
+      "product": "Chromium",
+      "vulnerabilityName": "Google Chromium Out-of-Bounds Write Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.6,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
+      "dueDate": "2026-12-30",
+      "dateAdded": "2026-12-16",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
+      "vendorSourceUrl": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"
     }
   ],
   "actionsToday": [
-    {
-      "cveId": "CVE-2026-146868",
-      "vendor": "Mitel",
-      "product": "MiCollab and MiVoice",
-      "dueDate": "2026-12-21",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146888",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "dueDate": "2026-12-21",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-155112",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "dueDate": "2026-12-21",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-155111",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "dueDate": "2026-12-21",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-155117",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "dueDate": "2026-12-21",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146857",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "dueDate": "2026-12-21",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146859",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "dueDate": "2026-12-21",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
-    {
-      "cveId": "CVE-2026-146879",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "dueDate": "2026-12-21",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
-      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    },
     {
       "cveId": "CVE-2026-144435",
       "vendor": "F5",
@@ -864,6 +632,15 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
       "vendorSourceUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+    },
+    {
+      "cveId": "CVE-2026-146868",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "dueDate": "2026-12-21",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
+      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
     },
     {
       "cveId": "CVE-2022-0342",
@@ -963,6 +740,69 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406",
       "vendorSourceUrl": "https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved"
+    },
+    {
+      "cveId": "CVE-2026-133303",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "dueDate": "2026-11-28",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133303",
+      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"
+    },
+    {
+      "cveId": "CVE-2026-133323",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "dueDate": "2026-11-28",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133323",
+      "vendorSourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"
+    },
+    {
+      "cveId": "CVE-2026-133469",
+      "vendor": "Vates",
+      "product": "Xen Orchestra",
+      "dueDate": "2026-11-28",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133469",
+      "vendorSourceUrl": "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/"
+    },
+    {
+      "cveId": "CVE-2026-131914",
+      "vendor": "Idunno",
+      "product": "AntiCsrf",
+      "dueDate": "2026-11-27",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-131914",
+      "vendorSourceUrl": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md"
+    },
+    {
+      "cveId": "CVE-2026-132165",
+      "vendor": "Drupal",
+      "product": "Core",
+      "dueDate": "2026-11-27",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-132165",
+      "vendorSourceUrl": "https://www.drupal.org/sa-core-2026-017"
+    },
+    {
+      "cveId": "CVE-2026-133968",
+      "vendor": "Project MONAI",
+      "product": "MONAI Label",
+      "dueDate": "2026-11-26",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-133968",
+      "vendorSourceUrl": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94"
+    },
+    {
+      "cveId": "CVE-2024-3157",
+      "vendor": "Google",
+      "product": "Chromium",
+      "dueDate": "2026-12-30",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
+      "vendorSourceUrl": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"
     }
   ]
 }
