@@ -71,3 +71,12 @@
   .search-dialog__title{font-size:15px}
   .search-dialog__card{max-height:58dvh;border-radius:22px}
 }
+
+/* Space parity Dec 23: pill/card definition on white, readable labels */
+.search-dialog__pill,.search-dialog__card{border:1px solid rgba(0,0,0,.16)}
+.search-dialog__count,.search-dialog__section{color:#595959}
+.search-dialog__pill input::placeholder{color:#595959}
+@media(max-height:520px){
+ .search-dialog{margin-top:14px}
+ .search-dialog__card{max-height:calc(100dvh - 112px)}
+}

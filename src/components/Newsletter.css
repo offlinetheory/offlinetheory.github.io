@@ -39,3 +39,7 @@
 
 .newsletter{background:#fff;color:#000}
 @media(max-width:640px){.newsletter__embed{max-width:100%}.newsletter__title{line-height:1.35}}
+
+/* Space parity Dec 23: newsletter on black Threat Map */
+.app-shell--threat-map .newsletter{background:#000;color:#fff}
+.app-shell--threat-map .newsletter__embed{background:#fff;padding:6px}
