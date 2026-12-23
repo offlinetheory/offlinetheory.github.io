@@ -31,7 +31,8 @@ export default function LearnPage({ legacy }) {
             {guides.map((a, i) => (
               <li key={a.slug}>
                 <Link to={`/article/${a.slug}`} className={i === active ? 'is-active' : ''}
-                  onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+                  onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
+                  onClick={(e) => { if (window.matchMedia('(hover: none)').matches && i !== active) { e.preventDefault(); setActive(i) } }}>
                   <span>/{String(i + 1).padStart(2, '0')}</span><strong>{a.title}</strong>
                 </Link>
               </li>

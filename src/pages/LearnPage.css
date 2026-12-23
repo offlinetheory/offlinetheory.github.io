@@ -46,3 +46,14 @@
  .learn-intro{margin:4px 0 20px}
  .learn-training ol{grid-template-columns:1fr 1fr}
 }
+
+/* Mobile pictures Dec 23: guide cover visible early, tap selects */
+@media(max-width:760px){
+ .learn-guides{display:flex;flex-direction:column;gap:0}
+ .learn-guides__left{display:contents}
+ .learn-intro{order:1}.learn-counter{order:2}.learn-guides h1{order:3;font-size:56px}
+ .learn-guides__cover{order:4;margin:14px 0 6px}
+ .learn-guides__cover img{height:auto;aspect-ratio:3/2;max-height:30dvh;width:100%;object-fit:contain}
+ .learn-guides ol{order:5;margin-top:10px}
+ .learn-training img{display:block}
+}

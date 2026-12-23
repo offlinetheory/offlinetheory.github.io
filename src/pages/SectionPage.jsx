@@ -21,6 +21,7 @@ const subject = (a) => {
   }
   return (picked.join(' ') || words[0]).toUpperCase()
 }
+const coarseTap = () => typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches
 const cover = (a, cls, sizes) => {
   const t = a.thumb && THUMBS[a.thumb]
   return t ? <img className={cls} src={t.src} srcSet={t.srcSet} sizes={sizes} alt={t.alt || ''} loading="lazy" decoding="async" /> : null
@@ -39,14 +40,15 @@ function NewsPage({ items }) {
         {shown.map((a, i) => (
           <li key={a.slug} className={i === 5 ? 'is-band' : ''} style={{ '--shift': `${[0,4,1,6,2,0,5,1,4,2][i]}vw` }}>
             <Link to={`/article/${a.slug}`} className={i === active ? 'is-active' : ''}
-              onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+              onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
+              onClick={(e) => { if (coarseTap() && i !== active) { e.preventDefault(); setActive(i) } }}>
               <small>{String(i + 1).padStart(2, '0')} / {formatDate(a.date)}</small>
               <span>{subject(a)}</span>
             </Link>
           </li>
         ))}
       </ol>
-      <p className="news-stack__caption"><strong>{story.title}</strong><span>{story.dek}</span></p>
+      <p className="news-stack__caption"><strong>{story.title}</strong><span>{story.dek}</span><Link className="mobile-open" to={`/article/${story.slug}`}>Open →</Link></p>
     </section>
   )
 }
@@ -66,7 +68,8 @@ function AnalysisPage({ items }) {
     <section className="analysis-wheel" aria-label="Analysis"
       onMouseMove={onMove} onMouseLeave={() => { setHover(null); lastY.current = null }}>
       <h1 className="sr-only">Analysis</h1>
-      {hover !== null && cover(items[hover], 'analysis-wheel__picture', '40vw')}
+      {cover(items[activeIndex], `analysis-wheel__picture${hover !== null ? ' is-visible' : ''}`, '40vw')}
+      <Link className="analysis-wheel__open mobile-open" to={`/article/${items[activeIndex].slug}`}>Open {subject(items[activeIndex])} →</Link>
       <ol>
         {rows.map((a, i) => {
           const rel = i - 7 - (offset - Math.round(offset))
@@ -75,7 +78,8 @@ function AnalysisPage({ items }) {
           return (
             <li key={i} style={{ transform: `translateX(${Math.abs(rel) * 0.8}vw) rotate(${rel * 2.2}deg)`, opacity: Math.max(.85, 1 - Math.abs(rel) * .02) }}>
               <Link to={`/article/${article.slug}`} className={articleIndex === activeIndex && Math.abs(rel) < 1.6 ? 'is-active' : ''}
-                onMouseEnter={() => setHover(articleIndex)} onFocus={() => setHover(articleIndex)}>
+                onMouseEnter={() => setHover(articleIndex)} onFocus={() => setHover(articleIndex)}
+                onClick={(e) => { if (coarseTap() && articleIndex !== activeIndex) { e.preventDefault(); setHover(articleIndex) } }}>
                 {subject(article)}<sup>{String(articleIndex + 1).padStart(2, '0')}</sup>
               </Link>
             </li>
@@ -92,12 +96,13 @@ function ToolsPage({ items }) {
   return (
     <section className="tools-schedule" aria-label="Tools">
       <h1 className="sr-only">Tools</h1>
-      <div className="tools-schedule__cover">{cover(all[active], '', '34vw')}</div>
+      <figure className="tools-schedule__cover">{cover(all[active], '', '34vw')}<figcaption><span>{all[active].title}</span><Link className="mobile-open" to={`/article/${all[active].slug}`}>Open →</Link></figcaption></figure>
       <ol>
         {all.map((a, i) => (
           <li key={a.slug}>
             <Link to={`/article/${a.slug}`} className={i === active ? 'is-active' : ''}
-              onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+              onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
+              onClick={(e) => { if (coarseTap() && i !== active) { e.preventDefault(); setActive(i) } }}>
               <span>{String(i + 1).padStart(2, '0')}<small>{formatDate(a.date)}</small></span>
               <strong>{subject(a)}</strong>
               <em>{a.title}</em>
