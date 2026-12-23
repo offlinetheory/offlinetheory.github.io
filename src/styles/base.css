@@ -120,3 +120,93 @@ h2.label, h3.label {
 body{background:#fff;color:#000}
 .app-shell--threat-map{background:#000;color:#fff}
 @media(max-width:640px){.page{padding:0 18px}}
+
+/* Article / advisory readability in device dark mode (Dec 23, 2026).
+   Poster pages are white with black type in both modes, but nested
+   token-based components (incident card, timeline, quiz, related rows,
+   Watch detail facts) still read the dark tokens: near-black card
+   backgrounds under the article's black text. Scope the light tokens
+   to these reading surfaces so every nested component renders light.
+   Threat Map is untouched: it has its own black shell tokens. */
+.article,.watch-detail,.signal-page,.search-page{
+  --bg:#fff;--ink:#000;--gray:#55524c;--gray-light:#6e6b66;
+  --beige:#f2efe8;--beige-dark:#000;--rule:#000;--ink-soft:#1c1a17;
+  --shadow:rgba(0,0,0,.12);--backdrop:rgba(0,0,0,.35);--btn-hover:#2a2a2a;
+  --status-resolved-bg:#dcebdd;--status-resolved-ink:#21512b;
+  --status-ongoing-bg:#f4dcd6;--status-ongoing-ink:#7e281b;
+  --status-investigating-bg:#f3e6c6;--status-investigating-ink:#5f450d;
+  --status-monitoring-bg:#dde5ee;--status-monitoring-ink:#24405f;
+  --quiz-ok-border:#2f6b3a;--quiz-ok-bg:#e8efe4;--quiz-ok-ink:#21512b;
+  --quiz-bad-border:#b8462a;--quiz-bad-bg:#f6e3dc;--quiz-bad-ink:#7e281b;
+  background:#fff;color:#000;color-scheme:light;
+}
+.article a,.watch-detail a,.signal-page a,.search-page a{color:#000}
+.article-body a,.watch-detail__sources a,.signal-actions__links a{text-decoration:underline;text-underline-offset:3px}
+/* Incident / facts card: light card, black border and text. */
+.article .incident{background:#fff;color:#000;border:2px solid #000;border-radius:0}
+.article .incident__eyebrow,.article .incident__title,.article .incident__subtitle,
+.article .incident__fact dd,.article .incident__services-h{color:#000}
+.article .incident__fact dt,.article .incident__note{color:#55524c}
+.article .incident__facts{border-bottom:1px solid #000}
+.article .incident__chips li{background:#fff;color:#000;border:1px solid #000}
+.article .incident__status{border:1px solid currentColor}
+/* Timeline */
+.article .timeline{border-top:2px solid #000;border-bottom:2px solid #000;color:#000}
+.article .timeline__label,.article .timeline__date,.article .timeline__hint{color:#55524c}
+.article .timeline__title{color:#55524c}
+.article .timeline__step.is-active .timeline__title,.article .timeline__btn:hover .timeline__title,
+.article .timeline__step.is-active .timeline__date,.article .timeline__text{color:#000}
+.article .timeline__track{background:#c9c4b8}
+.article .timeline__fill,.article .timeline__step.is-done .timeline__dot,
+.article .timeline__step.is-active .timeline__dot{background:#000}
+.article .timeline__dot{border-color:#000;background:#fff}
+.article .timeline__step.is-active .timeline__dot{box-shadow:0 0 0 4px #fff,0 0 0 5px #000}
+/* Body blocks that kept old article__ classes */
+.article__disclosure,.article__downloads{border:2px solid #000;background:#fff;color:#000;padding:18px;margin:24px 0}
+.article__downloads a{text-decoration:underline;text-underline-offset:3px}
+.article__table-wrap{overflow:auto}
+.article__table{border-collapse:collapse;width:100%}
+.article__table th,.article__table td{border-top:1px solid #000;padding:10px;text-align:left;color:#000}
+.article__table caption{text-align:left;font-weight:700;padding:10px 0}
+.article-fiction{border:1px dashed #000;padding:12px;color:#000}
+/* Pull quote, tags, related, next story: light with black borders. */
+.article-body blockquote,.article-analysis-grid blockquote,.article-story-text blockquote{color:#000;border-top:3px solid #000}
+.article-tags a{border:1px solid #000;color:#000;background:#fff}
+.article-next{background:#fff;color:#000;border-top:3px solid #000;border-bottom:3px solid #000}
+.article-related{color:#000}
+.article .article-row{border-top:1px solid #000}
+.article .article-row__dek{color:#1c1a17}
+.article .article-row__title,.article .article-row__num,.article .article-row__read{color:#000}
+/* Quiz (training episodes) */
+.article .quiz{border-top:2px solid #000;color:#000}
+.article .quiz__lock{border:1px dashed #000;background:#fff;color:#000}
+.article .quiz__progress{background:#e6e1d5}
+.article .quiz__progress span{background:#000}
+.article .quiz__opt{border:1px solid #000;color:#000;background:#fff}
+.article .quiz__opt input{accent-color:#000}
+/* Newsletter + footer on reading pages stay light. */
+.article .newsletter,.watch-detail .newsletter,.signal-page .newsletter{background:#fff;color:#000}
+.site-footer{background:#fff;color:#444;border-top-color:#000}
+.site-footer a{color:#444}
+.site-footer a:hover{color:#000}
+.app-shell--threat-map .site-footer{background:#000;color:#fff}
+.app-shell--threat-map .site-footer a{color:#fff}
+/* Watch detail / Daily Signal / search page facts and borders. */
+.watch-detail__facts,.watch-detail__section,.signal-section,.signal-actions__list li{border-color:#000}
+.watch-detail__facts dt,.watch-detail__section h2,.watch-detail__cwe,.watch-detail__meta,
+.signal-date,.signal-section h2,.signal-empty,.signal-actions__who{color:#55524c}
+.watch-detail__facts dd,.watch-detail__section p,.signal-actions__cve{color:#000}
+.page-header{border-bottom-color:#000;color:#000}
+.page-header__meta{color:#55524c}
+.search-page__form input{border:1px solid #000;background:#fff;color:#000}
+.search-page__form input::placeholder{color:#6e6b66}
+.search-page__suggest{color:#55524c}
+.search-page__suggest button{border:1px solid #000;color:#000;background:#fff}
+.search-page .btn{background:#000;color:#fff;border-color:#000}
+.search-page .btn--ghost{background:#fff;color:#000}
+.watch-detail .btn,.signal-page .btn{background:#000;color:#fff;border-color:#000}
+.watch-detail .btn--ghost,.signal-page .btn--ghost{background:#fff;color:#000}
+.article .article-next{background:#fff;color:#000}
+.article .article-next strong,.article .article-next span{color:#000}
+@media(min-width:1100px){.article .incident,.article .timeline{margin-left:0!important;margin-right:0!important}}
+.article .incident__chips,.article .article-tags{list-style:none}
