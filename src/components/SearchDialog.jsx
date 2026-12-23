@@ -6,6 +6,7 @@ import { CloseIcon, Arrow } from './Icons.jsx'
 import './SearchDialog.css'
 
 const PAGES = [
+  ['Home', '/', 'Offline Theory'],
   ['News', '/news', 'Section'], ['Analysis', '/analysis', 'Section'], ['Tools', '/tools', 'Section'],
   ['Threat Map', '/threat-map', 'Live map'], ['The Watch', '/watch', 'Advisories'],
   ['Daily Signal', '/watch/daily-signal', 'The Watch'], ['Learn', '/learn', 'Guides and training'],
@@ -57,11 +58,16 @@ export default function SearchDialog({ open, onClose }) {
         </div>
         <form role="search" onSubmit={(e) => e.preventDefault()} className="search-dialog__form">
           <label htmlFor="site-search" className="sr-only">Search pages, articles and advisories</label>
-          <input ref={inputRef} id="site-search" type="search" placeholder="Search" value={q}
-            onChange={(e) => setQ(e.target.value)} autoComplete="off" />
+          <input ref={inputRef} id="site-search" type="search" placeholder="Search pages, articles, advisories" value={q}
+            onChange={(e) => setQ(e.target.value)} autoComplete="off" enterKeyHint="search" />
+          {q && (
+            <button type="button" className="search-dialog__clear"
+              onClick={() => { setQ(''); inputRef.current?.focus() }}>Clear</button>
+          )}
         </form>
         <div className="search-dialog__results" aria-live="polite">
-          <p className="meta">{results.length} indexed</p>
+          <p className="meta">{q.trim() ? `${results.length} result${results.length === 1 ? '' : 's'}` : `${results.length} indexed`}</p>
+          {results.length === 0 && <p className="search-dialog__empty">No matches. Try a page, article, vendor, or CVE.</p>}
           <ul>
             {results.map((r, i) => (
               <li key={`${r.to}-${r.title}`}>
