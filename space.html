@@ -3051,6 +3051,56 @@ nav.menu button.active{font-weight:800;text-decoration:underline;text-underline-
 @media (prefers-reduced-motion:reduce){
   .search-panel{transition:none}
 }
+
+/* Space panel size parity Dec 23: cap and center the exact Space
+   composition instead of stretching it to a wide desktop viewport.
+   The reference panel is about 1280x940; below that it scales down
+   proportionally, and phones keep the full-width Space layout. */
+:root{
+  --stage-w:min(1280px,100vw,calc(100dvh * 1.3617));
+  --stage-h:100dvh;
+  --stage-top:0px;
+  --stage-left:calc((100vw - var(--stage-w)) / 2);
+}
+body{background:#fff}
+.stage{width:var(--stage-w);height:100dvh;margin:0 auto}
+.news-field,.threat-field,.tools-field,.watch-field,.guides-field,
+.analysis-field,.article-field,.services-field,.about-field{
+  width:var(--stage-w);margin-left:auto;margin-right:auto;
+}
+.analysis-page,.a-article-page{left:var(--stage-left);width:var(--stage-w)}
+.page,.search-page{left:var(--stage-left);right:auto;width:var(--stage-w)}
+@media (min-width:761px){
+  .stage,.news-field,.threat-field,.tools-field,.watch-field,.guides-field,
+  .analysis-field{
+    height:min(100dvh,940px);
+    margin-top:calc(max(0px,(100dvh - 940px) / 2));
+  }
+  .analysis-page,.a-article-page,.page,.search-page{
+    top:calc(max(0px,(100dvh - 940px) / 2));
+    height:min(100dvh,940px);
+  }
+  nav.menu,.news-menu,.analysis-menu,.threat-menu,.tools-menu,.watch-menu,
+  .guides-menu,.services-menu,.about-menu,.article-menu,
+  .a-article-top .analysis-menu{top:50px}
+  .search-btn{top:calc(50px - var(--pad))}
+  .headline{
+    top:172px;
+    font-size:14.85cqw;
+    line-height:.86;
+    transform:translateX(-50%) scaleX(.89);
+  }
+  .stage>img.chair{
+    width:132cqw;
+    left:50.5%;
+    top:5.2%;
+  }
+  .intro{bottom:32px;left:28px;width:210px;font-size:10px}
+  .explore-btn{bottom:32px}
+}
+@media (max-width:760px){
+  :root{--stage-w:100vw;--stage-left:0px}
+}
 </style>
 </head>
 <body>
