@@ -30,12 +30,11 @@ const cover = (a, cls, sizes) => {
 function NewsPage({ items }) {
   const [active, setActive] = useState(0)
   const shown = items.slice(0, 10)
-  const story = shown[active]; const next = shown[(active + 1) % shown.length]
+  const story = shown[active]
   return (
     <section className="news-stack" aria-label="News">
       <h1 className="sr-only">News</h1>
-      <div className="news-stack__cover news-stack__cover--left">{cover(story, '', '30vw')}</div>
-      <div className="news-stack__cover news-stack__cover--right">{cover(next, '', '30vw')}</div>
+      <div className="news-stack__cover news-stack__cover--right">{cover(story, '', '30vw')}</div>
       <ol>
         {shown.map((a, i) => (
           <li key={a.slug} className={i === 5 ? 'is-band' : ''} style={{ '--shift': `${[0,4,1,6,2,0,5,1,4,2][i]}vw` }}>

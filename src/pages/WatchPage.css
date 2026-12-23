@@ -107,3 +107,18 @@
  .watch-micro input{width:42vw}
  .watch-bar span{width:100%}
 }
+
+/* Space parity fix2 Dec 23: timetable bottom rows fully inside one screen */
+@media(min-width:1101px){
+ .watch-timetable{padding:12px var(--margin) 14px}
+ .watch-title-row h1{font-size:min(9.2vw,11.5vh,160px)}
+ .watch-mark{font-size:min(2.7vw,3.6vh,44px)}
+ .watch-band{margin-top:10px}
+ .watch-col h2{font-size:min(2.2vw,3.4vh,42px);margin:6px 0 8px}
+ .watch-col li a{padding:3px 0;font-size:11.5px;line-height:1.25}
+ .watch-col strong{font-size:clamp(11px,1.35vh,12.5px);line-height:1.25}
+ .watch-col strong small,.watch-col strong em{font-size:9.5px;line-height:1.25}
+ .watch-col:nth-child(2){margin-top:44px!important}
+ .watch-col:nth-child(4){margin-top:50px!important}
+ .watch-strip{padding-top:10px;font-size:12.5px}
+}

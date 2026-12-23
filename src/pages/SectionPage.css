@@ -185,3 +185,18 @@
  .tools-schedule__cover{justify-content:flex-end}
  .tools-schedule__cover img{width:100%;max-width:88vw}
 }
+
+/* Space parity fix2 Dec 23: single active News cover, caption clear of last row */
+@media(min-width:761px){
+ .news-stack ol{height:calc(100% - 144px)}
+ .news-stack a{font-size:min(5.5vw,6.9vh,104px)}
+ .news-stack__cover--left{display:none}
+ .news-stack__cover--right{display:block;right:28px;top:44%;bottom:auto;left:auto;transform:translateY(-50%);width:min(22vw,36vh,340px)}
+ .news-stack__caption{left:28px;bottom:18px;max-width:min(36vw,540px);max-height:132px;overflow:hidden}
+}
+@media(max-width:760px){
+ .news-stack ol{height:calc(100% - 172px)}
+ .news-stack__cover--left{display:none}
+ .news-stack__cover--right{display:block;width:40vw;left:auto;right:18px;top:auto;bottom:18px;transform:none}
+ .news-stack__caption{right:46vw;bottom:18px;max-height:140px;overflow:hidden}
+}

@@ -79,3 +79,15 @@
  .learn-guides figcaption a:first-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .learn-guides figcaption button,.learn-open{flex:none}
 }
+
+/* Space parity fix2 Dec 23: training titles clear of bottom edge */
+@media(min-width:761px){
+ .learn-page{padding:16px var(--margin) 26px}
+ .learn-intro{margin:12px 0 36px 18%}
+ .learn-guides h1{font-size:min(8.6vw,12vh,156px)}
+ .learn-training{margin-top:12px;flex:none}
+ .learn-training ol{margin-top:10px}
+ .learn-training img{height:11vh;margin:4px 0 8px}
+ .learn-training strong{font-size:13.5px;line-height:1.25}
+ .learn-training small{margin-top:2px;font-size:11px}
+}

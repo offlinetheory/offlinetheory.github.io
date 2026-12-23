@@ -465,3 +465,15 @@
 @media(max-width:900px){
  .tm__stage{height:calc(100dvh - var(--ot-header-h,64px) - 54px)}
 }
+
+/* Space parity fix2 Dec 23: map layer always rendered; offline stays honest.
+   No CSS hid the map (stage/map/svg/canvas all inset:0, display:block), so
+   OFFLINE with 0 counts is the data provider, not layout. These rules pin
+   visibility/height and add a faint CSS graticule so the black console never
+   reads as a blank shell while the provider is offline. No data invented. */
+.tm__stage{min-height:480px;background:#000;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:72px 72px}
+.tm__map{z-index:0;opacity:1;visibility:visible}
+.tm__grid,.tm__svg,.tm__canvas{opacity:1;visibility:visible}
+.tm__country{fill:#111111;stroke-opacity:.8}
+@media(min-width:901px){.tm__stage{height:100%;min-height:0}}
+@media(max-width:900px){.tm__stage{min-height:420px}}
