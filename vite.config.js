@@ -580,7 +580,29 @@ function staticRoutes() {
   }
 }
 
+
+/**
+ * Root route serves the exact Space HTML (space.html, Miah Dec 23, 2026:
+ * "just push this"). React build still generates every existing route
+ * (articles, sections, Watch, Threat Map, legacy) from index.html; this
+ * plugin runs after staticRoutes and overwrites only dist/index.html.
+ * Threat Map and Watch inside space.html fetch live JSON at runtime
+ * (/data/threat-map.json, /watch/advisories.json) with baked fallback.
+ */
+function spaceRoot() {
+  return {
+    name: 'offline-theory-space-root',
+    apply: 'build',
+    closeBundle() {
+      const dist = path.resolve('dist')
+      const space = path.resolve('space.html')
+      if (!fs.existsSync(space)) return
+      fs.copyFileSync(space, path.join(dist, 'index.html'))
+    },
+  }
+}
+
 export default defineConfig({
   base,
-  plugins: [react(), preloadMastheadFonts(), staticRoutes()],
+  plugins: [react(), preloadMastheadFonts(), staticRoutes(), spaceRoot()],
 })
