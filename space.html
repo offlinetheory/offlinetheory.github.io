@@ -3052,54 +3052,88 @@ nav.menu button.active{font-weight:800;text-decoration:underline;text-underline-
   .search-panel{transition:none}
 }
 
-/* Space panel size parity Dec 23: cap and center the exact Space
-   composition instead of stretching it to a wide desktop viewport.
-   The reference panel is about 1280x940; below that it scales down
-   proportionally, and phones keep the full-width Space layout. */
+/* Edge-fit Dec 23: Miah directed the composition to fit the edge
+   of the screen. No capped or centered stage on any section. */
 :root{
-  --stage-w:min(1280px,100vw,calc(100dvh * 1.3617));
+  --stage-w:100vw;
   --stage-h:100dvh;
   --stage-top:0px;
-  --stage-left:calc((100vw - var(--stage-w)) / 2);
+  --stage-left:0px;
 }
-body{background:#fff}
-.stage{width:var(--stage-w);height:100dvh;margin:0 auto}
+html,body{width:100%;height:100dvh;overflow:hidden}
+body{display:block;padding:0;background:#fff}
+.stage{
+  width:100vw;height:100dvh;margin:0;aspect-ratio:auto;
+}
 .news-field,.threat-field,.tools-field,.watch-field,.guides-field,
 .analysis-field,.article-field,.services-field,.about-field{
-  width:var(--stage-w);margin-left:auto;margin-right:auto;
+  width:100vw;margin:0;
 }
-.analysis-page,.a-article-page{left:var(--stage-left);width:var(--stage-w)}
-.page,.search-page{left:var(--stage-left);right:auto;width:var(--stage-w)}
+.news-field,.threat-field,.tools-field,.watch-field,.guides-field,
+.analysis-field{height:100dvh}
+.analysis-page,.a-article-page,.page,.search-page{
+  left:0;right:0;top:0;width:100vw;height:100dvh;
+}
 @media (min-width:761px){
-  .stage,.news-field,.threat-field,.tools-field,.watch-field,.guides-field,
-  .analysis-field{
-    height:min(100dvh,940px);
-    margin-top:calc(max(0px,(100dvh - 940px) / 2));
+  nav.menu,.menu,.news-menu,.analysis-menu,.threat-menu,.tools-menu,.watch-menu,
+  .guides-menu,.services-menu,.about-menu,.tool-article-menu,.an-menu{
+    top:30px;left:24px;right:118px;padding:0;
+    font-size:clamp(12px,.92vw,17px);
   }
-  .analysis-page,.a-article-page,.page,.search-page{
-    top:calc(max(0px,(100dvh - 940px) / 2));
-    height:min(100dvh,940px);
+  .article-menu,.a-article-top .analysis-menu{
+    top:30px;left:24px;right:118px;padding:0;
+    font-size:clamp(12px,.92vw,17px);
   }
-  nav.menu,.news-menu,.analysis-menu,.threat-menu,.tools-menu,.watch-menu,
-  .guides-menu,.services-menu,.about-menu,.article-menu,
-  .a-article-top .analysis-menu{top:50px}
-  .search-btn{top:calc(50px - var(--pad))}
+  .search-btn{
+    --pad:12px;top:18px;right:12px;
+    font-size:clamp(12px,.92vw,17px);
+  }
+  .news-search,.analysis-search,.threat-search,.tools-search,.watch-search,
+  .guides-search,.services-search,.about-search,.article-search,
+  .tool-article-search,.an-search{
+    top:24px;right:24px;padding:6px 0;margin:0;
+    font-size:clamp(12px,.92vw,17px);
+  }
   .headline{
-    top:172px;
-    font-size:14.85cqw;
+    top:16.5dvh;
+    font-size:min(18.2cqw,35dvh);
     line-height:.86;
-    transform:translateX(-50%) scaleX(.89);
+    transform:translateX(-50%) scaleX(.94);
   }
   .stage>img.chair{
-    width:132cqw;
+    width:124cqw;
     left:50.5%;
-    top:5.2%;
+    top:9dvh;
   }
-  .intro{bottom:32px;left:28px;width:210px;font-size:10px}
-  .explore-btn{bottom:32px}
+  .intro{left:24px;bottom:28px;width:250px;font-size:11px}
+  .explore-btn{right:24px;bottom:28px;width:238px;height:54px;font-size:13px}
 }
 @media (max-width:760px){
-  :root{--stage-w:100vw;--stage-left:0px}
+  :root{--stage-w:100vw;--stage-h:100dvh;--stage-left:0px;--stage-top:0px}
+  .stage{width:100vw;height:100dvh}
+}
+
+/* Old live Threat Map route, embedded edge-fit under Space tabs. */
+.threat-field{background:#000}
+.threat-top{height:64px;background:#000;z-index:9}
+.threat-console{
+  position:relative;flex:1;min-height:0;margin-top:64px;display:block;
+  overflow:hidden;background:#000;border-top:1px solid #333;
+}
+.threat-live-loading{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:#000;color:#fff;font:600 12px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:.18em;text-transform:uppercase;z-index:1;
+}
+.threat-live-frame{
+  position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 64px);
+  border:0;background:#000;opacity:0;transition:opacity .25s ease;z-index:2;
+}
+.threat-live-frame.loaded{opacity:1}
+@media (max-width:760px){
+  .threat-top{height:58px}
+  .threat-console{margin-top:58px}
+  .threat-live-frame{top:-84px;height:calc(100% + 84px)}
 }
 </style>
 </head>
@@ -3251,46 +3285,8 @@ body{background:#fff}
     <button type="button" class="threat-search" id="threat-search-open">Search</button>
   </div>
   <div class="threat-console">
-   <div class="threat-stage" id="threat-stage">
-    <div class="tm-id">
-      <h2>Offline Theory</h2>
-      <p class="tm-live">Live cyber threat map</p>
-      <p>Powered by public threat data</p>
-      <p id="threat-snap-label"></p>
-    </div>
-    <button type="button" class="tm-btn-white tm-latest" id="tm-latest">Latest breach news</button>
-    <div class="tm-actions">
-      <a class="tm-btn-line" href="https://offlinetheory.org/threat-map/" target="_blank" rel="noopener noreferrer">How this map works</a>
-      <a class="tm-btn-white" href="mailto:hello@offlinetheory.org?subject=Subscribe%20to%20the%20dispatch">Subscribe</a>
-    </div>
-    <div class="tm-legend-box">
-      <h3>Attack types</h3>
-      <ul id="threat-legend"></ul>
-    </div>
-    <div class="tm-alerts">
-      <h3>Threat alerts</h3>
-      <button type="button" data-tm-news>Kaspersky Finds Malicious AI Models on Hugging Face That Open Remote Access to Users&#8217; Computers</button>
-      <button type="button" data-tm-news>Deloitte Payroll Data Breach Exposed Nearly 390,000 U.S. Employees&#8217; Records</button>
-      <button type="button" data-tm-news>Justice Department Confirms Cyberattack After Hackers Reportedly Hit Its Emergency Alert System</button>
-      <button type="button" data-tm-news>Accenture and Foxconn Confirm Security Incidents After Ransomware Gangs Claim Stolen Data</button>
-    </div>
-    <div class="tm-timeline">
-      <span><b>Showing 24 h</b> &middot; <span id="tm-window"></span></span>
-      <span>Lines visualize Cloudflare Radar&#8217;s aggregated attack shares, not individual attacks.</span>
-      <button type="button" class="threat-home" id="threat-home">Home</button>
-    </div>
-   </div>
-   <aside class="threat-rail" aria-label="Threat map statistics">
-    <h2>Live cyber threat map</h2>
-    <div class="tm-interval"><span>Statistics interval</span><b>24 hours &middot; live</b></div>
-    <h3>Top attackers</h3>
-    <ul class="tm-bars" id="tm-attackers"></ul>
-    <h3>Top attacked</h3>
-    <ul class="tm-bars" id="tm-attacked"></ul>
-    <h3>Top attack vectors</h3>
-    <ul class="tm-bars" id="tm-vectors"></ul>
-    <p class="tm-rail-note" id="threat-source"></p>
-   </aside>
+    <div class="threat-live-loading" id="threat-live-loading">Loading live threat map</div>
+    <iframe class="threat-live-frame" id="threat-live-frame" title="Offline Theory live cyber threat map" data-src="/threat-map/" loading="eager"></iframe>
   </div>
  </div>
 </section>
@@ -4877,24 +4873,15 @@ body{background:#fff}
   }
   function openThreat(from){
     lastButton=from||lastButton;
-    fetch('/data/threat-map.json',{cache:'no-store'}).then(function(r){
-      if(!r.ok)throw new Error('threat '+r.status);return r.json();
-    }).then(function(d){
-      var iv=d.cloudflare&&d.cloudflare.intervals&&d.cloudflare.intervals['24h'];
-      if(!iv)throw new Error('no 24h interval');
-      var snap={generatedAt:d.generatedAt,
-        interval:{start:iv.start,end:iv.end,lastUpdated:iv.lastUpdated},
-        pairs:iv.pairs||[],typeShares:iv.typeShares||{},
-        origins:(iv.origins||[]).slice(0,5),targets:(iv.targets||[]).slice(0,5),
-        kevTotal:(d.kev&&d.kev.total)||0,
-        dshieldTop:(d.dshield&&d.dshield.sources||[]).slice(0,1)};
-      function prov(name,p){return p?name+' '+p.status+' '+new Date(p.fetchedAt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'';}
-      var meta=[prov('Cloudflare Radar',d.cloudflare),prov('SANS DShield',d.providers&&d.providers.dshield),
-        prov('CISA KEV',d.providers&&d.providers.cisa_kev),prov('NIST NVD',d.providers&&d.providers.nvd)]
-        .filter(Boolean).join(' · ');
-      if(d.kev)meta+='<br>CISA KEV '+snap.kevTotal.toLocaleString('en-US')+' tracked · +'+(d.kev.added7d||0)+' in 7 days · +'+(d.kev.added30d||0)+' in 30 days';
-      buildThreat(snap,meta);
-    }).catch(function(){buildThreat(null,null);});
+    var frame=document.getElementById('threat-live-frame');
+    var loading=document.getElementById('threat-live-loading');
+    if(frame&&!frame.getAttribute('src')){
+      frame.addEventListener('load',function(){
+        frame.classList.add('loaded');
+        if(loading)loading.style.display='none';
+      },{once:true});
+      frame.setAttribute('src',frame.getAttribute('data-src'));
+    }
     page.classList.remove('open');page.setAttribute('aria-hidden','true');
     articlePage.classList.remove('open');articlePage.setAttribute('aria-hidden','true');
     aArticlePage.classList.remove('open');aArticlePage.setAttribute('aria-hidden','true');
@@ -4911,7 +4898,6 @@ body{background:#fff}
     threatPage.classList.remove('open');threatPage.setAttribute('aria-hidden','true');
     if(lastButton)lastButton.focus();
   }
-  document.getElementById('threat-home').addEventListener('click',closeThreat);
   Array.prototype.forEach.call(threatPage.querySelectorAll('.threat-menu button'),function(btn){
     btn.addEventListener('click',function(){
       var name=btn.getAttribute('data-page');
@@ -4926,17 +4912,6 @@ body{background:#fff}
     });
   });
   document.getElementById('threat-search-open').addEventListener('click',function(){openSearch('threat');});
-  Array.prototype.forEach.call(threatPage.querySelectorAll('[data-tm-news]'),function(btn,i){
-    btn.addEventListener('click',function(){
-      threatPage.classList.remove('open');threatPage.setAttribute('aria-hidden','true');
-      openNews(btn);setActive(i);openArticle(i,storyBtns[i]);
-    });
-  });
-  document.getElementById('tm-latest').addEventListener('click',function(){
-    threatPage.classList.remove('open');threatPage.setAttribute('aria-hidden','true');
-    openNews(this);setActive(0);openArticle(0,storyBtns[0]);
-  });
-
   /* Page 5: Tools. Real Tools stories from the live Offline Theory
      Tools index. */
   var toolsPage=document.getElementById('tools-page');
