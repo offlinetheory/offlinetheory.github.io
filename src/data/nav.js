@@ -1,4 +1,5 @@
 export const NAV = [
+  { to: '/', label: 'Home' },
   { to: '/news', label: 'News' },
   { to: '/analysis', label: 'Analysis' },
   { to: '/tools', label: 'Tools' },
