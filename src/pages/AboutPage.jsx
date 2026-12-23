@@ -15,7 +15,7 @@ export default function AboutPage() {
   const cols = [
     ['News', '/news', articlesInSection('news').length, 'Breaches, attacks, outages, and what is actually confirmed.'],
     ['Analysis', '/analysis', articlesInSection('analysis').length, 'Long-form reporting on the systems we build and trust.'],
-    ['Tools', '/tools', articlesInSection('tools').length, 'Security tools and reviews in plain language.'],
+    ['Tools', '/tools', articlesInSection('tools').filter((a) => !/passport/i.test(a.slug + a.title)).length, 'Security tools and reviews in plain language.'],
     ['Learn', '/learn', articlesInSection('guides').length + articlesInSection('awareness-training').length, 'Guides and Security Briefs training videos.'],
     ['Services', '/services', 7, 'Assessments and independent security tools.'],
   ]

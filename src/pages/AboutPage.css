@@ -72,3 +72,36 @@
  .about-text{gap:26px;margin-top:24px;font-size:16px}
  .about-manifesto{font-size:30px}
 }
+
+/* Space parity Dec 23: scatter + ABOUT span width, tablet band */
+@media(min-width:821px){
+ .about-scatter span:nth-child(2){left:18%}
+ .about-scatter span:nth-child(3){left:36%}
+ .about-scatter span:nth-child(4){left:54%}
+ .about-scatter span:nth-child(5){left:72%}
+ .about-scatter span:nth-child(6){left:90%}
+ .about-silo h1{font-size:clamp(110px,17vw,300px);margin-top:30px}
+}
+@media(max-width:820px){.about-silo{margin:0 -18px}}
+@media(max-width:700px){
+ .about-scatter span:nth-child(2){left:15vw}
+ .about-scatter span:nth-child(3){left:30vw}
+ .about-scatter span:nth-child(4){left:45vw}
+ .about-scatter span:nth-child(5){left:60vw}
+ .about-scatter span:nth-child(6){left:76vw}
+ .about-silo h1{font-size:25vw;margin-top:16px}
+}
+@media(min-width:701px) and (max-width:820px){
+ .about-scatter{height:16vw;font-size:15vw}
+ .about-scatter span:nth-child(2){left:18%}
+ .about-scatter span:nth-child(3){left:36%}
+ .about-scatter span:nth-child(4){left:54%}
+ .about-scatter span:nth-child(5){left:72%}
+ .about-scatter span:nth-child(6){left:90%}
+ .about-season{font-size:5.2vw;white-space:nowrap;margin:20px 0 18px}
+ .about-cols{grid-template-columns:repeat(5,1fr);gap:18px}
+ .about-cols h3{font-size:18px}
+ .about-cols p{font-size:13px;line-height:1.4}
+ .about-silo h1{font-size:20vw;margin-top:28px}
+ .about-text{gap:40px}
+}

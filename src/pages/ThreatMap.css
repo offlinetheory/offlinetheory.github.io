@@ -455,3 +455,13 @@
  .tm__site-footer-credit{font-size:9.5px;line-height:1.35;margin:0}
  .app-shell--threat-map .site-footer{display:none}
 }
+
+/* Space parity Dec 23: black console one screen desktop, header-aware phone */
+@media(min-width:901px){
+ .tm{position:relative;height:calc(100dvh - var(--ot-header-h,64px));overflow:hidden}
+ .tm__stage{height:100%}
+ .app-shell--threat-map .site-footer{display:none}
+}
+@media(max-width:900px){
+ .tm__stage{height:calc(100dvh - var(--ot-header-h,64px) - 54px)}
+}

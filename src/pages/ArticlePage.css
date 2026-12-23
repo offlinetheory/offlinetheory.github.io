@@ -58,3 +58,24 @@
  .article-next{grid-template-columns:1fr;gap:10px}
  .article-bar{gap:18px}
 }
+
+/* Space parity Dec 23: News poster proportions, mobile poster restored */
+@media(min-width:901px){
+ .article-news-open{grid-template-columns:auto 1.05fr .95fr;gap:38px}
+ .article-vertical{gap:6px}
+ .article-vertical span{font-size:clamp(38px,4.4vw,76px)}
+ .article--news h1{font-size:clamp(42px,5.2vw,88px)}
+ .article-body p{break-inside:auto;orphans:2;widows:2}
+}
+@media(min-width:901px) and (max-width:1150px){.article-body{columns:2}}
+@media(max-width:900px){
+ .article{margin:0 -18px}
+ .article-news-open,.article-tools-open{min-height:0}
+ .article-vertical{display:flex;gap:6px}
+ .article-vertical span{font-size:clamp(18px,5.5vw,25px)}
+ .article-number{font-size:24vw;margin-top:14px}
+ .article-story-open{display:flex;flex-direction:column}
+ .article-story-open h1{order:-1;margin:0 0 18px}
+ .article-story-text{order:0}
+ .article-story-open figure{order:1}
+}

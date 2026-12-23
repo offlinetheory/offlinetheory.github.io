@@ -84,3 +84,26 @@
 }
 
 @media(max-width:760px){.watch-col h2{font-size:clamp(19px,5.2vw,26px)}}
+
+/* Space parity Dec 23: one-screen timetable desktop, full colored bars */
+@media(min-width:1101px){
+ .watch-timetable{height:calc(100dvh - var(--ot-header-h,64px));min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:14px var(--margin) 16px}
+ .watch-title-row h1{font-size:min(9.5vw,12vh,168px)}
+ .watch-mark{font-size:min(3vw,4vh,48px)}
+ .watch-band{flex:1;min-height:0;gap:30px;margin-top:14px}
+ .watch-bar span{width:100%}
+ .watch-col h2{font-size:min(2.35vw,3.8vh,46px);margin:8px 0 10px}
+ .watch-col li a{padding:3px 0}
+ .watch-col strong{font-size:clamp(11px,1.5vh,13px)}
+ .watch-col:nth-child(1){margin-top:0!important}
+ .watch-col:nth-child(2){margin-top:54px!important}
+ .watch-col:nth-child(3){margin-top:8px!important}
+ .watch-col:nth-child(4){margin-top:62px!important}
+ .watch-col:nth-child(5){margin-top:14px!important}
+ .watch-strip{margin-top:auto;padding-top:12px}
+}
+@media(max-width:760px){
+ .watch-timetable{min-height:calc(100dvh - var(--ot-header-h,64px))}
+ .watch-micro input{width:42vw}
+ .watch-bar span{width:100%}
+}

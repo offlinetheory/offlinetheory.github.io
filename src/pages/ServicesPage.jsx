@@ -28,7 +28,7 @@ export default function ServicesPage() {
             {SERVICES.map(([name, status, desc, price], i) => (
               <div key={name} className="services-item">
                 <button type="button" aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
-                  <span>{name}</span><span aria-hidden="true">{open === i ? '↑' : '↓'}</span>
+                  <span>{name}</span><span className="services-row-status">{status}</span><span aria-hidden="true">{open === i ? '↑' : '↓'}</span>
                 </button>
                 {open === i && (
                   <div className="services-panel">

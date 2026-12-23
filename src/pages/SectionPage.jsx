@@ -19,7 +19,7 @@ const subject = (a) => {
     picked.push(w)
     if (picked.length === 2) break
   }
-  return (picked.join(' ') || words[0]).toUpperCase()
+  return (picked.join(' ') || words[0]).replace(/[,;:]+$/, '').toUpperCase()
 }
 const coarseTap = () => typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches
 const cover = (a, cls, sizes) => {
@@ -61,7 +61,7 @@ function AnalysisPage({ items }) {
   const center = ((Math.round(offset) % items.length) + items.length) % items.length
   const activeIndex = hover ?? center
   const onMove = (e) => {
-    if (lastY.current !== null) setOffset((v) => v + (e.clientY - lastY.current) / 90)
+    if (lastY.current !== null) setOffset((v) => v + (e.clientY - lastY.current) / 60)
     lastY.current = e.clientY
   }
   return (
@@ -76,7 +76,7 @@ function AnalysisPage({ items }) {
           const articleIndex = ((Math.round(offset) + i - 7) % items.length + items.length) % items.length
           const article = items[articleIndex]
           return (
-            <li key={i} style={{ transform: `translateX(${Math.abs(rel) * 0.8}vw) rotate(${rel * 2.2}deg)`, opacity: Math.max(.85, 1 - Math.abs(rel) * .02) }}>
+            <li key={i} style={{ transform: `translateX(${Math.abs(rel) * 1.1}vw) rotate(${rel * 3.4}deg)`, opacity: Math.max(.85, 1 - Math.abs(rel) * .02) }}>
               <Link to={`/article/${article.slug}`} className={articleIndex === activeIndex && Math.abs(rel) < 1.6 ? 'is-active' : ''}
                 onMouseEnter={() => setHover(articleIndex)} onFocus={() => setHover(articleIndex)}
                 onClick={(e) => { if (coarseTap() && articleIndex !== activeIndex) { e.preventDefault(); setHover(articleIndex) } }}>

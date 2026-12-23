@@ -41,3 +41,22 @@
  .home-poster__chair{left:60%;bottom:17.5dvh;width:125vw;height:auto;max-width:none}
  .home-poster__dispatch{max-width:46vw}
 }
+
+/* Space parity Dec 23: capped stage headline, center-right chair */
+.home-poster{container-type:inline-size;height:calc(100dvh - var(--ot-header-h,64px));min-height:0}
+.home-poster__title{top:12.5%;width:min(1200px,94vw);transform:translateX(-50%) scaleX(1.13);transform-origin:center;font-size:min(15.83cqw,190px);line-height:.75;letter-spacing:-.04em}
+.home-poster__chair{left:57%;bottom:-28px;width:min(47vw,680px);height:auto;max-width:none}
+.home-poster__dispatch{left:28px;bottom:26px}
+.home-poster__explore{right:24px;bottom:24px;padding:20px 44px}
+@media(min-width:561px) and (max-width:900px){
+ .home-poster__title{top:12%;font-size:15vw;line-height:.78;transform:translateX(-50%) scaleX(1.1)}
+ .home-poster__chair{left:56%;bottom:-16px;width:92vw}
+}
+@media(max-width:560px){
+ .home-poster{margin:0 -18px}
+ .home-poster__title{top:15%;width:100%;font-size:19vw;line-height:.8;letter-spacing:-.04em;transform:translateX(-50%) scaleX(1.08)}
+ .home-poster__chair{left:57%;bottom:-20px;width:150vw;height:auto;max-width:none}
+ .home-poster__dispatch{left:16px;bottom:18px;max-width:42vw;font-size:9.5px;background:none;text-shadow:0 1px 7px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.95)}
+ .home-poster__explore{right:16px;bottom:16px;padding:14px 18px;font-size:10px;letter-spacing:.14em;background:#000;color:#fff;border:0}
+ .home-poster__explore:hover{background:#333;color:#fff}
+}
