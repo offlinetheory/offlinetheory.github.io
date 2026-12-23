@@ -34,3 +34,10 @@
  .home-poster__chair{left:50%;width:95vw;height:auto;max-width:none}
  .home-poster__dispatch{max-width:46vw}
 }
+
+/* Mobile Home balance v2: type under header, chair overlaps THEORY */
+@media(max-width:700px){
+ .home-poster__title{top:13.5%;font-size:22.8vw;line-height:1.0}
+ .home-poster__chair{left:60%;bottom:17.5dvh;width:125vw;height:auto;max-width:none}
+ .home-poster__dispatch{max-width:46vw}
+}
