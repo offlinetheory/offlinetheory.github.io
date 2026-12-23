@@ -73,7 +73,7 @@ function AnalysisPage({ items }) {
           const articleIndex = ((Math.round(offset) + i - 7) % items.length + items.length) % items.length
           const article = items[articleIndex]
           return (
-            <li key={i} style={{ transform: `translateX(${Math.abs(rel) * 1.15}vw) rotate(${rel * 7.5}deg)`, opacity: Math.max(.18, 1 - Math.abs(rel) * .11) }}>
+            <li key={i} style={{ transform: `translateX(${Math.abs(rel) * 0.8}vw) rotate(${rel * 2.2}deg)`, opacity: Math.max(.85, 1 - Math.abs(rel) * .02) }}>
               <Link to={`/article/${article.slug}`} className={articleIndex === activeIndex && Math.abs(rel) < 1.6 ? 'is-active' : ''}
                 onMouseEnter={() => setHover(articleIndex)} onFocus={() => setHover(articleIndex)}>
                 {subject(article)}<sup>{String(articleIndex + 1).padStart(2, '0')}</sup>

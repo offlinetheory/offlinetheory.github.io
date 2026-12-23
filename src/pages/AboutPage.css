@@ -36,3 +36,16 @@
  .about-silo h1{font-size:24vw;margin-top:52px}
  .about-text{font-size:17px}
 }
+
+/* Desktop fix Dec 23: scatter, season, columns, ABOUT fit the fold */
+@media(min-width:821px){
+ .about-silo{padding-top:14px}
+ .about-scatter{height:148px;font-size:132px}
+ .about-scatter span:nth-child(2){left:82px}
+ .about-scatter span:nth-child(3){left:176px;top:38px}
+ .about-scatter span:nth-child(4){left:254px}
+ .about-scatter span:nth-child(5){left:356px;top:34px}
+ .about-scatter span:nth-child(6){left:442px}
+ .about-season{font-size:clamp(30px,3.4vw,54px);margin:26px 0 26px}
+ .about-silo h1{font-size:clamp(100px,15vw,260px);margin-top:42px}
+}

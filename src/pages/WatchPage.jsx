@@ -11,7 +11,7 @@ const GROUPS = [
   ['ransomware', 'Ransomware', 'red', (a) => a.knownRansomwareCampaignUse],
   ['due', 'Due Soon', 'blue', (a) => isDueSoon(a)],
 ]
-const PER_BAND = 6
+const PER_BAND = 12
 
 export default function WatchPage() {
   const { status, data: feed, full, error, retry, loadFull } = useWatchListFeed()
@@ -22,9 +22,9 @@ export default function WatchPage() {
   const filtered = useMemo(() => filterAdvisories(advisories, { q, vendor: 'all', severity: 'all', date: 'all', ransomwareOnly, sort: 'newest' }), [advisories, q, ransomwareOnly])
   const grouped = GROUPS.map(([key, label, color, test]) => ({ key, label, color, rows: filtered.filter(test) })).filter((g) => g.rows.length)
   const maxRows = Math.max(0, ...grouped.map((g) => g.rows.length))
-  const pages = Math.max(1, Math.ceil(maxRows / (PER_BAND * 2)))
+  const pages = Math.max(1, Math.ceil(maxRows / PER_BAND))
   const current = Math.min(page, pages)
-  const bandRows = (g, band) => g.rows.slice((current - 1) * PER_BAND * 2 + band * PER_BAND, (current - 1) * PER_BAND * 2 + (band + 1) * PER_BAND)
+  const bandRows = (g, band) => g.rows.slice((current - 1) * PER_BAND + band * PER_BAND, (current - 1) * PER_BAND + (band + 1) * PER_BAND)
   const clear = () => { setQ(''); setRansomwareOnly(false); setPage(1) }
   const month = feed ? new Date(feed.generatedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : ''
   return (
@@ -55,7 +55,7 @@ export default function WatchPage() {
         <button type="button" onClick={retry}>Try again</button></div>
       )}
       {status === 'ready' && grouped.length === 0 && <p className="watch-state">No advisories match.</p>}
-      {status === 'ready' && [0, 1].map((band) => {
+      {status === 'ready' && [0].map((band) => {
         const cols = grouped.map((g) => ({ ...g, shown: bandRows(g, band) })).filter((g) => g.shown.length)
         if (!cols.length) return null
         return (
