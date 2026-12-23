@@ -1,14 +1,14 @@
 {
   "feed": "offline-theory-daily-signal",
   "version": "1.0.0",
-  "date": "2026-12-22",
-  "generatedAt": "2026-12-23T00:31:44.325Z",
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T07:17:00.251Z",
   "source": "CISA Known Exploited Vulnerabilities catalog and curated vendor advisories, enriched with NVD CVSS data where available.",
   "summary": {
     "newToday": 2,
     "updatedToday": 23,
     "dueSoon": 9,
-    "urgent": 734,
+    "urgent": 738,
     "urgentShown": 25,
     "totalTracked": 1863
   },
@@ -380,7 +380,13 @@
       "vendor": "Microsoft",
       "product": "Internet Explorer",
       "vulnerabilityName": "Microsoft Internet Explorer Memory Corruption Vulnerability",
-      "cvss": null,
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov"
+      },
       "dueDate": "2022-04-18",
       "dateAdded": "2022-03-28",
       "knownRansomwareCampaignUse": true,
