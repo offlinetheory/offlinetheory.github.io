@@ -589,6 +589,93 @@ function staticRoutes() {
  * Threat Map and Watch inside space.html fetch live JSON at runtime
  * (/data/threat-map.json, /watch/advisories.json) with baked fallback.
  */
+
+/**
+ * Volt search index: exposes only the text Volt needs (slug, title, section,
+ * date, dek, tags, incident status, body text, and each article's "what to do"
+ * steps) as the virtual module `virtual:volt-index`, so the Volt bundle does not
+ * carry the full article objects, cover metadata or other page data.
+ */
+function voltIndex() {
+  const id = '\0virtual:volt-index'
+  return {
+    name: 'offline-theory-volt-index',
+    resolveId(source) {
+      if (source === 'virtual:volt-index') return id
+      return null
+    },
+    load(resolved) {
+      if (resolved !== id) return null
+      const plain = (v) => {
+        if (v == null) return ''
+        if (typeof v === 'string') return v
+        if (Array.isArray(v)) return v.map(plain).join('')
+        if (typeof v === 'object') return plain(v.text ?? v.items ?? '')
+        return ''
+      }
+      const adviceOf = (a) => {
+        const body = a.body || []
+        const i = body.findIndex((b) => /^h[23]$/.test(b.type) && /should do|what to do|if you already clicked|do most of it yourself/i.test(plain(b.text)))
+        if (i < 0) return []
+        for (let j = i + 1; j < body.length && j < i + 4; j += 1) {
+          const b = body[j]
+          if (/^h[23]$/.test(b.type)) break
+          const items = Array.isArray(b.items) ? b.items : Array.isArray(b.text) ? null : null
+          if (items && items.length) return items.map(plain).map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean)
+        }
+        return []
+      }
+      const text = (a) => {
+        const collect = (value) => {
+          if (value == null) return ''
+          if (typeof value === 'string') return value
+          if (Array.isArray(value)) return value.map(collect).join(' ')
+          if (value.text) return value.text
+          return ''
+        }
+        return [
+          a.title, a.dek, a.section, a.category, a.author, a.volume, ...(a.tags || []),
+          ...(a.body || []).flatMap((b) => [collect(b.text), collect(b.items), collect(b.headers), collect(b.rows), collect(b.caption)]),
+        ].filter(Boolean).join(' ')
+      }
+      const rows = listedArticles().map((a) => ({
+        slug: a.slug,
+        title: a.title,
+        seoTitle: a.seoTitle || '',
+        section: a.section,
+        date: a.date,
+        dek: a.dek || '',
+        tags: a.tags || [],
+        status: a.incident?.status || '',
+        text: text(a),
+        advice: adviceOf(a),
+        placeholder: a.placeholder !== false,
+      }))
+      return 'export default ' + JSON.stringify(rows)
+    },
+  }
+}
+
+/**
+ * Volt on the homepage: the root route is the standalone space.html, so add
+ * the Volt entry script (built from src/volt-standalone.jsx) to
+ * dist/index.html only. space.html itself is not modified.
+ */
+function injectVoltIntoHomepage(dist) {
+  const assets = path.join(dist, 'assets')
+  const js = fs.readdirSync(assets).find((f) => /^volt-standalone-[\w-]+\.js$/.test(f))
+  if (!js) return
+  const file = path.join(dist, 'index.html')
+  let html = fs.readFileSync(file, 'utf8')
+  if (html.includes('volt-standalone-')) return
+  const prefix = base.replace(/\/$/, '')
+  const cssFile = fs.readdirSync(assets).find((f) => /^VoltBot-[\w-]+\.css$/.test(f))
+  const cssTag = cssFile ? '<link rel="stylesheet" crossorigin href="' + prefix + '/assets/' + cssFile + '">\n' : ''
+  const tag = cssTag + '<script type="module" crossorigin src="' + prefix + '/assets/' + js + '"></script>\n'
+  html = html.replace(/<\/body>/i, tag + '</body>')
+  fs.writeFileSync(file, html)
+}
+
 function spaceRoot() {
   return {
     name: 'offline-theory-space-root',
@@ -598,11 +685,20 @@ function spaceRoot() {
       const space = path.resolve('space.html')
       if (!fs.existsSync(space)) return
       fs.copyFileSync(space, path.join(dist, 'index.html'))
+      injectVoltIntoHomepage(dist)
     },
   }
 }
 
 export default defineConfig({
   base,
-  plugins: [react(), preloadMastheadFonts(), staticRoutes(), spaceRoot()],
+  build: {
+    rollupOptions: {
+      input: {
+        index: path.resolve('index.html'),
+        'volt-standalone': path.resolve('src/volt-standalone.jsx'),
+      },
+    },
+  },
+  plugins: [react(), preloadMastheadFonts(), staticRoutes(), spaceRoot(), voltIndex()],
 })

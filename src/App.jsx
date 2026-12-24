@@ -18,6 +18,7 @@ import WatchDetailPage from './pages/WatchDetailPage.jsx'
 import DailySignalPage from './pages/DailySignalPage.jsx'
 import NotFound from './pages/NotFound.jsx'
 import LearnPage from './pages/LearnPage.jsx'
+import VoltBot from './components/VoltBot/VoltBot.jsx'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -64,6 +65,7 @@ export default function App() {
         </Routes>
       </main>
       {!['/','/news','/analysis','/tools','/learn','/guides','/awareness-training','/watch','/services'].includes(pathname.replace(/\/+$/,'') || '/') && <div className="page"><Footer /></div>}
+      <VoltBot />
     </div>
   )
 }

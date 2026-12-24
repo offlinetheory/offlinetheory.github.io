@@ -1,0 +1,490 @@
+/* Volt assistant. Monochrome editorial; Electric Yellow (#FFD600) appears only
+   in the Spark / Alert portrait and its brief pulse. */
+.volt {
+  --v-bg: #FFFFFF;
+  --v-ink: #000000;
+  --v-paper: #F5F5F4;
+  --v-muted: #666666;
+  --v-rule: #000000;
+  --v-hair: #D9D9D6;
+  --v-invert-bg: #000000;
+  --v-invert-ink: #FFFFFF;
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 55;
+  font-family: var(--font-sans);
+  color: var(--v-ink);
+}
+.volt--dark {
+  --v-bg: #111111;
+  --v-ink: #FFFFFF;
+  --v-paper: #1A1A1A;
+  --v-muted: #A3A3A3;
+  --v-rule: #FFFFFF;
+  --v-hair: #3A3A3A;
+  --v-invert-bg: #FFFFFF;
+  --v-invert-ink: #000000;
+}
+.volt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Launcher: an editorial tab, not a chat bubble ---------- */
+.volt-launcher {
+  display: grid;
+  grid-template-columns: 92px auto;
+  align-items: end;
+  gap: 0;
+  padding: 0;
+  background: var(--v-bg);
+  color: var(--v-ink);
+  border: 1px solid var(--v-rule);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 6px 6px 0 var(--v-rule);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.volt-launcher:hover, .volt-launcher:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--v-rule);
+}
+.volt-launcher:focus-visible { outline: 2px solid var(--v-ink); outline-offset: 4px; }
+.volt-launcher__art {
+  display: block;
+  width: 92px;
+  height: 66px;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--v-rule);
+  padding: 5px 6px;
+  box-sizing: border-box;
+}
+.volt-launcher__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 16px 0 14px;
+  height: 66px;
+}
+.volt-launcher__name {
+  font: 800 17px/1 var(--font-display);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.volt-launcher__label {
+  font: 500 9px/1 var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+  white-space: nowrap;
+}
+
+/* ---------- Portrait stack (crossfade between states) ---------- */
+.volt-portrait { position: relative; width: 100%; height: 100%; }
+.volt-portrait__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity .38s ease;
+  user-select: none;
+  pointer-events: none;
+}
+.volt-portrait__img.is-active { opacity: 1; }
+/* Launcher shows the whole cat, plug included, never cropped. */
+.volt-launcher .volt-portrait__img { object-fit: contain; }
+
+/* Breathing stillness at rest. */
+.volt-portrait--idle .volt-portrait__img.is-active { animation: volt-breathe 6.5s ease-in-out infinite; }
+@keyframes volt-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1.5px) scale(1.008); }
+}
+.volt-launcher .volt-portrait--idle .volt-portrait__img.is-active { animation: none; }
+
+/* ---------- Panel ---------- */
+.volt-panel {
+  width: 412px;
+  max-height: min(760px, calc(100svh - 44px));
+  display: flex;
+  flex-direction: column;
+  background: var(--v-bg);
+  color: var(--v-ink);
+  border: 1px solid var(--v-rule);
+  box-shadow: 10px 10px 0 var(--v-rule);
+  animation: volt-rise .32s cubic-bezier(.2, .7, .2, 1) both;
+  overflow: hidden;
+}
+@keyframes volt-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.volt-panel.is-closing { animation: volt-settle .8s ease both; }
+@keyframes volt-settle {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+.volt-head {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 12px;
+  border-bottom: 1px solid var(--v-rule);
+}
+.volt-head__logo { width: 72px; height: 61px; object-fit: contain; display: block; }
+.volt-head__id { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.volt-head__kicker {
+  font: 600 9px/1 var(--font-mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+}
+.volt-head__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.volt-head__dot { width: 7px; height: 7px; background: var(--v-ink); display: inline-block; }
+.volt-head__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  color: var(--v-ink);
+  cursor: pointer;
+  padding: 8px 2px;
+  font: 600 9px/1 var(--font-mono);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.volt-head__close:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.volt-head__close:focus-visible { outline: 2px solid var(--v-ink); outline-offset: 2px; }
+
+/* Stage: the live state portrait, like a plate in a magazine. */
+.volt-stage {
+  position: relative;
+  height: 196px;
+  flex: none;
+  background: var(--v-paper);
+  border-bottom: 1px solid var(--v-rule);
+  overflow: hidden;
+}
+.volt-stage .volt-portrait {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 250px;
+  height: 180px;
+  transform: translateX(-50%);
+}
+.volt-stage__index {
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  font: 300 64px/.9 var(--font-didone);
+  letter-spacing: -.04em;
+  color: var(--v-ink);
+  opacity: .9;
+}
+.volt-stage__caption {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 500 9px/1 var(--font-mono);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+}
+.volt-stage__rule {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 3px;
+  background: var(--v-ink);
+  transform-origin: left center;
+  transition: transform .5s ease;
+}
+.volt-stage--idle .volt-stage__rule { transform: scaleX(.16); }
+.volt-stage--observing .volt-stage__rule { transform: scaleX(.33); }
+.volt-stage--thinking .volt-stage__rule { transform: scaleX(.5); }
+.volt-stage--alert .volt-stage__rule { transform: scaleX(.66); }
+.volt-stage--verified .volt-stage__rule { transform: scaleX(.83); }
+.volt-stage--offline .volt-stage__rule { transform: scaleX(1); }
+
+/* Spark / Alert: one crisp pulse behind the plug. Yellow lives only here. */
+.volt-stage--alert::before {
+  content: '';
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  right: 70px;
+  top: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 0, .42) 0%, rgba(255, 214, 0, .16) 38%, rgba(255, 214, 0, 0) 70%);
+  animation: volt-spark 1.1s ease-out 1 both;
+  pointer-events: none;
+}
+@keyframes volt-spark {
+  0% { opacity: 0; transform: scale(.6); }
+  25% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: .55; transform: scale(1); }
+}
+.volt-stage--alert .volt-portrait__img.is-active { animation: volt-flick .5s ease-out 1; }
+@keyframes volt-flick {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(-2px); }
+  60% { transform: translateX(1px); }
+  100% { transform: translateX(0); }
+}
+/* Thinking: slow, calm attention, no bouncing. */
+.volt-stage--thinking .volt-portrait__img.is-active { animation: volt-attend 2.4s ease-in-out infinite; }
+@keyframes volt-attend {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-.8deg); }
+}
+
+/* ---------- Conversation ---------- */
+.volt-log {
+  flex: 1 1 auto;
+  min-height: 120px;
+  overflow-y: auto;
+  padding: 16px 18px 8px;
+  scrollbar-width: thin;
+}
+.volt-msg { margin: 0 0 16px; }
+.volt-msg__who {
+  display: block;
+  font: 600 9px/1 var(--font-mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+  margin-bottom: 6px;
+}
+.volt-msg__text {
+  margin: 0;
+  font: 400 16px/1.42 var(--font-headline);
+  color: var(--v-ink);
+}
+.volt-msg__text--lead {
+  font: 400 24px/1.15 var(--font-didone);
+  letter-spacing: -.01em;
+}
+.volt-msg__text--muted { color: var(--v-muted); font-style: italic; }
+.volt-msg--user {
+  padding-left: 12px;
+  border-left: 2px solid var(--v-ink);
+}
+.volt-msg--user .volt-msg__text { font: 500 13px/1.4 var(--font-sans); }
+.volt-msg--alert { position: relative; }
+
+.volt-steps {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: volt-step;
+}
+.volt-steps li {
+  counter-increment: volt-step;
+  position: relative;
+  padding: 7px 0 7px 30px;
+  border-top: 1px solid var(--v-hair);
+  font: 400 13px/1.45 var(--font-sans);
+}
+.volt-steps li::before {
+  content: counter(volt-step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 8px;
+  font: 500 10px/1.4 var(--font-mono);
+  color: var(--v-muted);
+}
+
+.volt-links { list-style: none; margin: 12px 0 0; padding: 0; border-bottom: 1px solid var(--v-rule); }
+.volt-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  padding: 9px 0 9px;
+  border-top: 1px solid var(--v-rule);
+  color: var(--v-ink);
+  text-decoration: none;
+}
+.volt-link__meta {
+  grid-column: 1;
+  display: flex;
+  gap: 10px;
+  font: 500 9px/1 var(--font-mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+  margin-bottom: 4px;
+}
+.volt-link__title {
+  grid-column: 1;
+  font: 600 14px/1.3 var(--font-headline);
+}
+.volt-link__arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 16px; transition: transform .2s ease; }
+.volt-link:hover .volt-link__title { text-decoration: underline; text-underline-offset: 3px; }
+.volt-link:hover .volt-link__arrow { transform: translateX(3px); }
+.volt-link:focus-visible { outline: 2px solid var(--v-ink); outline-offset: 2px; }
+
+.volt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
+.volt-chip {
+  background: transparent;
+  color: var(--v-ink);
+  border: 1px solid var(--v-ink);
+  padding: 7px 10px;
+  font: 600 10px/1 var(--font-sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.volt-chip:hover, .volt-chip:focus-visible { background: var(--v-invert-bg); color: var(--v-invert-ink); }
+.volt-chip:focus-visible { outline: 2px solid var(--v-ink); outline-offset: 2px; }
+
+/* ---------- Input ---------- */
+.volt-form {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-top: 1px solid var(--v-rule);
+}
+.volt-input {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--v-ink);
+  padding: 15px 16px;
+  font: 400 14px/1.3 var(--font-sans);
+  outline: none;
+}
+.volt-input::placeholder { color: var(--v-muted); }
+.volt-form:focus-within { box-shadow: inset 0 2px 0 var(--v-ink); }
+.volt-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-left: 1px solid var(--v-rule);
+  background: var(--v-invert-bg);
+  color: var(--v-invert-ink);
+  padding: 0 18px;
+  font: 700 10px/1 var(--font-sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.volt-send:disabled { opacity: .45; cursor: default; }
+.volt-send:focus-visible { outline: 2px solid var(--v-ink); outline-offset: -4px; }
+
+.volt-foot {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--v-hair);
+  font: 500 8.5px/1.2 var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+}
+
+.volt-foot span { white-space: nowrap; }
+@media (min-width: 421px) { .volt-foot span { white-space: normal; } }
+@media (max-width: 420px) {
+  .volt-foot { font-size: 7.5px; letter-spacing: .1em; padding-left: 14px; padding-right: 14px; }
+}
+
+/* ---------- Mobile: snug bottom sheet ---------- */
+@media (max-width: 640px) {
+  .volt { right: 12px; bottom: 12px; }
+  .volt--open { left: 0; right: 0; bottom: 0; }
+  .volt-panel {
+    width: 100%;
+    max-height: min(92svh, 760px);
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    box-shadow: 0 -8px 0 rgba(0, 0, 0, 0);
+    border-top: 2px solid var(--v-rule);
+  }
+  .volt-stage { height: 150px; }
+  .volt-stage .volt-portrait { width: 200px; height: 138px; top: 6px; }
+  .volt-stage__index { font-size: 50px; }
+  .volt-launcher { grid-template-columns: 76px auto; box-shadow: 4px 4px 0 var(--v-rule); }
+  .volt-launcher__art { width: 76px; height: 56px; }
+  .volt-launcher__text { height: 56px; padding: 0 12px 0 10px; }
+  .volt-launcher__name { font-size: 15px; }
+  .volt-msg__text--lead { font-size: 21px; }
+}
+
+/* ---------- Placement that keeps the site's own corner controls clear ----------
+   Homepage landing: sit above the Explore Collection button (desktop), or as a
+   compact cat tile bottom-left, left of it (phones).
+   Threat Map: sit on the map, left of the statistics rail and above the
+   timeline (desktop/tablet), or above the mobile control rows (phones). */
+@media (min-width: 641px) {
+  .volt--landing:not(.volt--open) { bottom: 98px; }
+  .volt--threat:not(.volt--open) { right: calc(294px + 18px); bottom: 196px; }
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  .volt--threat:not(.volt--open) { right: calc(294px + 16px); bottom: 196px; }
+}
+@media (max-width: 640px) {
+  .volt--landing:not(.volt--open) { left: 14px; right: auto; bottom: 20px; }
+  .volt--landing:not(.volt--open) .volt-launcher { grid-template-columns: 70px; }
+  .volt--landing:not(.volt--open) .volt-launcher__art { width: 70px; border-right: 0; }
+  .volt--landing:not(.volt--open) .volt-launcher__text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .volt--threat:not(.volt--open) { bottom: 228px; }
+}
+
+/* Homepage section views (News, Tools, The Watch...): lift above the small HOME link. */
+@media (min-width: 641px) {
+  .volt--space-view:not(.volt--open) { bottom: 62px; }
+}
+@media (max-width: 640px) {
+  .volt--space-view:not(.volt--open) { bottom: 50px; right: 10px; }
+  .volt--space-view:not(.volt--open) .volt-launcher { grid-template-columns: 70px; }
+  .volt--space-view:not(.volt--open) .volt-launcher__art { width: 70px; border-right: 0; }
+  .volt--space-view:not(.volt--open) .volt-launcher__text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+/* Narrow desktop Threat Map: the gap between Threat Alerts and the rail is small,
+   so the launcher becomes a compact cat tile tucked against the rail. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .volt--threat:not(.volt--open) .volt-launcher { grid-template-columns: 92px; }
+  .volt--threat:not(.volt--open) .volt-launcher__art { border-right: 0; }
+  .volt--threat:not(.volt--open) .volt-launcher__text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .volt-portrait__img,
+  .volt-portrait--idle .volt-portrait__img.is-active,
+  .volt-stage--alert::before,
+  .volt-stage--alert .volt-portrait__img.is-active,
+  .volt-stage--thinking .volt-portrait__img.is-active,
+  .volt-panel,
+  .volt-panel.is-closing,
+  .volt-launcher { animation: none; transition: opacity .01s linear; }
+  .volt-launcher:hover, .volt-launcher:focus-visible { transform: none; }
+}
