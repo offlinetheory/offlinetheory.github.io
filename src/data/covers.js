@@ -150,6 +150,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Oversized black serif text reading Genesee County below a black-and-white flash photograph of the Genesee County Administration Building, with the line 2019 ransomware attack.',
   },
+  guideMfa: {
+    filePrefix: 'cover-mfa-guide-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of three hardware security keys cut out on white: a flat USB-A key, a small USB-C key and a white teardrop-shaped wireless key. Below, SECOND FACTOR in huge serif type and the line ‘Authenticator apps, passkeys, recovery codes, December 2026.’',
+  },
   guidePhishing: {
     filePrefix: 'cover-guide-phishing-1536',
     width: 1536,

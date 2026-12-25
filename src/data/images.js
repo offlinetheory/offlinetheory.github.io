@@ -81,6 +81,9 @@ import fbi1536 from '../assets/images/cover-fbi-ncic-1536.webp'
 import gen960 from '../assets/images/cover-genesee-960.webp'
 import gen480 from '../assets/images/cover-genesee-480.webp'
 import gen1536 from '../assets/images/cover-genesee-1536.webp'
+import mfa480 from '../assets/images/cover-mfa-guide-480.webp'
+import mfa960 from '../assets/images/cover-mfa-guide-960.webp'
+import mfa1536 from '../assets/images/cover-mfa-guide-1536.webp'
 import gph960 from '../assets/images/cover-guide-phishing-960.webp'
 import gph480 from '../assets/images/cover-guide-phishing-480.webp'
 import gph1536 from '../assets/images/cover-guide-phishing-1536.webp'
@@ -161,6 +164,7 @@ export const THUMBS = {
   entraHealth: { src: entra960, srcSet: `${entra480} 480w, ${entra960} 960w, ${entra1536} 1536w`, wide: true, objectPosition: 'left center', width: SEO_COVERS.entraHealth.width, height: SEO_COVERS.entraHealth.height, alt: SEO_COVERS.entraHealth.alt },
   fbiNcic: { src: fbi960, srcSet: `${fbi480} 480w, ${fbi960} 960w, ${fbi1536} 1536w`, wide: true, width: SEO_COVERS.fbiNcic.width, height: SEO_COVERS.fbiNcic.height, alt: SEO_COVERS.fbiNcic.alt },
   genesee: { src: gen960, srcSet: `${gen480} 480w, ${gen960} 960w, ${gen1536} 1536w`, width: SEO_COVERS.genesee.width, height: SEO_COVERS.genesee.height, alt: SEO_COVERS.genesee.alt },
+  guideMfa: { src: mfa960, srcSet: `${mfa480} 480w, ${mfa960} 960w, ${mfa1536} 1536w`, wide: true, width: SEO_COVERS.guideMfa.width, height: SEO_COVERS.guideMfa.height, alt: SEO_COVERS.guideMfa.alt },
   guidePhishing: { src: gph960, srcSet: `${gph480} 480w, ${gph960} 960w, ${gph1536} 1536w`, width: SEO_COVERS.guidePhishing.width, height: SEO_COVERS.guidePhishing.height, alt: SEO_COVERS.guidePhishing.alt },
   guideRansomware: { src: grw960, srcSet: `${grw480} 480w, ${grw960} 960w, ${grw1536} 1536w`, width: SEO_COVERS.guideRansomware.width, height: SEO_COVERS.guideRansomware.height, alt: SEO_COVERS.guideRansomware.alt },
   guideSocialEngineering: { src: gse960, srcSet: `${gse480} 480w, ${gse960} 960w, ${gse1536} 1536w`, width: SEO_COVERS.guideSocialEngineering.width, height: SEO_COVERS.guideSocialEngineering.height, alt: SEO_COVERS.guideSocialEngineering.alt },
