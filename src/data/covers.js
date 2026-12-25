@@ -304,6 +304,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of a Quest Diagnostics Patient Service Center facade in Manteca, California, with its dimensional Quest Diagnostics sign above a dark awning, cut out against pure white, with QUEST in huge serif type across the bottom touching the faded glass storefront and the line \'Quanum LSM breach · 2.45 million patients · Dec 18, 2026.\'',
   },
+  kfcJapanBreach: {
+    filePrefix: 'cover-kfc-japan-breach-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of a standalone KFC Japan restaurant in Aboshi, Hyogo Prefecture, with KFC Kentucky Fried Chicken signage and drive-thru markings, cut out cleanly against pure white, with KFC JAPAN in huge serif type across the bottom touching the faded pavement and the line \'Cloud analytics breach \u00b7 up to 17.45M users \u00b7 Dec 2026.\'',
+  },
 }
 
 export function getSeoCover(thumbKey) {

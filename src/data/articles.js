@@ -5298,6 +5298,145 @@ export const ARTICLES = [
     ],
   },
 
+  {
+    slug: 'kfc-japan-cloud-analytics-breach-december-2026',
+    title: 'KFC Japan Warns Third-Party Cloud Breach May Have Exposed Up to 17.45 Million App Users',
+    seoTitle: 'KFC Japan Data Breach: Up to 17.45 Million App Users Potentially Exposed, December 2026',
+    section: 'news',
+    category: 'News',
+    placeholder: false,
+    thumb: 'kfcJapanBreach',
+    caption: 'Photo: \u201cKFC Aboshi Sep 2026.jpg\u201d by Chacmool, CC BY-SA 4.0, via Wikimedia Commons (cropped, sky removed, converted to black and white). A KFC Japan restaurant in Aboshi, Hyogo Prefecture. The breach involved a third-party cloud data analytics service rather than a physical store / OFFLINE THEORY',
+    incident: {
+      eyebrow: 'The incident',
+      status: 'Investigating scope; some prepaid card features suspended',
+      title: 'KFC Japan',
+      subtitle: 'Unauthorized access and data extraction at a third-party cloud data analytics provider used by Kentucky Fried Chicken Japan, Ltd.',
+      facts: [
+        { label: 'People potentially affected', value: 'Up to approximately 17.45 million KFC app members under investigation, plus an undetermined number of employees and related personnel. KFC Japan says the actual number of affected people has not yet been confirmed' },
+        { label: 'When it happened', value: 'Unauthorized access occurred Dec. 18, 2026 (Japan Standard Time; Dec. 17\u201318 Eastern) and was discovered Dec. 19 (JST)' },
+        { label: 'When disclosed', value: 'Official KFC Japan notice dated Dec. 23, 2026 (JST); reported by ITmedia NEWS and BleepingComputer on Thursday, Dec. 24 (9:00 a.m. Eastern)' },
+        { label: 'Data potentially exposed', value: 'Membership numbers, full names (katakana and, for some, kanji), phone numbers, dates of birth, email addresses (for some), KFC Card (prepaid card) numbers and PINs, and external service links (Ponta member IDs and V-Point member numbers, for some)' },
+        { label: 'Not exposed', value: 'Credit card numbers (not stored by KFC Japan) and login passwords (the KFC app uses email-based authentication and does not store passwords), according to KFC Japan' },
+        { label: 'Service status', value: 'KFC app orders, online reservations and in-store pickup continue normally; certain KFC Card prepaid functions have been suspended as a precaution' },
+        { label: 'Who did it', value: 'Not publicly known. KFC Japan has not named the third-party cloud analytics vendor or identified a threat actor' },
+      ],
+      servicesLabel: 'What to do',
+      services: [
+        'Watch for phishing calls, SMS and emails impersonating KFC Japan, Ponta or V-Point',
+        'Never share PINs, passwords or payment details in response to unsolicited messages',
+        'Monitor KFC Card prepaid balances and statements for unauthorized charges',
+        'Contact KFC Japan Customer Service (0120-197074) if you spot suspicious card activity',
+        'Watch for a direct follow-up notice from KFC Japan once its investigation finishes',
+      ],
+      note: 'Based on KFC Japan\u2019s official Dec. 23 (JST) incident notice and Dec. 24 reporting by BleepingComputer and ITmedia NEWS, checked Dec. 25. KFC Japan\u2019s notice gives incident dates in Japan Standard Time without clock times.',
+    },
+    timelineLabel: 'Timeline (Eastern time, with JST dates noted)',
+    timeline: [
+      { date: 'Dec. 17\u201318 (Dec. 18 JST)', title: 'Unauthorized access', text: 'An unauthorized third party breaches a cloud-based data analytics service operated by an external vendor used by KFC Japan and runs unauthorized data extraction operations on customer personal information.' },
+      { date: 'Dec. 18\u201319 (Dec. 19 JST)', title: 'Breach discovered', text: 'The external partner detects the unauthorized data extraction targeting KFC Japan customer details, and KFC Japan begins containment with the vendor.' },
+      { date: 'Dec. 19\u201323', title: 'Containment and regulator report', text: 'KFC Japan blocks the unauthorized access path, suspends certain KFC Card prepaid functions to curb potential misuse, and reports the incident to Japan\u2019s Personal Information Protection Commission.' },
+      { date: 'Dec. 23 JST', title: 'Official notice published', text: 'Kentucky Fried Chicken Japan posts a public apology and incident notice on kfc.co.jp warning that up to approximately 17.45 million KFC app members\u2019 records are under investigation, along with employee data.' },
+      { date: 'Thu., Dec. 24, 9:00 a.m.', title: 'International reporting', text: 'BleepingComputer and Japanese tech outlet ITmedia NEWS report the disclosure just ahead of Christmas Eve, traditionally KFC Japan\u2019s busiest day of the year.' },
+    ],
+    author: 'Jamiah McQuiller',
+    date: '2026-12-25',
+    readTime: 5,
+    dek: 'Unauthorized access to an external cloud data analytics provider may have exposed names, phone numbers, dates of birth, email addresses, and prepaid KFC Card numbers and PINs right ahead of KFC Japan\u2019s busiest holiday of the year.',
+    seoDescription: 'KFC Japan disclosed a third-party cloud analytics breach affecting up to 17.45 million app users, potentially exposing names, phone numbers, birth dates, and prepaid card PINs.',
+    tags: [
+      'data breach',
+      'kfc japan',
+      'third-party vendor',
+      'cloud',
+      'retail',
+      'prepaid cards',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: ['Kentucky Fried Chicken Japan has warned customers that an intrusion at a third-party cloud data analytics provider may have exposed personal information belonging to up to approximately 17.45 million KFC app users, along with an undetermined number of employees.'],
+      },
+      {
+        type: 'p',
+        text: ['In an ', { href: 'https://www.kfc.co.jp/notices/5fVyQ8CSOOJSgO4T7r2qVP', text: 'official apology and incident notice dated Dec. 23 (Japan Standard Time)' }, ', the company said an unauthorized third party gained access to the external analytics service on Dec. 18 (JST) and carried out unauthorized data extraction operations on customer records. The breach was reported internationally by ', { href: 'https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/', text: 'BleepingComputer at 9:00 a.m. Eastern on Dec. 24' }, ' and covered in Japan by ', { href: 'https://www.itmedia.co.jp/news/article/2612/24/2000004360/', text: 'ITmedia NEWS' }, '.'],
+      },
+      {
+        type: 'p',
+        text: ['The timing hit right before KFC Japan\u2019s biggest rush of the year. Eating KFC on Christmas Eve has been a nationwide tradition in Japan since the 1970s, and KFC Japan operates 1,335 restaurants across all 47 prefectures under a master franchise agreement with Yum! Brands, making Japan KFC\u2019s third-largest national market, according to BleepingComputer.'],
+      },
+      { type: 'h2', text: 'What happened' },
+      {
+        type: 'p',
+        text: ['According to KFC Japan\u2019s notice, the unauthorized access occurred on Dec. 18 (JST)\u2014which spans Dec. 17 at 10:00 a.m. Eastern through Dec. 18 at 9:59 a.m. Eastern\u2014inside a cloud-based data analytics service operated by an outside provider. The unauthorized data extraction was discovered the following day, Dec. 19 (JST).'],
+      },
+      {
+        type: 'p',
+        text: ['Once notified, KFC Japan worked with the service provider to block the unauthorized access path and begin scoping what was actually taken. Because prepaid card numbers and PINs were among the fields stored in the affected environment, KFC Japan also suspended certain KFC Card functions to limit the risk of unauthorized spending. The company says it has reported the breach to Japan\u2019s Personal Information Protection Commission (PPC) and consulted with relevant authorities.'],
+      },
+      {
+        type: 'p',
+        text: ['KFC Japan emphasized that the 17.45 million figure represents the total pool of KFC app member records currently under investigation, not a confirmed count of leaked accounts. Regular restaurant operations\u2014including app ordering, online reservations and Christmas pre-order pickups\u2014continue to run normally.'],
+      },
+      { type: 'h2', text: 'What was potentially exposed, and what was not' },
+      {
+        type: 'p',
+        text: ['Based on its preliminary investigation, KFC Japan says the following customer data types may have been leaked:'],
+      },
+      {
+        type: 'ul',
+        items: [
+          'KFC app membership numbers',
+          'Full names (katakana and, for some members, kanji)',
+          'Telephone numbers and dates of birth',
+          'Email addresses (for some customers)',
+          'KFC Card (prepaid card) numbers and personal identification numbers (PINs)',
+          'External loyalty linkage information, including Ponta member IDs and V-Point member numbers (for some customers)',
+        ],
+      },
+      {
+        type: 'p',
+        text: ['KFC Japan also disclosed that personal information belonging to employees and related personnel may have been exposed, though it has not yet specified which employee data fields or how many staff members are involved.'],
+      },
+      {
+        type: 'p',
+        text: ['Two high-value categories are ruled out, according to the company: credit card numbers were not exposed because KFC Japan does not store them, and login passwords were not exposed because the KFC app relies on email-based authentication and does not retain account passwords.'],
+      },
+      { type: 'h2', text: 'What is confirmed, and what is still unknown' },
+      {
+        type: 'p',
+        text: ['KFC Japan\u2019s breach follows a string of major fast-food incidents in the country: BleepingComputer notes that McDonald\u2019s Japan disclosed a member-database breach last month, and Burger King Japan suffered a breach affecting 11.2 million customer records in October. In each case, large loyalty and mobile-ordering ecosystems have turned everyday restaurant apps into rich targets for data theft and follow-on phishing.'],
+      },
+      {
+        type: 'p',
+        text: ['Even with KFC Japan\u2019s confirmation that unauthorized extraction occurred, key facts are still missing:'],
+      },
+      {
+        type: 'ul',
+        items: [
+          'Actual victim count. KFC Japan has not yet confirmed how many of the roughly 17.45 million app member records were actually exfiltrated, or how many employees were affected.',
+          'Which vendor was breached. The company has not publicly named the external cloud data analytics provider or indicated whether other companies using the same platform were hit.',
+          'Initial access and attribution. Neither KFC Japan nor regulators have said how attackers entered the third-party cloud service or named a threat actor.',
+          'Evidence of misuse. KFC Japan has not said whether any stolen personal data or prepaid card PINs have been abused or posted on extortion or leak sites.',
+        ],
+      },
+      { type: 'h2', text: 'What affected customers should do' },
+      {
+        type: 'p',
+        text: ['Anyone who has used the KFC Japan app or holds a prepaid KFC Card should treat their contact details and prepaid card credentials as potentially exposed until KFC Japan completes its investigation and notifies confirmed victims:'],
+      },
+      {
+        type: 'ul',
+        items: [
+          'Be skeptical of KFC, Ponta or V-Point messages. With names, phone numbers, dates of birth, email addresses and loyalty IDs potentially in the mix, attackers have enough detail to craft convincing phishing SMS, calls or emails. Do not click links or open attachments in unexpected messages; KFC Japan states it will never ask for PINs, passwords or credit card numbers by phone, text or email.',
+          'Check KFC Card activity. Review your prepaid KFC Card balance and transaction history for any unfamiliar charges. If you spot unauthorized activity, contact KFC Japan Customer Service at 0120-197074 (9:30 a.m. to 5:30 p.m. JST, closed Sundays and Dec. 30 through Jan. 3).',
+          'Watch linked loyalty accounts. Keep an eye on Ponta and V-Point account notifications for unexpected login or point-redemption alerts.',
+          'Wait for official updates. KFC Japan says it will contact confirmed affected individuals directly and post updates on kfc.co.jp as its forensic review determines the exact scope.',
+        ],
+      },
+    ],
+  },
+
 ]
 
 export const PRODUCTS = [
