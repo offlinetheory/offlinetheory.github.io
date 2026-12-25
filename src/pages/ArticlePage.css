@@ -79,3 +79,8 @@
  .article-story-text{order:0}
  .article-story-open figure{order:1}
 }
+
+/* MFA guide only: keep the long photo credit above the overlapping magazine headline. */
+@media (min-width: 901px) {
+  .article-story-open--caption-clear figure { margin-bottom: 52px; }
+}
