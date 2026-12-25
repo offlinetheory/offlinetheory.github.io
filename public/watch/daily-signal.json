@@ -2,13 +2,13 @@
   "feed": "offline-theory-daily-signal",
   "version": "1.0.0",
   "date": "2026-12-25",
-  "generatedAt": "2026-12-25T17:47:28.276Z",
+  "generatedAt": "2026-12-25T22:54:58.438Z",
   "source": "CISA Known Exploited Vulnerabilities catalog and curated vendor advisories, enriched with NVD CVSS data where available.",
   "summary": {
     "newToday": 0,
     "updatedToday": 0,
     "dueSoon": 12,
-    "urgent": 812,
+    "urgent": 823,
     "urgentShown": 25,
     "totalTracked": 1867
   },
