@@ -2563,7 +2563,7 @@ export const ARTICLES = [
   // until Jamiah approves.
   {
     slug: 'multi-factor-authentication-guide-2026',
-    title: 'Multi-Factor Authentication: How to Get Off Text Codes Without Locking Yourself Out',
+    title: 'MFA Without the Lockout: Moving Off Text Codes',
     seoTitle: 'MFA Guide: Passkeys and Security Keys',
     section: 'guides',
     category: 'Awareness',
