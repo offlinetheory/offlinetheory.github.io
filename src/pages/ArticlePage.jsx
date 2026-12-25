@@ -198,7 +198,7 @@ export default function ArticlePage() {
         </header>
       )}
       {layout === 'story' && (
-        <header className="article-story-open">
+        <header className={`article-story-open${a.slug === 'multi-factor-authentication-guide-2026' ? ' article-story-open--caption-clear' : ''}`}>
           <div className="article-story-text">{byline}<p className="article-dek">{a.dek}</p>
             {pullQuote && <blockquote>{pullQuote}</blockquote>}</div>
           <figure>{media}{a.caption && <figcaption>{a.caption}</figcaption>}</figure>
