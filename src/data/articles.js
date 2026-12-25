@@ -2559,8 +2559,6 @@ export const ARTICLES = [
       ] },
     ],
   },
-  // DRAFT (Guides): multi-factor authentication guide. Hidden from lists and noindex
-  // until Jamiah approves.
   {
     slug: 'multi-factor-authentication-guide-2026',
     title: 'MFA Without the Lockout: Moving Off Text Codes',
@@ -2568,8 +2566,6 @@ export const ARTICLES = [
     section: 'guides',
     category: 'Awareness',
     placeholder: false,
-    hideFromSection: true,
-    noindex: true,
     thumb: 'guideMfa',
     caption: 'Photo: “Hardware Authentication Security Keys (Yubico Yubikey 4 and Feitian MultiPass FIDO)” by Tony Webster, CC BY 2.0, via Wikimedia Commons (keys cut out, rearranged, converted to black and white) / OFFLINE THEORY',
     author: 'Jamiah McQuiller',
