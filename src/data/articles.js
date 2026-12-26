@@ -5511,6 +5511,133 @@ export const ARTICLES = [
     ],
   },
 
+
+  {
+    slug: 'coinbase-deposit-processing-bug-exploit-december-2026',
+    title: 'Coinbase Says Attackers Exploited a Christmas Day Deposit Bug to Steal Corporate Cash',
+    seoTitle: 'Coinbase Christmas Day Deposit Bug Exploit: Corporate Cash Stolen, Customer Funds Safe (Dec. 2026)',
+    section: 'news',
+    category: 'News',
+    placeholder: false,
+    thumb: 'coinbaseDepositBug',
+    caption: 'Photo illustration: A brushed-steel deposit lockbox drawer sitting ajar beside a hardware security key / OFFLINE THEORY',
+    incident: {
+      eyebrow: 'The incident',
+      status: 'Bug patched; recovery and investigation ongoing',
+      title: 'Coinbase',
+      subtitle: 'Exploitation of a deposit processing bug that drained corporate funds on Christmas morning',
+      facts: [
+        { label: 'Who is affected', value: 'Coinbase corporate cash only. Coinbase says there was no impact to customer funds, customer accounts or corporate operations' },
+        { label: 'When it happened', value: 'Early morning Friday, Dec. 25, 2026 (Eastern). On-chain trackers flagged unusual withdrawals starting around 5:02 a.m. Eastern; Coinbase says it detected the bug that morning' },
+        { label: 'When disclosed', value: 'Friday, Dec. 25, 2026 — first by Coinbase Support at 7:10 a.m. Eastern and then by Chief Security Officer Jeff Lunglhofer at 8:06 a.m. Eastern' },
+        { label: 'Amount taken', value: 'Not confirmed by Coinbase, which described the loss as \u201ca small amount of our corporate cash.\u201d Independent blockchain analysts Lookonchain and MLM Onchain flagged $80 million to $86 million in suspicious withdrawals; Coinbase has not confirmed any link' },
+        { label: 'System access', value: 'Coinbase says there was no unauthorized access to its internal systems or customer accounts' },
+        { label: 'Service status', value: 'Bug patched; Coinbase says corporate operations and customer services continue normally' },
+        { label: 'Who did it', value: 'Not publicly known. Coinbase says it is pursuing the individuals responsible and working to recover the funds' },
+      ],
+      servicesLabel: 'What to do',
+      services: [
+        'Watch for phishing emails, texts and fake support calls claiming Coinbase accounts or balances are at risk after the Christmas Day exploit',
+        'Do not move funds, reset your account or share 2FA codes, passkeys or seed phrases with anyone claiming to be Coinbase Support',
+        'Check your balances and recent activity directly inside the official Coinbase app or at coinbase.com, never through message links',
+        'Use a hardware security key or passkey for two-factor authentication instead of SMS codes',
+        'Consider self-custody for long-term crypto holdings you do not actively trade on an exchange',
+      ],
+      note: 'Based on official Dec. 25, 2026 X statements from Coinbase Support and CSO Jeff Lunglhofer, on-chain alerts from Lookonchain, and Dec. 25 reporting by CoinDesk, The Hacker News and The Next Web, checked Dec. 26. All times are Eastern Standard Time.',
+    },
+    timelineLabel: 'Timeline (Eastern time)',
+    timeline: [
+      { date: 'Fri., Dec. 25, 5:02 a.m.', title: 'Large USDC withdrawal flagged', text: 'Blockchain analytics service Lookonchain flags a large withdrawal of 53.75 million USDC from Coinbase that is quickly swapped for 33,874 ether.' },
+      { date: 'Fri., Dec. 25, 5:24 a.m.', title: '40-wallet pattern spotted', text: 'Lookonchain reports that 40 wallets, possibly controlled by the same entity, withdrew more than $86 million from Coinbase (over 80 million USDC and 115.5 cbBTC) and swapped most of it into ether and DAI, calling the activity \u201ca bit suspicious.\u201d' },
+      { date: 'Fri., Dec. 25, 7:10 a.m.', title: 'Coinbase Support confirms bug', text: 'Coinbase Support posts on X that a small amount of corporate cash was taken through a platform bug, that there was no access to Coinbase systems or accounts, and that the bug has been patched with no impact to customer funds.' },
+      { date: 'Fri., Dec. 25, 8:06 a.m.', title: 'CSO names deposit processing bug', text: 'Chief Security Officer Jeff Lunglhofer confirms on X that Coinbase detected a deposit processing bug earlier that morning, patched it, and is pursuing the individuals responsible while working to recover the funds.' },
+      { date: 'Fri., Dec. 25, 8:36 a.m.', title: 'Analysts update withdrawal tally', text: 'Lookonchain posts a follow-up tallying roughly $85.6 million swapped into 42,454 ether and 18.68 million DAI. Coinbase has not confirmed a dollar figure or tied those wallets to the exploit.' },
+    ],
+    author: 'Jamiah McQuiller',
+    date: '2026-12-26',
+    readTime: 4,
+    dek: 'The U.S. crypto exchange says it patched a deposit processing flaw on Christmas morning after attackers drained corporate cash, while blockchain trackers flagged $80 million to $86 million in unconfirmed withdrawals.',
+    seoDescription: 'Coinbase confirmed attackers exploited a Christmas Day deposit processing bug to steal corporate cash, saying customer funds were unaffected while analysts flagged $80M\u2013$86M in withdrawals.',
+    tags: [
+      'cyberattack',
+      'coinbase',
+      'cryptocurrency',
+      'software bug',
+      'financial',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: ['Coinbase confirmed on Christmas Day that attackers exploited a bug in its deposit processing system to steal corporate cash from the exchange. The company said the flaw has been patched, no internal systems or accounts were accessed, and customer funds were not affected.'],
+      },
+      {
+        type: 'p',
+        text: ['In a ', { href: 'https://x.com/JLunglhofer/status/2136448524996812950', text: 'Dec. 25 post on X at 8:06 a.m. Eastern' }, ', Coinbase Chief Security Officer Jeff Lunglhofer wrote: \u201cImportant: there\u2019s no impact to customer funds. Earlier this morning we detected a deposit processing bug that was exploited to take a small amount of our corporate cash. We\u2019ve patched the bug. We\u2019re now pursuing the individuals responsible, and working to recover the funds.\u201d'],
+      },
+      {
+        type: 'p',
+        text: ['That followed an earlier ', { href: 'https://x.com/CoinbaseSupport/status/2136434487609184487', text: '7:10 a.m. Eastern statement from Coinbase Support' }, ' stressing that \u201cthere was no access to Coinbase systems or accounts\u201d and that the incident does not affect Coinbase\u2019s corporate operations or customer balances.'],
+      },
+      { type: 'h2', text: 'What happened' },
+      {
+        type: 'p',
+        text: ['A deposit processing service decides when an incoming transfer earns a usable credit on an exchange. As ', { href: 'https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html', text: 'The Hacker News' }, ' noted in its Dec. 25 report, a logic flaw in that layer can let an attacker pull money out of a platform\u2019s own reserves without ever breaking into servers or hijacking user accounts.'],
+      },
+      {
+        type: 'p',
+        text: ['Hours before Coinbase spoke publicly, independent blockchain trackers spotted a burst of unusual outflows from the exchange. At 5:02 a.m. Eastern, ', { href: 'https://x.com/lookonchain/status/2136402157163397363', text: 'Lookonchain flagged 53.75 million USDC' }, ' leaving Coinbase and immediately converting into ether. Twenty-two minutes later, ', { href: 'https://x.com/lookonchain/status/2136407750443966845', text: 'Lookonchain reported' }, ' that 40 wallets\u2014possibly tied to a single actor\u2014had withdrawn more than $86 million in USDC and cbBTC (Coinbase\u2019s wrapped Bitcoin token) and swapped most of it into ether and DAI.'],
+      },
+      {
+        type: 'p',
+        text: ['Another on-chain analyst, MLM Onchain, separately tracked roughly $80 million withdrawn over a few hours, mostly in USDC with some cbBTC, and swapped into about 38,000 ether and 18.7 million DAI, according to ', { href: 'https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million', text: 'CoinDesk' }, ' and ', { href: 'https://thenextweb.com/news/coinbase-corporate-cash-theft-deposit-bug', text: 'The Next Web' }, '. In a ', { href: 'https://x.com/lookonchain/status/2136456151743267327', text: 'follow-up post at 8:36 a.m. Eastern' }, ', Lookonchain put the total at approximately $85.6 million across 42,454 ether and 18.68 million DAI.'],
+      },
+      { type: 'h2', text: 'What is confirmed, and what is still unknown' },
+      {
+        type: 'p',
+        text: ['Coinbase has confirmed that a deposit processing bug existed, that it was exploited on Christmas morning to take corporate cash, that the bug is now patched, and that customer funds and accounts were untouched. Corporate cash is held separately from customer custodial assets on Coinbase\u2019s balance sheet; according to Coinbase\u2019s most recent quarterly filing cited by The Hacker News and The Next Web, the company held $8.6 billion in cash and cash equivalents as of Sept. 30, 2026, separate from $4.46 billion in customer custodial funds.'],
+      },
+      {
+        type: 'p',
+        text: ['Several key details remain unconfirmed:'],
+      },
+      {
+        type: 'ul',
+        items: [
+          'The exact dollar loss: Coinbase has not published a figure and has not confirmed whether the $80 million to $86 million in withdrawals flagged by blockchain trackers is the exploit.',
+          'How the bug worked: The exchange has not released a technical postmortem explaining what failed in deposit processing or how long the flaw was present before Dec. 25.',
+          'Who is responsible: No threat actor has claimed responsibility, and Coinbase has not said whether law enforcement has been brought in or whether any stolen funds have been frozen or recovered.',
+        ],
+      },
+      { type: 'h2', text: 'What Coinbase users should do' },
+      {
+        type: 'p',
+        text: ['Even when an exchange says customer money is untouched, major crypto security headlines routinely trigger waves of follow-on phishing. Scammers often text, email or call users pretending to be support agents who need to \u201csecure\u201d or \u201cmigrate\u201d an account after an incident.'],
+      },
+      {
+        type: 'ul',
+        items: [
+          'Treat any urgent call, text or email about the Christmas Day exploit as a phishing attempt. Coinbase says customer funds and accounts were not affected, and no account migration or verification step is required.',
+          'Never share a two-factor code, passkey prompt, password or recovery phrase with anyone claiming to represent Coinbase.',
+          'If you want to verify your balance or recent transfers, open the official Coinbase app or type coinbase.com directly into your browser rather than clicking links.',
+          'Make sure your account uses phishing-resistant two-factor authentication, such as a hardware security key or passkey, rather than SMS text codes.',
+          'If you hold crypto you do not plan to trade frequently, review whether long-term holdings belong in self-custody rather than sitting on an exchange.',
+        ],
+      },
+      { type: 'h2', text: 'Sources' },
+      {
+        type: 'ul',
+        items: [
+          [{ href: 'https://x.com/CoinbaseSupport/status/2136434487609184487', text: 'Coinbase Support on X \u2014 Official statement on platform bug and customer funds (Dec. 25, 2026, 7:10 a.m. Eastern)' }],
+          [{ href: 'https://x.com/JLunglhofer/status/2136448524996812950', text: 'Jeff Lunglhofer (Coinbase CSO) on X \u2014 Confirmation of deposit processing bug and patch (Dec. 25, 2026, 8:06 a.m. Eastern)' }],
+          [{ href: 'https://x.com/lookonchain/status/2136407750443966845', text: 'Lookonchain on X \u2014 Initial 40-wallet withdrawal alert (Dec. 25, 2026, 5:24 a.m. Eastern)' }],
+          [{ href: 'https://x.com/lookonchain/status/2136456151743267327', text: 'Lookonchain on X \u2014 Updated ~$85.6M swap tally (Dec. 25, 2026, 8:36 a.m. Eastern)' }],
+          [{ href: 'https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million', text: 'CoinDesk \u2014 Coinbase exploited for more than $80 million through deposit-processing bug (Dec. 25, 2026)' }],
+          [{ href: 'https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html', text: 'The Hacker News \u2014 Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds (Dec. 25, 2026)' }],
+          [{ href: 'https://thenextweb.com/news/coinbase-corporate-cash-theft-deposit-bug', text: 'The Next Web \u2014 Coinbase confirms theft of corporate cash, but not analysts\u2019 $80M figure (Dec. 25, 2026)' }],
+        ],
+      },
+    ],
+  },
 ]
 
 export const PRODUCTS = [
