@@ -318,6 +318,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of a standalone KFC Japan restaurant in Aboshi, Hyogo Prefecture, with KFC Kentucky Fried Chicken signage and drive-thru markings, cut out cleanly against pure white, with KFC JAPAN in huge serif type across the bottom touching the faded pavement and the line \'Cloud analytics breach \u00b7 up to 17.45M users \u00b7 Dec 2026.\'',
   },
+  coinbaseDepositBug: {
+    filePrefix: 'cover-coinbase-deposit-bug-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white studio still-life photo illustration of a heavy brushed-steel deposit vault lockbox drawer sitting slightly ajar beside a matte-black hardware security key on a pure white background, with COINBASE in huge serif type across the bottom and the line \'DEPOSIT BUG \u00b7 CORPORATE CASH \u00b7 NO CUSTOMER FUNDS \u00b7 DEC 25, 2026.\'',
+  },
 }
 
 export function getSeoCover(thumbKey) {
