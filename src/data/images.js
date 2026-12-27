@@ -144,6 +144,9 @@ import kfcb1536 from '../assets/images/cover-kfc-japan-breach-1536.webp'
 import cbb480 from '../assets/images/cover-coinbase-deposit-bug-480.webp'
 import cbb960 from '../assets/images/cover-coinbase-deposit-bug-960.webp'
 import cbb1536 from '../assets/images/cover-coinbase-deposit-bug-1536.webp'
+import bbl480 from '../assets/images/cover-blackboard-lms-incident-480.webp'
+import bbl960 from '../assets/images/cover-blackboard-lms-incident-960.webp'
+import bbl1536 from '../assets/images/cover-blackboard-lms-incident-1536.webp'
 import { SEO_COVERS } from './covers.js'
 
 export const THUMBS = {
@@ -201,4 +204,5 @@ export const THUMBS = {
   questDiagnosticsBreach: { src: questb960, srcSet: `${questb480} 480w, ${questb960} 960w, ${questb1536} 1536w`, wide: true, width: SEO_COVERS.questDiagnosticsBreach.width, height: SEO_COVERS.questDiagnosticsBreach.height, alt: SEO_COVERS.questDiagnosticsBreach.alt },
   kfcJapanBreach: { src: kfcb960, srcSet: `${kfcb480} 480w, ${kfcb960} 960w, ${kfcb1536} 1536w`, wide: true, width: SEO_COVERS.kfcJapanBreach.width, height: SEO_COVERS.kfcJapanBreach.height, alt: SEO_COVERS.kfcJapanBreach.alt },
   coinbaseDepositBug: { src: cbb960, srcSet: `${cbb480} 480w, ${cbb960} 960w, ${cbb1536} 1536w`, wide: true, width: SEO_COVERS.coinbaseDepositBug.width, height: SEO_COVERS.coinbaseDepositBug.height, alt: SEO_COVERS.coinbaseDepositBug.alt },
+  blackboardLmsIncident: { src: bbl960, srcSet: `${bbl480} 480w, ${bbl960} 960w, ${bbl1536} 1536w`, wide: true, width: SEO_COVERS.blackboardLmsIncident.width, height: SEO_COVERS.blackboardLmsIncident.height, alt: SEO_COVERS.blackboardLmsIncident.alt },
 }
