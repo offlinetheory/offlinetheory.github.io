@@ -325,6 +325,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white studio still-life photo illustration of a heavy brushed-steel deposit vault lockbox drawer sitting slightly ajar beside a matte-black hardware security key on a pure white background, with COINBASE in huge serif type across the bottom and the line \'DEPOSIT BUG \u00b7 CORPORATE CASH \u00b7 NO CUSTOMER FUNDS \u00b7 DEC 25, 2026.\'',
   },
+  blackboardLmsIncident: {
+    filePrefix: 'cover-blackboard-lms-incident-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of the Blackboard Inc. headquarters building in Washington, D.C., with the Blackboard sign on its facade, cut out against pure white with its street level fading into the type, with BLACKBOARD in huge serif type across the bottom and the line \'LMS TAKEN OFFLINE WORLDWIDE \u00b7 SECURITY INCIDENT \u00b7 DEC 26, 2026.\'',
+  },
 }
 
 export function getSeoCover(thumbKey) {

@@ -5638,6 +5638,153 @@ export const ARTICLES = [
       },
     ],
   },
+
+  {
+    slug: 'blackboard-lms-security-incident-december-2026',
+    title: 'Blackboard Takes Its Learning Platform Offline Worldwide Over a Security Incident',
+    seoTitle: 'Blackboard LMS Offline Worldwide Over Security Incident (Dec. 2026)',
+    section: 'news',
+    category: 'News',
+    placeholder: false,
+    hideFromSection: true,
+    thumb: 'blackboardLmsIncident',
+    caption: 'Blackboard Inc.\u2019s headquarters at 650 Massachusetts Ave NW, Washington, D.C., photographed in 2008. Photo: APK is gonna miss Jeffpw / Wikimedia Commons, CC BY-SA 3.0. Cropped, with the sky removed and converted to black and white.',
+    incident: {
+      eyebrow: 'The incident',
+      status: 'Investigating',
+      title: 'Blackboard LMS',
+      subtitle: 'Learning platform taken offline worldwide during a security incident investigation',
+      facts: [
+        { label: 'Who is affected', value: 'Institutions using Blackboard LMS worldwide. Blackboard says it is identifying impacted customers, \u201cwhich we believe to be an isolated subset of our LMS customers.\u201d It has given no number and named no institution' },
+        { label: 'When it began', value: 'Saturday, Dec. 26, 2026, at 4:47 a.m. Eastern, when Blackboard posted that it was taking Blackboard LMS offline as a precaution' },
+        { label: 'Service status', value: 'Still offline as of Sunday morning, Dec. 27. At 4:24 p.m. Eastern on Dec. 26, Blackboard said bringing the LMS back would take \u201ca minimum of an additional 24 hours,\u201d putting the earliest return at 4:24 p.m. Eastern on Sunday, Dec. 27. That is a minimum, not a restore time' },
+        { label: 'Data exposure', value: 'Not confirmed. Blackboard has not said whether any customer\u2019s information was affected. It says it will contact affected customers directly' },
+        { label: 'Cause', value: 'Not disclosed. Blackboard describes \u201ca security incident\u201d and \u201cthe security issue that led us to take Blackboard LMS offline\u201d' },
+        { label: 'Who did it', value: 'Not publicly known. No attacker has been named by Blackboard' },
+      ],
+      servicesLabel: 'What to do',
+      services: [
+        'Get updates from your school\u2019s official IT status page, email or learning portal, and from status.blackboard.com',
+        'Treat unexpected messages about Blackboard, password resets or account checks as suspicious, and do not sign in through links in them',
+        'Sign in only through your school\u2019s usual Blackboard or portal address, typed yourself or opened from a saved bookmark',
+        'If a deadline or exam depends on material you cannot open, contact your instructor or school now rather than waiting for the platform to return',
+        'School IT: watch for direct notice from Blackboard, keep your own status page current, and warn users about phishing tied to the outage',
+      ],
+      note: 'Based on Blackboard\u2019s status page incident \u201cBlackboard LMS Service Interruption - Global,\u201d checked Sunday, Dec. 27, 2026, at about 7:52 a.m. Eastern, plus notices from Drake University and Grand Valley State University and reporting by CASRAI, The Next Web and HOL. All times are Eastern.',
+    },
+    timelineLabel: 'Timeline (Eastern time)',
+    timeline: [
+      { date: 'Sat., Dec. 26, 4:47 a.m.', title: 'Blackboard takes its LMS offline', text: 'Blackboard posts that it is investigating a security incident affecting Blackboard LMS and is taking the platform offline as a precaution, saying it will bring systems back only when it is confident it can do so safely.' },
+      { date: 'Sat., Dec. 26, 11:59 a.m.', title: 'Progress reported', text: 'Blackboard says its investigation remains ongoing and that it has made progress investigating and remediating the security issue, with another update promised by 2 p.m. Eastern.' },
+      { date: 'Sat., Dec. 26, 1:54 p.m.', title: 'Second progress update', text: 'Blackboard repeats that it has made progress investigating and remediating the security issue and promises another update by 3 p.m. Eastern.' },
+      { date: 'Sat., Dec. 26, 4:24 p.m.', title: 'An \u201cisolated subset\u201d of customers', text: 'Blackboard says it is identifying impacted customers, which it believes to be an isolated subset of its LMS customers, and that the LMS remains unavailable out of an abundance of caution. It says restoring service will take a minimum of an additional 24 hours.' },
+      { date: 'Sat., Dec. 26, 4:48 p.m.', title: 'Status page corrected', text: 'Blackboard adds the affected regional SaaS components to the incident and says they have been affected since 4:47 a.m. Eastern, calling it a correction to the status page, not a new or expanded outage.' },
+    ],
+    author: 'Jamiah McQuiller',
+    date: '2026-12-27',
+    readTime: 5,
+    dek: 'Blackboard took its learning platform offline at 4:47 a.m. Eastern on Dec. 26 while it investigates a security incident. It later said the incident hit an \u201cisolated subset\u201d of customers, but the platform stayed down for everyone.',
+    seoDescription: 'Blackboard took its LMS offline worldwide at 4:47 a.m. ET on Dec. 26, 2026, over a security incident, then said an \u201cisolated subset\u201d of customers was hit. What is confirmed and what to do.',
+    tags: [
+      'blackboard',
+      'security incident',
+      'outage',
+      'education',
+      'higher education',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: ['Blackboard took its learning management platform offline worldwide at 4:47 a.m. Eastern on Saturday, Dec. 26, 2026, as a precaution while it investigates a security incident. Late Saturday it said the incident hit what it believes is an \u201cisolated subset\u201d of its LMS customers, but it kept the platform down for all institutions.'],
+      },
+      {
+        type: 'p',
+        text: ['As of Sunday morning, Dec. 27, the incident was still listed as under investigation on ', { href: 'https://status.blackboard.com/incidents/c35ypdd8l8zq', text: 'Blackboard\u2019s status page' }, ', and the platform had not been reported restored. Blackboard says more than 980 institutions in more than 70 countries use its LMS, the software that holds course pages, assignments and grades.'],
+      },
+      { type: 'h2', text: 'What happened' },
+      {
+        type: 'p',
+        text: ['In its first notice, posted at 4:47 a.m. Eastern, Blackboard wrote: \u201cWe are investigating a security incident affecting Blackboard LMS. As a precaution, we are taking Blackboard LMS offline while we investigate and work to restore service safely.\u201d It said its teams were working around the clock \u201cto bring systems back only when we are confident to do so.\u201d'],
+      },
+      {
+        type: 'p',
+        text: ['Two updates followed on Saturday, at 11:59 a.m. and 1:54 p.m. Eastern. Both said the investigation remained ongoing and that Blackboard had \u201cmade progress investigating and remediating the security issue that led us to take Blackboard LMS offline.\u201d'],
+      },
+      {
+        type: 'p',
+        text: ['At 4:24 p.m. Eastern, Blackboard went further. \u201cOur investigation remains ongoing, and we are in the process of identifying impacted customers, which we believe to be an isolated subset of our LMS customers,\u201d it wrote. \u201cOut of an abundance of caution, the LMS remains unavailable.\u201d It added that it is \u201cactively working to bring the LMS back online in a safe and secure manner as quickly as possible,\u201d and that it expects this \u201cto take a minimum of an additional 24 hours from now.\u201d'],
+      },
+      {
+        type: 'p',
+        text: ['Counted from that update, the minimum runs out at 4:24 p.m. Eastern on Sunday, Dec. 27. It is a floor, not a promised return time. Unlike earlier updates, this one gave no set hour for the next post, saying only that Blackboard would update again \u201cwhen we have substantive information about next steps and what to expect.\u201d'],
+      },
+      {
+        type: 'p',
+        text: ['At 4:48 p.m. Eastern, Blackboard updated the incident to list the affected regional components: its SaaS platforms in the US, US Gov Cloud, Europe, Saudi Arabia, Asia Pacific and Africa, mobile services in the Americas, Europe and Asia Pacific, and its global SaaS platform. It said those regions had been affected since 4:47 a.m. and that the change was \u201ca correction to our status page, not a new or expanded outage.\u201d That was the last update posted as of Sunday morning.'],
+      },
+      { type: 'h2', text: 'Who is affected' },
+      {
+        type: 'p',
+        text: ['The shutdown affects every institution on the platform, not only the customers Blackboard believes were hit by the incident itself. Blackboard has not said how many customers are in that subset or named any of them.'],
+      },
+      {
+        type: 'p',
+        text: ['Universities posted their own notices. ', { href: 'https://news.drake.edu/2026/12/26/blackboard-lms-outage-12-26-26/', text: 'Drake University' }, ' in Iowa said its IT staff had learned Blackboard was investigating a security incident and had taken the system offline as a precaution, and that IT staff would respond to questions when the university reopens after winter break on Jan. 4, 2027.'],
+      },
+      {
+        type: 'p',
+        text: ['In Michigan, ', { href: 'https://www.gvsu.edu/it/status/', text: 'Grand Valley State University\u2019s IT status page' }, ' listed Blackboard Learn as \u201ccurrently experiencing an issue,\u201d starting Dec. 26, 2026, at 12:36 p.m. A separate GVSU maintenance entry for Dec. 26 said \u201cBlackboard is currently unavailable\u201d and pointed users to status.blackboard.com. Central Michigan University describes Blackboard as its official learning management system, and Kettering University\u2019s library lists Blackboard resources for students. We found no public notice from either school saying whether it is among the customers Blackboard believes were impacted by the incident, and GVSU\u2019s status page does not say that either.'],
+      },
+      {
+        type: 'p',
+        text: ['Outside the United States, ', { href: 'https://thenextweb.com/news/blackboard-outage-security-incident-universities-exams', text: 'The Next Web' }, ' reported that Belgian students lost access shortly before exams, with KU Leuven, the University of Antwerp, Hasselt University and the University of Li\u00e8ge among those affected, according to broadcaster VRT NWS. ', { href: 'https://casrai.org/news/blackboard-impacted-customers-subset-offline-27-december-2026', text: 'CASRAI' }, ' reported that KU Leuven said it did not yet know whether it was among the affected institutions.'],
+      },
+      { type: 'h2', text: 'What Blackboard has confirmed, and what it has not' },
+      {
+        type: 'p',
+        text: ['Blackboard has confirmed that it is investigating a security incident affecting Blackboard LMS, that it took the platform offline as a precaution, and that it believes the impacted customers are an isolated subset of its LMS customers. It has said that if it determines a customer\u2019s information was affected, or learns new information about the scope, it will contact those customers directly.'],
+      },
+      { type: 'p', text: 'Several key details remain unconfirmed:' },
+      {
+        type: 'ul',
+        items: [
+          'Whether any data was accessed or stolen. Blackboard has not said that customer information was affected, and it has not described the incident as a data breach.',
+          'What caused the incident, and whether an outside attacker was involved. Blackboard has not named a cause or an attacker.',
+          'Which institutions are in the \u201cisolated subset,\u201d and how many there are.',
+          'When the platform will return. The 24-hour minimum is not a restore time.',
+        ],
+      },
+      { type: 'h2', text: 'What students, instructors and school IT should do' },
+      {
+        type: 'ul',
+        items: [
+          'Follow your own school\u2019s official channels for updates on access, deadlines and exams. Blackboard says it will contact affected customers directly, so your institution is the one that would pass along anything specific to you.',
+          ['Be wary of messages about the outage. KU Leuven warned students that neither the university nor Blackboard would send a link asking them to change a password, ', { href: 'https://thenextweb.com/news/blackboard-outage-security-incident-universities-exams', text: 'The Next Web reported' }, '. Do not sign in, reset a password or confirm personal details through a link in an unexpected email or text. For a fuller checklist, see ', { href: '/article/how-to-spot-a-phish-before-you-click/', text: 'how to spot a phish before you click' }, '.'],
+          'Open Blackboard through the address your school normally uses, typed yourself or from a bookmark.',
+          'If coursework or an exam depends on files you cannot reach, tell your instructor or program office now. Schools decide their own deadlines.',
+          'School IT teams should watch for direct communication from Blackboard, keep campus status pages current, and remind students and staff that outages draw phishing.',
+        ],
+      },
+      { type: 'h2', text: 'Sources' },
+      {
+        type: 'ul',
+        items: [
+          [{ href: 'https://status.blackboard.com/incidents/c35ypdd8l8zq', text: 'Blackboard status page \u2014 Blackboard LMS Service Interruption - Global (updates posted Dec. 26, 2026, 4:47 a.m. to 4:48 p.m. Eastern)' }],
+          [{ href: 'https://www.blackboard.com/about-us', text: 'Blackboard \u2014 About us, including 980+ institutions and 70+ countries' }],
+          [{ href: 'https://news.drake.edu/2026/12/26/blackboard-lms-outage-12-26-26/', text: 'Drake University Newsroom \u2014 Blackboard LMS Outage, 12/26/26' }],
+          [{ href: 'https://www.gvsu.edu/it/status/', text: 'Grand Valley State University \u2014 IT Service Status' }],
+          [{ href: 'https://www.gvsu.edu/it/status/detail.htm?id=3384&t=hm', text: 'Grand Valley State University \u2014 Blackboard Learn maintenance detail, Dec. 26, 2026' }],
+          [{ href: 'https://www.cmich.edu/academics/new-faculty-orientation/pre-orientation/blackboard', text: 'Central Michigan University \u2014 Blackboard Overview for New Faculty' }],
+          [{ href: 'https://libguides.kettering.edu/resources', text: 'Kettering University Library \u2014 Virtual Learning Resources' }],
+          [{ href: 'https://casrai.org/news/blackboard-impacted-customers-subset-offline-27-december-2026', text: 'CASRAI \u2014 Blackboard says security incident hit some of its clients, keeps universities offline until at least Sunday (Dec. 26, 2026)' }],
+          [{ href: 'https://casrai.org/news/blackboard-lms-offline-worldwide-security-incident-2026', text: 'CASRAI \u2014 Blackboard Offline Worldwide in Security Incident (Dec. 26, 2026)' }],
+          [{ href: 'https://thenextweb.com/news/blackboard-outage-security-incident-universities-exams', text: 'The Next Web \u2014 Blackboard goes offline worldwide over a security incident' }],
+          [{ href: 'https://hol.org/blog/blackboard-lms-offline-security-incident', text: 'HOL \u2014 Blackboard took its LMS offline worldwide over a security incident (Dec. 26, 2026)' }],
+          [{ href: 'https://commons.wikimedia.org/wiki/File:Blackboard_Inc..JPG', text: 'Wikimedia Commons \u2014 Blackboard Inc. headquarters photo by APK is gonna miss Jeffpw, CC BY-SA 3.0' }],
+        ],
+      },
+    ],
+  },
 ]
 
 export const PRODUCTS = [
