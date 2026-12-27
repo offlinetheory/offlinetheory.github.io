@@ -5646,7 +5646,6 @@ export const ARTICLES = [
     section: 'news',
     category: 'News',
     placeholder: false,
-    hideFromSection: true,
     thumb: 'blackboardLmsIncident',
     caption: 'Blackboard Inc.\u2019s headquarters at 650 Massachusetts Ave NW, Washington, D.C., photographed in 2008. Photo: APK is gonna miss Jeffpw / Wikimedia Commons, CC BY-SA 3.0. Cropped, with the sky removed and converted to black and white.',
     incident: {
