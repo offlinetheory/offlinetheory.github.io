@@ -339,6 +339,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of a HelloFresh shipping box with the lemon logo and HELLO FRESH wordmark on its lid, cut out against pure white, with HELLOFRESH in huge serif type across the bottom touching the faded base of the box and the line \'CUSTOMER INFORMATION ACCESSED \u00b7 DISCOVERED DEC 21 \u00b7 DISCLOSED DEC 24, 2026.\'',
   },
+  pointclickcareIncident: {
+    filePrefix: 'cover-pointclickcare-incident-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of a medication cart in a nursing home, with stacks of cups, a pitcher and papers on top, cut out against pure white with its base fading into the type, with POINTCLICKCARE in huge serif type across the bottom and the line \'SENIOR CARE EHR TAKEN OFFLINE \u00b7 SECURITY INCIDENT \u00b7 DEC 25, 2026.\'',
+  },
 }
 
 export function getSeoCover(thumbKey) {

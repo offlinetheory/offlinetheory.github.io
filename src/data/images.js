@@ -150,6 +150,9 @@ import bbl1536 from '../assets/images/cover-blackboard-lms-incident-1536.webp'
 import hfb480 from '../assets/images/cover-hellofresh-breach-480.webp'
 import hfb960 from '../assets/images/cover-hellofresh-breach-960.webp'
 import hfb1536 from '../assets/images/cover-hellofresh-breach-1536.webp'
+import pcc480 from '../assets/images/cover-pointclickcare-incident-480.webp'
+import pcc960 from '../assets/images/cover-pointclickcare-incident-960.webp'
+import pcc1536 from '../assets/images/cover-pointclickcare-incident-1536.webp'
 import { SEO_COVERS } from './covers.js'
 
 export const THUMBS = {
@@ -209,4 +212,5 @@ export const THUMBS = {
   coinbaseDepositBug: { src: cbb960, srcSet: `${cbb480} 480w, ${cbb960} 960w, ${cbb1536} 1536w`, wide: true, width: SEO_COVERS.coinbaseDepositBug.width, height: SEO_COVERS.coinbaseDepositBug.height, alt: SEO_COVERS.coinbaseDepositBug.alt },
   blackboardLmsIncident: { src: bbl960, srcSet: `${bbl480} 480w, ${bbl960} 960w, ${bbl1536} 1536w`, wide: true, width: SEO_COVERS.blackboardLmsIncident.width, height: SEO_COVERS.blackboardLmsIncident.height, alt: SEO_COVERS.blackboardLmsIncident.alt },
   hellofreshBreach: { src: hfb960, srcSet: `${hfb480} 480w, ${hfb960} 960w, ${hfb1536} 1536w`, wide: true, width: SEO_COVERS.hellofreshBreach.width, height: SEO_COVERS.hellofreshBreach.height, alt: SEO_COVERS.hellofreshBreach.alt },
+  pointclickcareIncident: { src: pcc960, srcSet: `${pcc480} 480w, ${pcc960} 960w, ${pcc1536} 1536w`, wide: true, width: SEO_COVERS.pointclickcareIncident.width, height: SEO_COVERS.pointclickcareIncident.height, alt: SEO_COVERS.pointclickcareIncident.alt },
 }
