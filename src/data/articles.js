@@ -5964,7 +5964,6 @@ export const ARTICLES = [
     section: 'news',
     category: 'News',
     placeholder: false,
-    hideFromSection: true,
     thumb: 'pointclickcareIncident',
     caption: 'An MMI medication cart in a nursing home in Daly City, California, photographed in March 2008. Photo: BrokenSphere / Wikimedia Commons, CC BY-SA 3.0. Cut out and converted to black and white. The cart is a nursing-home medication cart, not a PointClickCare product, and the photo is not from this incident.',
     incident: {
