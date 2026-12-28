@@ -332,6 +332,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of the Blackboard Inc. headquarters building in Washington, D.C., with the Blackboard sign on its facade, cut out against pure white with its street level fading into the type, with BLACKBOARD in huge serif type across the bottom and the line \'LMS TAKEN OFFLINE WORLDWIDE \u00b7 SECURITY INCIDENT \u00b7 DEC 26, 2026.\'',
   },
+  hellofreshBreach: {
+    filePrefix: 'cover-hellofresh-breach-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of a HelloFresh shipping box with the lemon logo and HELLO FRESH wordmark on its lid, cut out against pure white, with HELLOFRESH in huge serif type across the bottom touching the faded base of the box and the line \'CUSTOMER INFORMATION ACCESSED \u00b7 DISCOVERED DEC 21 \u00b7 DISCLOSED DEC 24, 2026.\'',
+  },
 }
 
 export function getSeoCover(thumbKey) {
