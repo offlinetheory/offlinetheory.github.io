@@ -5792,7 +5792,6 @@ export const ARTICLES = [
     section: 'news',
     category: 'News',
     placeholder: false,
-    hideFromSection: true,
     thumb: 'hellofreshBreach',
     caption: 'HelloFresh shipping boxes, photographed in May 2026. Photo: Grummelbacke / Wikimedia Commons, CC0. One box cut out and converted to black and white.',
     incident: {
