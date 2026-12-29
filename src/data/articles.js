@@ -6122,7 +6122,6 @@ export const ARTICLES = [
     section: 'news',
     category: 'News',
     placeholder: false,
-    hideFromSection: true,
     thumb: 'mistralVibeBreach',
     caption: 'Arthur Mensch, co-founder and CEO of Mistral AI, at Techarena in February 2026. Photo: Jan2342342423 / Wikimedia Commons, CC0. Cut out and converted to black and white. The photo is not from this incident.',
     incident: {
