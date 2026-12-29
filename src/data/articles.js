@@ -6353,9 +6353,6 @@ export const ARTICLES = [
       },
     ],
   },
-  // DRAFT (Tools): encrypted cloud storage guide. All commercial links are plain
-  // product links marked as affiliate placeholders. The specific Proton Drive
-  // affiliate URL is not present in the existing codebase.
   {
     slug: 'encrypted-cloud-storage-guide-2026',
     title: 'Encrypted Cloud Storage, Explained: Who Can Read Your Files, and Who Holds the Keys',
@@ -6363,9 +6360,6 @@ export const ARTICLES = [
     section: 'tools',
     category: 'Tools',
     placeholder: false,
-    // DRAFT: kept out of section lists and the homepage until Jamiah approves.
-    // The article URL works. Delete this line to list it under Tools and on the homepage.
-    hideFromSection: true,
     thumb: 'encryptedCloud',
     caption: 'Photo: “Bank safe Lisbon October 2014-1a.jpg” by Alvesgaspar, CC BY-SA 4.0, via Wikimedia Commons (cut out, converted to black and white). A bank safe’s locking door / OFFLINE THEORY',
     author: 'Jamiah McQuiller',
@@ -6386,7 +6380,7 @@ export const ARTICLES = [
     body: [
       {
         type: 'disclosure',
-        text: 'OFFLINE THEORY may earn a commission if you buy through links marked as sponsored in this article. Right now none of the links in this article can pay us. We earn nothing from Proton, Sync, Apple or Cryptomator. It doesn’t affect our recommendations.',
+        text: 'The Proton Drive links in this article are affiliate links. OFFLINE THEORY may earn a commission if you sign up through them, at no extra cost to you. We earn nothing from the other links, including those to Sync, Apple and Cryptomator. The commission didn’t affect this comparison.',
       },
       {
         type: 'p',
@@ -6465,12 +6459,12 @@ export const ARTICLES = [
       },
       {
         type: 'disclosure',
-        text: 'OFFLINE THEORY may earn a commission if you buy through links marked as sponsored in this article. Right now none of the links in this article can pay us. We earn nothing from Proton, Sync, Apple or Cryptomator. It doesn’t affect our recommendations.',
+        text: 'The Proton Drive links in this article are affiliate links. OFFLINE THEORY may earn a commission if you sign up through them, at no extra cost to you. We earn nothing from the other links, including those to Sync, Apple and Cryptomator. The commission didn’t affect this comparison.',
       },
       {
         type: 'p',
         text: [
-          { href: 'https://proton.me/drive', text: 'Proton Drive', sponsored: true },
+          { href: 'https://go.getproton.me/aff_c?offer_id=43&aff_id=21992', text: 'Proton Drive', sponsored: true, affiliate: 'proton-partners' },
           ' is the end-to-end encrypted storage service from the Swiss company behind Proton Mail. ',
           { href: 'https://proton.me/drive/pricing', text: 'Its pricing page' },
           ' lists a free plan with 5 GB. A new free account ',
@@ -6569,7 +6563,7 @@ export const ARTICLES = [
         caption: 'Encrypted cloud storage at a glance (prices from each company’s pages, December 29, 2026)',
         headers: ['Option', 'Free and paid storage', 'Encryption'],
         rows: [
-          [[{ href: 'https://proton.me/drive', text: 'Proton Drive', sponsored: true }], '5 GB after onboarding tasks; 200 GB for $47.88/yr', 'End-to-end by default'],
+          [[{ href: 'https://go.getproton.me/aff_c?offer_id=43&aff_id=21992', text: 'Proton Drive', sponsored: true, affiliate: 'proton-partners' }], '5 GB after onboarding tasks; 200 GB for $47.88/yr', 'End-to-end by default'],
           [[{ href: 'https://www.sync.com/pricing-individual/', text: 'Sync', sponsored: true }], '5 GB free; 2 TB for $72 first year, then $96/yr (annual billing)', 'End-to-end by default'],
           [[{ href: 'https://support.apple.com/en-us/108047', text: 'Apple iCloud+', sponsored: true }], '5 GB free; 200 GB for $2.99/mo; 2 TB for $9.99/mo', 'Turn on Advanced Data Protection'],
           [[{ href: 'https://cryptomator.org/', text: 'Cryptomator', sponsored: true }], 'Free on desktop; optional mobile upgrades; uses your existing cloud', 'Encrypts a vault before upload'],
