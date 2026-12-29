@@ -6353,6 +6353,391 @@ export const ARTICLES = [
       },
     ],
   },
+  // DRAFT (Tools): encrypted cloud storage guide. All commercial links are plain
+  // product links marked as affiliate placeholders. The specific Proton Drive
+  // affiliate URL is not present in the existing codebase.
+  {
+    slug: 'encrypted-cloud-storage-guide-2026',
+    title: 'Encrypted Cloud Storage, Explained: Who Can Read Your Files, and Who Holds the Keys',
+    seoTitle: 'Encrypted Cloud Storage Compared, 2026',
+    section: 'tools',
+    category: 'Tools',
+    placeholder: false,
+    // DRAFT: kept out of section lists and the homepage until Jamiah approves.
+    // The article URL works. Delete this line to list it under Tools and on the homepage.
+    hideFromSection: true,
+    thumb: 'encryptedCloud',
+    caption: 'Photo: “Bank safe Lisbon October 2014-1a.jpg” by Alvesgaspar, CC BY-SA 4.0, via Wikimedia Commons (cut out, converted to black and white). A bank safe’s locking door / OFFLINE THEORY',
+    author: 'Jamiah McQuiller',
+    date: '2026-12-29',
+    readTime: 10,
+    dek: 'Most cloud services encrypt your files. Fewer of them lock themselves out. How Proton Drive, Sync, iCloud’s Advanced Data Protection and Cryptomator differ on price, sharing and recovery, and how to move sensitive documents without losing access to them.',
+    seoDescription: 'How Proton Drive, Sync, Apple’s Advanced Data Protection and Cryptomator protect cloud files, what each costs, and how to recover your data and keep a separate backup.',
+    tags: [
+      'cloud storage',
+      'encryption',
+      'privacy',
+      'tools',
+      'proton drive',
+      'sync',
+      'icloud',
+      'cryptomator',
+    ],
+    body: [
+      {
+        type: 'disclosure',
+        text: 'OFFLINE THEORY may earn a commission if you buy through links marked as sponsored in this article. Right now none of the links in this article can pay us. We earn nothing from Proton, Sync, Apple or Cryptomator. It doesn’t affect our recommendations.',
+      },
+      {
+        type: 'p',
+        text: [
+          'Most cloud storage services say your files are encrypted. Google, for one, says ',
+          { href: 'https://support.google.com/drive/answer/10375054', text: 'Google Drive encrypts files' },
+          ' both while they travel and while they are stored. That’s worth having. It doesn’t tell you who holds the keys.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'The same Google page explains that Drive processes your content to filter spam, detect viruses and malware, and let you search within your account. Apple is similarly direct: under iCloud’s ',
+          { href: 'https://support.apple.com/en-us/102651', text: 'default settings' },
+          ', Apple keeps encryption keys in its data centers so it can decrypt your data when you need help recovering it. With end-to-end encryption, the provider is supposed to be unable to read your files at all.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'If you store scans of your passport, tax returns or medical records online, the difference matters. This guide covers four ways to keep the keys yourself: move to Proton Drive or Sync, change a setting in iCloud, or add Cryptomator to the storage you already pay for.',
+      },
+      {
+        type: 'p',
+        text: 'This is a researched guide, not a lab test. Prices and features come from each company’s own pages, checked on December 29, 2026. The outside checks come from published research and independent reviews. Dollar prices are in U.S. currency and may exclude tax. Prices change. Check the live page before you pay.',
+      },
+      {
+        type: 'h2',
+        text: 'Who holds the keys',
+      },
+      {
+        type: 'p',
+        text: [
+          'End-to-end encryption means your device scrambles a file before it uploads it, and only your devices, or people you share it with, can unscramble it. ',
+          { href: 'https://support.apple.com/en-us/102651', text: 'Apple describes it' },
+          ' this way: no one else can access that data, not even Apple, and the data stays protected even if the cloud service is breached.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The trade-off is recovery. A company that can restore your files after you forget your password usually has some way to reach them. A company that can’t read them often can’t rescue them either. Before you move anything important, save your password and recovery information somewhere you can reach without that account.',
+      },
+      {
+        type: 'h2',
+        text: 'What it can’t do',
+      },
+      {
+        type: 'list',
+        items: [
+          [
+            'It doesn’t hide everything about your files. ',
+            { href: 'https://proton.me/drive/privacy-policy', text: 'Proton’s privacy policy' },
+            ' says file contents, file and folder names, and thumbnails are end-to-end encrypted, but Proton still has access to creation and modification times, permissions, and the username that created or uploaded a file. ',
+            { href: 'https://support.apple.com/en-us/102651', text: 'Apple says' },
+            ' some iCloud metadata, such as modification dates, keeps keys stored by Apple even with Advanced Data Protection on.',
+          ],
+          [
+            'It doesn’t protect an infected computer. ',
+            { href: 'https://docs.cryptomator.org/security/security-target/', text: 'Cryptomator’s documentation' },
+            ' says it can’t help if malware on your computer reads your password or the files in an unlocked vault. Other programs can also leave readable copies behind on the computer.',
+          ],
+          [
+            'It doesn’t control what happens after you share. Someone who can open a shared document may be able to save a copy. Share with as few people as you can. On Proton Drive, you can ',
+            { href: 'https://proton.me/support/password-protect-files-proton-drive', text: 'add a password and an expiration date to a link' },
+            '; Proton advises sending the password through a separate channel or telling the person in person.',
+          ],
+          'It isn’t a backup by itself. Syncing keeps devices in step, including when a file changes for the worse. Version history can bring back an earlier copy, but only for as long as the service keeps it.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'Four options, compared',
+      },
+      {
+        type: 'p',
+        text: 'The order is not a ranking. All four have a free way to start, either through a free plan or, in Cryptomator’s case, free desktop software.',
+      },
+      {
+        type: 'disclosure',
+        text: 'OFFLINE THEORY may earn a commission if you buy through links marked as sponsored in this article. Right now none of the links in this article can pay us. We earn nothing from Proton, Sync, Apple or Cryptomator. It doesn’t affect our recommendations.',
+      },
+      {
+        type: 'p',
+        text: [
+          { href: 'https://proton.me/drive', text: 'Proton Drive', sponsored: true },
+          ' is the end-to-end encrypted storage service from the Swiss company behind Proton Mail. ',
+          { href: 'https://proton.me/drive/pricing', text: 'Its pricing page' },
+          ' lists a free plan with 5 GB. A new free account ',
+          { href: 'https://proton.me/support/more-storage-proton-drive', text: 'starts with 2 GB' },
+          ' and gets the full 5 GB after completing a few onboarding tasks. Drive Plus gives you 200 GB for $47.88 a year ($3.99 a month, billed every 12 months). Proton Unlimited gives you 500 GB for $119.88 a year, along with the paid versions of Proton’s VPN, Mail and Pass. For two people, Proton Duo is 2 TB for $179.88 a year; Proton Family is 3 TB for up to six users for $299.88 a year. Paid plans list a 30-day money-back guarantee.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'Proton has ',
+          { href: 'https://proton.me/drive/download', text: 'desktop apps for Windows and Mac' },
+          ', apps for iPhone, iPad and Android, and a web app. For Linux, its download page lists a command-line tool rather than a desktop app. The ',
+          { href: 'https://proton.me/support/version-history', text: 'version history' },
+          ' on the free plan keeps up to 10 versions of each file for up to 7 days. Paid plans can keep up to 200 versions for up to 10 years. Proton says it ',
+          { href: 'https://proton.me/drive/security', text: 'publishes its apps’ code' },
+          ' and that Securitum has audited Proton Drive. The independent review site ',
+          { href: 'https://www.privacyguides.org/en/cloud/', text: 'Privacy Guides' },
+          ' lists Proton Drive among its recommendations and dates those Securitum audits to 2021, for the web app, and 2022, for the Android and iOS apps. Those are older reviews, not a check of every feature since.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          { href: 'https://www.sync.com/pricing-individual/', text: 'Sync', sponsored: true },
+          ' gives you much more storage for the money than Proton Drive. ',
+          { href: 'https://www.sync.com/pricing-individual/', text: 'Its pricing page' },
+          ' lists a free 5 GB account. Personal 2 TB is normally $8 a month billed annually ($96 a year) or $10 a month billed monthly. Right now the first year is discounted by 25 percent, to $72 billed annually, or $7.50 a month on monthly billing for the first 12 months. Personal 6 TB is normally $20 a month billed annually, discounted to $180 for the first year. Sync says plans renew at the regular price unless canceled. Paid plans have a 30-day money-back guarantee.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'Sync lists ',
+          { href: 'https://www.sync.com/pricing-individual/', text: 'access from Windows, Mac, Linux, iOS and Android' },
+          '. Personal 2 TB keeps 90 days of file history, Personal 6 TB keeps 180 days, and its Unlimited plan keeps 365. Shared links can have passwords and expiry dates. Read its recovery options before relying on them. Sync offers an ',
+          { href: 'https://help.sync.com/hc/en-us/articles/38275611365907-Password-management', text: 'optional email-based password reset' },
+          ', which it says is enabled by default on all paid plans. Sync says the feature doesn’t expose your password, but it does give Sync’s automated systems temporary access to your account encryption key. Its pricing page lists SOC 2 Type 1 compliance; that is a review of company controls, and it is not the same as a public review of the encryption itself.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          { href: 'https://support.apple.com/en-us/108047', text: 'Apple iCloud+', sponsored: true },
+          ' can become end-to-end encrypted storage without moving anything, but you have to change a setting. Under Apple’s default protection, iCloud Drive, Photos and iCloud Backup are ',
+          { href: 'https://support.apple.com/en-us/102651', text: 'encrypted with keys secured in Apple’s data centers' },
+          '. Turn on ',
+          { href: 'https://support.apple.com/en-us/108756', text: 'Advanced Data Protection' },
+          ', and your trusted devices hold the keys for those categories too.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          { href: 'https://support.apple.com/en-us/108047', text: 'Apple gives every account 5 GB for free' },
+          '. In the U.S., iCloud+ costs $0.99 a month for 50 GB, $2.99 for 200 GB and $9.99 for 2 TB, with larger plans above that, plus applicable tax. To turn it on, every device signed in to your Apple Account must meet Apple’s software requirements, and you must set up a recovery contact or a recovery key. Managed Apple Accounts and child accounts can’t use it.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'Check how you share. Apple says ',
+          { href: 'https://support.apple.com/en-us/108756', text: '“anyone with the link” sharing, Shared Albums and iWork collaboration' },
+          ' do not support Advanced Data Protection, so that content stays on standard protection. Most other sharing stays end-to-end encrypted only if everyone taking part has turned the feature on. Enabling it also turns off access to your iCloud data on the web, though you can turn web access back on. If your family uses a mix of Apple and Android devices, this is the least flexible of the four.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          { href: 'https://cryptomator.org/', text: 'Cryptomator', sponsored: true },
+          ' is not a storage service. It is free, open-source software that ',
+          { href: 'https://cryptomator.org/', text: 'encrypts files and file names on your computer' },
+          ' before they go to the cloud. You create a password-protected vault inside a synced folder, such as Dropbox, Google Drive or OneDrive. When you unlock it, the vault looks like a drive, and anything you put there is encrypted automatically.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'The desktop app is ',
+          { href: 'https://cryptomator.org/pricing/', text: 'free on Windows, macOS and Linux' },
+          '. The free iPhone and Android apps can only read files. Full access costs €29.99 as a one-time purchase for each mobile platform, currently €14.99 in a December sale. Cryptomator says licenses don’t carry over between platforms. On a computer, you ',
+          { href: 'https://docs.cryptomator.org/misc/supported-cloud-services/', text: 'need your cloud provider’s own sync software' },
+          '; the mobile apps connect directly to many services.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'This is the simplest choice if you only want to protect one folder of sensitive documents and don’t want to change providers. It adds a step, though: anyone who needs those files needs Cryptomator and the vault password. Because ',
+          { href: 'https://cryptomator.org/', text: 'Cryptomator is open source' },
+          ', anyone can inspect its code.',
+        ],
+      },
+      {
+        type: 'table',
+        caption: 'Encrypted cloud storage at a glance (prices from each company’s pages, December 29, 2026)',
+        headers: ['Option', 'Free and paid storage', 'Encryption'],
+        rows: [
+          [[{ href: 'https://proton.me/drive', text: 'Proton Drive', sponsored: true }], '5 GB after onboarding tasks; 200 GB for $47.88/yr', 'End-to-end by default'],
+          [[{ href: 'https://www.sync.com/pricing-individual/', text: 'Sync', sponsored: true }], '5 GB free; 2 TB for $72 first year, then $96/yr (annual billing)', 'End-to-end by default'],
+          [[{ href: 'https://support.apple.com/en-us/108047', text: 'Apple iCloud+', sponsored: true }], '5 GB free; 200 GB for $2.99/mo; 2 TB for $9.99/mo', 'Turn on Advanced Data Protection'],
+          [[{ href: 'https://cryptomator.org/', text: 'Cryptomator', sponsored: true }], 'Free on desktop; optional mobile upgrades; uses your existing cloud', 'Encrypts a vault before upload'],
+        ]
+      },
+      {
+        type: 'h2',
+        text: 'What independent research found',
+      },
+      {
+        type: 'p',
+        text: [
+          'The label “end-to-end encrypted” is only as good as the software behind it. In 2024, researchers Jonas Hofmann and Kien Tuong Truong published ',
+          { href: 'https://eprint.iacr.org/2024/1616', text: 'a study of five encrypted cloud storage services' },
+          ': Sync, pCloud, Icedrive, Seafile and Tresorit. They looked at what a malicious server could do, for example if an attacker took control of it. They reported severe cryptographic flaws in four of the five, which in some cases could let such a server add files, alter data or read file contents.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'Proton Drive, iCloud and Cryptomator were not among the five services in that study, and we couldn’t verify from this research which of Sync’s reported flaws, if any, remain today. The useful lesson is to check for published reviews and to keep the most sensitive files under a separate layer of encryption if you don’t want to rely on one provider. ',
+          { href: 'https://www.privacyguides.org/en/cloud/', text: 'Privacy Guides' },
+          ' notes that adding Cryptomator to any cloud provider, including ones it recommends, can reduce the risk from flaws in that provider’s own encryption.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'How to move your files without losing them',
+      },
+      {
+        type: 'list',
+        items: [
+          'Start with a small folder. Try a free plan with copies of a few documents and photos. Open them on your phone and on another computer before paying for a year.',
+          [
+            'Set up recovery on day one. If you reset a forgotten Proton password, ',
+            { href: 'https://proton.me/support/drive-data-recovery', text: 'your Drive files stay locked' },
+            ' until you unlock them with your previous password, a recovery phrase or a recovery file. Cryptomator can ',
+            { href: 'https://docs.cryptomator.org/desktop/password-and-recovery-key/', text: 'create a recovery key for each vault' },
+            '. Apple requires a recovery contact or recovery key before you enable Advanced Data Protection. Keep recovery information outside the vault it unlocks, for example in a ',
+            { href: '/article/password-managers-compared-2026/', text: 'password manager' },
+            ' and on paper in a safe place.',
+          ],
+          [
+            'Turn on multifactor authentication. Encryption on the provider’s servers won’t stop someone who signs in as you. If an attacker gets into your account, they may be able to open your files through the same app you use. See our ',
+            { href: '/article/multi-factor-authentication-guide-2026/', text: 'guide to moving off text-message codes' },
+            '.',
+          ],
+          'Copy first, delete later. Upload copies and leave the originals where they are until you have checked that the new copies open. Then remove the old cloud copies and empty the old service’s trash if you want them gone.',
+          [
+            'Keep a separate, offline copy. ',
+            { href: 'https://www.cisa.gov/stopransomware/ransomware-guide', text: 'CISA recommends' },
+            ' maintaining offline, encrypted backups of important data and testing them regularly, because many ransomware variants try to delete or encrypt backups they can reach. Apple likewise describes ',
+            { href: 'https://support.apple.com/en-us/108306', text: 'making your own archive' },
+            ' as a way to keep an extra copy. Restore a file from your backup once to make sure it works.',
+          ],
+          'Write down the renewal date. Sync’s current prices are first-year discounts, and Cryptomator’s mobile discount is a December sale. Compare the regular prices before you commit.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'How to choose',
+      },
+      {
+        type: 'list',
+        items: [
+          'If you use an iPhone and keep everything in iCloud: check that your devices qualify and turn on Advanced Data Protection. It doesn’t require moving your files.',
+          'If you only need to protect a few sensitive documents: create a Cryptomator vault in your current cloud storage. The desktop app costs nothing.',
+          'If you want a private drive that is encrypted by default and use Windows or a Mac: Proton Drive. Try the free plan first. Unlimited makes more sense if you would also pay for Proton’s other apps.',
+          'If you need terabytes of space, use Linux, or have a large photo and video library: Sync. Look at the renewal price, not just the first-year discount, and decide whether to leave its email password reset turned on.',
+          'If the files belong to your employer: follow your employer’s storage rules instead of putting work files in a personal account.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'Our take',
+      },
+      {
+        type: 'p',
+        text: 'You don’t need to move your entire digital life to protect the files that would hurt most to lose. For many people, the best first step is free: turn on Advanced Data Protection if you live in Apple’s world, or put one folder of identity and financial documents into a Cryptomator vault. If you want a whole drive that is private by default, Proton Drive is a good fit for a modest collection of documents, and Sync costs less when you need a lot of space.',
+      },
+      {
+        type: 'p',
+        text: 'Whichever you pick, do the boring part first. Save the recovery key, secure the account, and keep another copy offline. Encryption keeps other people out of your files. It will keep you out too if you lose the only key.',
+      },
+      {
+        type: 'h2',
+        text: 'Sources',
+      },
+      {
+        type: 'list',
+        items: [
+          [
+            { href: 'https://support.google.com/drive/answer/10375054', text: 'Google Drive Help: How Drive protects your privacy & keeps you in control' },
+          ],
+          [
+            { href: 'https://support.apple.com/en-us/102651', text: 'Apple Support: iCloud data security overview' },
+          ],
+          [
+            { href: 'https://support.apple.com/en-us/108756', text: 'Apple Support: How to turn on Advanced Data Protection for iCloud' },
+          ],
+          [
+            { href: 'https://support.apple.com/en-us/108047', text: 'Apple Support: iCloud+ plans and pricing (checked Dec. 29, 2026)' },
+          ],
+          [
+            { href: 'https://proton.me/drive/pricing', text: 'Proton: Proton Drive pricing and plans (checked Dec. 29, 2026)' },
+          ],
+          [
+            { href: 'https://proton.me/support/more-storage-proton-drive', text: 'Proton Support: How to unlock 5 GB total free storage in Proton Drive' },
+          ],
+          [
+            { href: 'https://proton.me/drive/privacy-policy', text: 'Proton: Proton Drive privacy policy (modified Aug. 19, 2026)' },
+          ],
+          [
+            { href: 'https://proton.me/drive/security', text: 'Proton: Proton Drive security' },
+          ],
+          [
+            { href: 'https://proton.me/drive/download', text: 'Proton: Proton Drive downloads' },
+          ],
+          [
+            { href: 'https://proton.me/support/version-history', text: 'Proton Support: How to manage file version history in Proton Drive' },
+          ],
+          [
+            { href: 'https://proton.me/support/drive-data-recovery', text: 'Proton Support: Restoring Proton Drive files after a password reset' },
+          ],
+          [
+            { href: 'https://proton.me/support/password-protect-files-proton-drive', text: 'Proton Support: How to password-protect your shared files in Proton Drive' },
+          ],
+          [
+            { href: 'https://www.sync.com/pricing-individual/', text: 'Sync: Plans and pricing for individuals (checked Dec. 29, 2026)' },
+          ],
+          [
+            { href: 'https://www.sync.com/secure-cloud-storage/', text: 'Sync: Private and secure cloud storage' },
+          ],
+          [
+            { href: 'https://help.sync.com/hc/en-us/articles/38275611365907-Password-management', text: 'Sync Help Center: Password management' },
+          ],
+          [
+            { href: 'https://cryptomator.org/', text: 'Cryptomator: Free and open-source cloud storage encryption' },
+          ],
+          [
+            { href: 'https://cryptomator.org/pricing/', text: 'Cryptomator: Pricing (checked Dec. 29, 2026)' },
+          ],
+          [
+            { href: 'https://docs.cryptomator.org/misc/supported-cloud-services/', text: 'Cryptomator Documentation: Supported cloud services' },
+          ],
+          [
+            { href: 'https://docs.cryptomator.org/security/security-target/', text: 'Cryptomator Documentation: Security target' },
+          ],
+          [
+            { href: 'https://docs.cryptomator.org/desktop/password-and-recovery-key/', text: 'Cryptomator Documentation: Password and recovery key' },
+          ],
+          [
+            { href: 'https://www.privacyguides.org/en/cloud/', text: 'Privacy Guides: The best private and secure cloud storage providers' },
+          ],
+          [
+            { href: 'https://eprint.iacr.org/2024/1616', text: 'Jonas Hofmann and Kien Tuong Truong: End-to-End Encrypted Cloud Storage in the Wild: A Broken Ecosystem (2024)' },
+          ],
+          [
+            { href: 'https://www.cisa.gov/stopransomware/ransomware-guide', text: 'CISA: #StopRansomware Guide' },
+          ],
+          [
+            { href: 'https://support.apple.com/en-us/108306', text: 'Apple Support: Archive or make copies of the information you store in iCloud' },
+          ],
+          [{ href: 'https://commons.wikimedia.org/wiki/File:Bank_safe_Lisbon_October_2014-1a.jpg', text: 'Cover photo: Alvesgaspar, Bank safe Lisbon October 2014-1a.jpg, Wikimedia Commons, CC BY-SA 4.0' }],
+        ],
+      },
+    ],
+  },
 ]
 
 export const PRODUCTS = [

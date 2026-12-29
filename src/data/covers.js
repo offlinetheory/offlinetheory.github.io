@@ -283,6 +283,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of a Ryanair Boeing 737 in flight with its landing gear down, cut out on a white background, the Ryanair name visible on the fuselage, with RYANAIR in huge serif type across the bottom touching the wheels and the line \'Apexx breach confirmed, about 500,000 passengers, Dec 2026.\'',
   },
+  encryptedCloud: {
+    filePrefix: 'cover-encrypted-cloud-storage-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of the circular steel locking mechanism of a bank safe, cut out on a white background. Below it, YOUR KEYS in huge serif type and the line ENCRYPTED CLOUD STORAGE · FOUR OPTIONS · DEC 2026.',
+  },
   vpnGuide: {
     filePrefix: 'cover-vpn-guide-1536',
     width: 1536,
