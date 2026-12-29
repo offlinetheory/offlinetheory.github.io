@@ -1,18 +1,141 @@
 {
   "feed": "offline-theory-watch",
   "version": "1.0.0",
-  "generatedAt": "2026-12-28T17:45:43.213Z",
-  "catalogVersion": "2026.12.23",
-  "catalogDateReleased": "2026-12-23T17:48:01.4745Z",
+  "generatedAt": "2026-12-29T01:52:22.398Z",
+  "catalogVersion": "2026.12.28",
+  "catalogDateReleased": "2026-12-28T18:50:03.3861Z",
   "source": "CISA Known Exploited Vulnerabilities (KEV) catalog, plus curated vendor advisories for critical or exploited vulnerabilities not yet in KEV. CVSS scores and affected versions come from NVD where available; entries without a CVSS score were not yet enriched and are marked as not available, never estimated. Curated entries carry the vendor advisory as their source.",
   "counts": {
-    "total": 1867,
-    "withCvss": 1867,
+    "total": 1870,
+    "withCvss": 1870,
     "knownRansomware": 366,
     "curated": 0,
-    "dueSoon": 6
+    "dueSoon": 9
   },
   "advisories": [
+    {
+      "cveId": "CVE-2026-139968",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "vulnerabilityName": "Six Apart Movable Type Code Injection Vulnerability",
+      "description": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "dueDate": "2026-12-31",
+      "dateAdded": "2026-12-28",
+      "knownRansomwareCampaignUse": false,
+      "forensicTriage": true,
+      "cwes": [
+        "CWE-94"
+      ],
+      "notes": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html ; https://movabletype.org/news/2026/12/mt-933-released.html ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+      "sourceUrls": [
+        "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+        "https://movabletype.org/news/2026/12/mt-933-released.html",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-139968"
+      ],
+      "vendorSourceUrl": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+      "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "exploitationStatus": "known-exploited",
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 9.3,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "vultures@jpcert.or.jp"
+      },
+      "affectedVersions": [
+        "Movable Type Premium 2.21",
+        "Movable Type Premium Advanced Edition 2.21"
+      ],
+      "deploymentRisks": null,
+      "firstSeen": "2026-12-28",
+      "lastUpdated": "2026-12-28",
+      "revision": 1
+    },
+    {
+      "cveId": "CVE-2026-152654",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances",
+      "vulnerabilityName": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "description": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "dueDate": "2026-12-31",
+      "dateAdded": "2026-12-28",
+      "knownRansomwareCampaignUse": false,
+      "forensicTriage": true,
+      "cwes": [
+        "CWE-288"
+      ],
+      "notes": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "sourceUrls": [
+        "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+      ],
+      "vendorSourceUrl": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "exploitationStatus": "known-exploited",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+      },
+      "affectedVersions": [
+        "SMA1000 12.4.3-03670 (platform-hotfix) and older versions"
+      ],
+      "deploymentRisks": null,
+      "firstSeen": "2026-12-28",
+      "lastUpdated": "2026-12-28",
+      "revision": 1
+    },
+    {
+      "cveId": "CVE-2026-155261",
+      "vendor": "Rocket Software",
+      "product": "Rocket Terminal Emulator",
+      "vulnerabilityName": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "description": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "dueDate": "2026-12-31",
+      "dateAdded": "2026-12-28",
+      "knownRansomwareCampaignUse": false,
+      "forensicTriage": false,
+      "cwes": [
+        "CWE-306",
+        "CWE-441"
+      ],
+      "notes": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+      "sourceUrls": [
+        "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-155261"
+      ],
+      "vendorSourceUrl": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+      "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "exploitationStatus": "known-exploited",
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 6.9,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "9119a7d8-5eab-497f-8521-727c672e3725"
+      },
+      "affectedVersions": [
+        "Rocket Terminal Emulator Web Edition (RTE Web) 10.0.0"
+      ],
+      "deploymentRisks": null,
+      "firstSeen": "2026-12-28",
+      "lastUpdated": "2026-12-28",
+      "revision": 1
+    },
     {
       "cveId": "CVE-2026-125615",
       "vendor": "Six Apart",
