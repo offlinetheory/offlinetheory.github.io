@@ -346,6 +346,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of a medication cart in a nursing home, with stacks of cups, a pitcher and papers on top, cut out against pure white with its base fading into the type, with POINTCLICKCARE in huge serif type across the bottom and the line \'SENIOR CARE EHR TAKEN OFFLINE \u00b7 SECURITY INCIDENT \u00b7 DEC 25, 2026.\'',
   },
+  mistralVibeBreach: {
+    filePrefix: 'cover-mistral-vibe-breach-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of Mistral AI co-founder and CEO Arthur Mensch seated in a dark suit and tie, cut out against pure white with the base of the portrait fading into the type, with MISTRAL in huge serif type across the bottom and the line \u2018VIBE SANDBOXES \u00b7 NOV 3\u20134 \u00b7 NOTIFIED DEC 24, 2026.\u2019',
+  },
 }
 
 export function getSeoCover(thumbKey) {

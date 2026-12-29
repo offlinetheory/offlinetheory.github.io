@@ -6115,6 +6115,245 @@ export const ARTICLES = [
       },
     ],
   },
+  {
+    slug: 'mistral-ai-vibe-sandbox-breach-december-2026',
+    title: 'Mistral AI Says an Intruder Reached Vibe Sandboxes. It Cannot Say What Was Copied.',
+    seoTitle: 'Mistral AI Vibe Sandbox Breach: Source Code and Files May Be Exposed (Dec. 2026)',
+    section: 'news',
+    category: 'News',
+    placeholder: false,
+    hideFromSection: true,
+    thumb: 'mistralVibeBreach',
+    caption: 'Arthur Mensch, co-founder and CEO of Mistral AI, at Techarena in February 2026. Photo: Jan2342342423 / Wikimedia Commons, CC0. Cut out and converted to black and white. The photo is not from this incident.',
+    incident: {
+      eyebrow: 'The incident',
+      status: 'Contained',
+      title: 'Mistral AI Vibe sandboxes',
+      subtitle: 'Unauthorized access to a limited number of temporary cloud workspaces used by Vibe Code and Vibe Work',
+      facts: [
+        {
+          label: 'Who is affected',
+          value: 'Customers whose Vibe sandboxes were created on Nov. 3 and 4, 2026, and were active during the attack. Mistral says a \u201climited number\u201d were affected but has not given a count',
+        },
+        { label: 'When it happened', value: 'November 2026. Mistral has not given the exact time of the attack or said when it detected the intrusion' },
+        {
+          label: 'Data possibly exposed',
+          value: 'Source code from GitHub repositories, files uploaded to Vibe, and the content and history of Vibe sessions. Mistral says it cannot confirm exactly what was present or what was copied',
+        },
+        { label: 'Not exposed', value: 'Data submitted to Vibe after Nov. 4, 2026, according to Mistral. The company also says sandboxes created before or after Nov. 3 and 4 could not be reached' },
+        {
+          label: 'Response',
+          value: 'Mistral says it contained the access within a few hours, revoked stolen system credentials and decommissioned all affected sandboxes. It began notifying affected customers on Dec. 24',
+        },
+        { label: 'Who did it', value: 'Unknown. Mistral describes an unidentified third party and has not disclosed how the attacker got in' },
+      ],
+      servicesLabel: 'What to do',
+      services: [
+        'Check your inbox and spam folder for a notice from Mistral',
+        'Revoke and replace GitHub tokens, API keys and other secrets that may have been in an affected sandbox',
+        'Review GitHub repository access, installed apps and authorized OAuth apps',
+        'Watch for phishing messages that mention this breach',
+      ],
+      note: 'Based on Mistral\u2019s customer emails and its statements to AFP, franceinfo and BleepingComputer, and on reporting by SecurityWeek, checked Tuesday, Dec. 29, 2026. Mistral has not given clock times for the incident. The steps under \u201cWhat to do\u201d go beyond Mistral\u2019s own advice; the article explains which recommendations come from the company.',
+    },
+    timelineLabel: 'Timeline (2026)',
+    timeline: [
+      {
+        date: 'Tue.\u2013Wed., Nov. 3\u20134',
+        title: 'Affected sandboxes created',
+        text: 'The sandboxes Mistral later identified as affected were created on these two days and were active during the attack, which Mistral places in November 2026. Mistral says it contained the unauthorized access within a few hours. No clock times have been given.',
+      },
+      {
+        date: 'Thu., Dec. 24',
+        title: 'Customer notifications begin',
+        text: 'Mistral begins emailing affected customers, telling them it cannot confirm precisely what data was present or copied and advising them to replace credentials and secrets.',
+      },
+      {
+        date: 'Sun., Dec. 27',
+        title: 'Mistral confirms the incident to AFP',
+        text: 'Mistral tells AFP that the unauthorized access was contained and that affected customers were notified directly. It says the stolen system credentials were revoked and the affected sandboxes decommissioned.',
+      },
+      {
+        date: 'Mon., Dec. 28, 7:15 a.m. ET',
+        title: 'SecurityWeek reports the breach',
+        text: 'SecurityWeek publishes its report, noting that Mistral has not disclosed how the attacker got in, when the intrusion was detected or how many customers are affected.',
+      },
+    ],
+    author: 'Jamiah McQuiller',
+    date: '2026-12-29',
+    readTime: 5,
+    dek: 'An unidentified attacker accessed a limited number of Mistral AI\u2019s Vibe cloud sandboxes in November, possibly exposing source code, uploaded files and session histories. The company began notifying affected customers on Dec. 24.',
+    seoDescription: 'Mistral AI says an unidentified attacker accessed a limited number of Vibe sandboxes created Nov. 3 and 4, 2026. What is confirmed, what is still unknown, and what users should do.',
+    tags: ['mistral ai', 'vibe', 'data breach', 'source code', 'github', 'artificial intelligence'],
+    body: [
+      {
+        type: 'p',
+        text: [
+          'French artificial intelligence company Mistral AI has disclosed that an unidentified attacker gained unauthorized access to a \u201climited number\u201d of cloud sandboxes behind its Vibe coding and productivity tools, ',
+          { href: 'https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/', text: 'SecurityWeek reported' },
+          ' at 7:15 a.m. Eastern on Monday, Dec. 28, 2026. The intrusion may have exposed customers\u2019 source code, files and AI session histories.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'The affected sandboxes were created on Nov. 3 and 4, 2026. Mistral began notifying affected customers on Thursday, Dec. 24, and confirmed the November incident to Agence France-Presse on Sunday, Dec. 27, according to ',
+          {
+            href: 'https://www.lefigaro.fr/secteur/high-tech/ia-incident-de-securite-en-novembre-chez-mistral-qui-a-depuis-renforce-sa-plateforme-20261227',
+            text: 'AFP\u2019s report published by Le Figaro',
+          },
+          '.',
+        ],
+      },
+      { type: 'h2', text: 'What happened' },
+      {
+        type: 'p',
+        text: [
+          'Sandboxes are temporary, isolated workspaces where AI agents carry out tasks. Mistral told ',
+          { href: 'https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/', text: 'BleepingComputer' },
+          ' that the incident affected sandboxes used by Vibe Code, its coding tool, and Vibe Work, its office assistant, which the company described as \u201ca very minor part of our infrastructure.\u201d ',
+          { href: 'https://docs.mistral.ai/vibe/code/web/sandbox-environment', text: 'Mistral\u2019s documentation' },
+          ' says each Vibe Code Web session gets its own cloud sandbox, into which the agent can clone authorized GitHub repositories.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'In its email to customers, Mistral said its investigation had confirmed unauthorized access by an unidentified third party. \u201cOnly sandboxes that were active during the attack could be reached; those created before or after were not,\u201d the company wrote, as quoted by BleepingComputer.',
+      },
+      {
+        type: 'p',
+        text: 'The access was contained within a few hours, Mistral told AFP. The company said it had revoked the stolen system credentials and decommissioned all of the affected sandboxes.',
+      },
+      { type: 'h2', text: 'Who is affected and what may have been exposed' },
+      {
+        type: 'p',
+        text: [
+          'Mistral has not said how many customers or sandboxes were involved. It told franceinfo that all affected customers had received an email, ',
+          {
+            href: 'https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/mistral-ai-confirme-avoir-ete-victime-d-une-cyberattaque-avec-des-intrusions-dans-certains-de-ses-espaces-de-travail_8346209.html',
+            text: 'the French broadcaster reported',
+          },
+          '. Mistral also says data submitted to Vibe after Nov. 4 was not exposed.',
+        ],
+      },
+      {
+        type: 'p',
+        text: '\u201cWe cannot confirm precisely which data was present in each sandbox or what was actually copied,\u201d Mistral told customers. It said that, depending on a customer\u2019s usage, tasks and configuration, the affected data could include source code from GitHub repositories, files uploaded to Vibe, and the content and history of Vibe sessions.',
+      },
+      {
+        type: 'p',
+        text: 'Mistral told BleepingComputer that an independent investigation was conducted with the relevant authorities and that it had taken steps to secure and strengthen its platform. In French comments reported by AFP, the company expressed regret for the incident.',
+      },
+      { type: 'h2', text: 'What is confirmed' },
+      {
+        type: 'ul',
+        items: [
+          'An unidentified third party gained unauthorized access to a limited number of Vibe sandboxes created on Nov. 3 and 4, 2026, that were active during the attack.',
+          'Source code, uploaded files, and session content and history may have been exposed.',
+          'Mistral says the access was contained within a few hours, stolen system credentials were revoked and all affected sandboxes were decommissioned.',
+          'Mistral began notifying affected customers by email on Dec. 24 and publicly confirmed the incident on Dec. 27.',
+          'Mistral says data submitted to Vibe after Nov. 4 was not exposed.',
+        ],
+      },
+      { type: 'h2', text: 'What is still unknown' },
+      {
+        type: 'ul',
+        items: [
+          'Who carried out the attack and how they obtained the system credentials or entered Mistral\u2019s systems.',
+          'The exact time of the attack, and when Mistral detected it. The company has not explained the seven weeks between early November and the start of customer notifications.',
+          'How many customers and sandboxes were affected.',
+          'Exactly which data was present in each sandbox, and what, if anything, was copied.',
+          'Which systems the stolen credentials belonged to. Mistral has not identified them in the reports cited here.',
+        ],
+      },
+      { type: 'h2', text: 'A separate breach in May' },
+      {
+        type: 'p',
+        text: [
+          'Mistral had a separate security incident in May 2026, when the Mini Shai-Hulud software supply chain attack led to unauthorized access to some of its code repositories, SecurityWeek reported. Mistral also published ',
+          { href: 'https://docs.mistral.ai/resources/release-notes/mai-2026-002-tanstack-supply-chain-attack-mistral-sdk', text: 'an advisory about affected Mistral SDK packages' },
+          '. BleepingComputer reported at the time that Mistral said those attackers had not compromised its hosted services or managed user data. None of the reports on the Vibe incident links it to the May attack.',
+        ],
+      },
+      { type: 'h2', text: 'What Vibe users should do' },
+      {
+        type: 'p',
+        text: 'Mistral advised affected customers to replace any credentials and other secrets that may have been stored in the compromised environments, and to check their accounts for unusual activity, according to SecurityWeek and BleepingComputer. The following steps are practical precautions from OFFLINE THEORY. Mistral has not said that any particular customer token was stolen.',
+      },
+      {
+        type: 'ul',
+        items: [
+          [
+            'Check your inbox and spam folder for a message from Mistral sent on or after Dec. 24, and keep a copy. If you used Vibe Code or Vibe Work on Nov. 3 or 4 and are unsure whether you were affected, contact Mistral through its ',
+            { href: 'https://help.mistral.ai/en/articles/347458-how-do-i-contact-support', text: 'Help Center' },
+            '.',
+          ],
+          [
+            'Revoke and replace GitHub tokens that were available in those workspaces, along with API keys, passwords, cloud keys and other secrets stored in connected repositories, uploaded files or Vibe messages. GitHub explains how to manage and delete ',
+            { href: 'https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens', text: 'personal access tokens' },
+            '. Revoke the old secret at the service that issued it; deleting a file that contains it does not disable it.',
+          ],
+          'If the same password or key was reused elsewhere, change it there too.',
+          [
+            'Review which GitHub repositories Mistral can reach. Vibe Code Web connects through the Mistral GitHub App, and ',
+            { href: 'https://docs.mistral.ai/vibe/code/web/github-repositories-permissions', text: 'Mistral\u2019s instructions' },
+            ' explain how to limit it to selected repositories or remove it. Check ',
+            { href: 'https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps', text: 'installed GitHub Apps' },
+            ' and ',
+            { href: 'https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps', text: 'authorized OAuth apps' },
+            ', and remove anything you no longer use or do not recognize.',
+          ],
+          [
+            'Look through your ',
+            { href: 'https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log', text: 'GitHub security log' },
+            ' and the commits, branches, pull requests, deploy keys and webhooks in connected repositories for anything unfamiliar since Nov. 3. Check usage and billing logs for cloud accounts and APIs whose keys may have been exposed.',
+          ],
+          'If you uploaded work documents or personal information, tell your employer\u2019s IT or security team so they can assess what was in those files.',
+          'Watch for phishing emails, texts or messages that mention this breach or claim to be from Mistral or GitHub. Do not follow unexpected links or enter credentials on a page you reached through a message. Open Mistral or GitHub directly instead.',
+          'Going forward, keep production secrets out of AI coding workspaces and give connected tools access only to the repositories they need.',
+        ],
+      },
+      { type: 'h2', text: 'Sources' },
+      {
+        type: 'ul',
+        items: [
+          [
+            {
+              href: 'https://www.lefigaro.fr/secteur/high-tech/ia-incident-de-securite-en-novembre-chez-mistral-qui-a-depuis-renforce-sa-plateforme-20261227',
+              text: 'Le Figaro with AFP \u2014 IA : \u00ab Incident de s\u00e9curit\u00e9 \u00bb en novembre chez Mistral, qui a depuis renforc\u00e9 sa plateforme (Dec. 27, 2026, in French)',
+            },
+          ],
+          [
+            {
+              href: 'https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/',
+              text: 'SecurityWeek \u2014 Mistral AI Discloses Security Breach Affecting Vibe Users (Dec. 28, 2026)',
+            },
+          ],
+          [
+            {
+              href: 'https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/',
+              text: 'BleepingComputer \u2014 Mistral AI discloses breach, asks users to rotate credentials (Dec. 28, 2026)',
+            },
+          ],
+          [
+            {
+              href: 'https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/mistral-ai-confirme-avoir-ete-victime-d-une-cyberattaque-avec-des-intrusions-dans-certains-de-ses-espaces-de-travail_8346209.html',
+              text: 'franceinfo \u2014 Mistral AI confirme avoir \u00e9t\u00e9 victime d\u2019une cyberattaque, avec des intrusions dans certains de ses espaces de travail (Dec. 27, 2026, in French)',
+            },
+          ],
+          [{ href: 'https://docs.mistral.ai/vibe/code/web/sandbox-environment', text: 'Mistral documentation \u2014 Sandbox environment' }],
+          [{ href: 'https://docs.mistral.ai/vibe/code/web/github-repositories-permissions', text: 'Mistral documentation \u2014 GitHub repositories and permissions' }],
+          [
+            {
+              href: 'https://docs.mistral.ai/resources/release-notes/mai-2026-002-tanstack-supply-chain-attack-mistral-sdk',
+              text: 'Mistral documentation \u2014 MAI-2026-002: TanStack supply chain attack affecting Mistral SDK packages',
+            },
+          ],
+          [{ href: 'https://commons.wikimedia.org/wiki/File:Arthur_Mensch.png', text: 'Wikimedia Commons \u2014 Arthur Mensch.png by Jan2342342423, CC0' }],
+        ],
+      },
+    ],
+  },
 ]
 
 export const PRODUCTS = [
