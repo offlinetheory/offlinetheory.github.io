@@ -2,92 +2,17 @@
   "feed": "offline-theory-daily-signal",
   "version": "1.0.0",
   "date": "2026-12-30",
-  "generatedAt": "2026-12-30T06:19:49.777Z",
+  "generatedAt": "2026-12-30T15:06:16.604Z",
   "source": "CISA Known Exploited Vulnerabilities catalog and curated vendor advisories, enriched with NVD CVSS data where available.",
   "summary": {
-    "newToday": 4,
+    "newToday": 0,
     "updatedToday": 0,
     "dueSoon": 13,
     "urgent": 886,
     "urgentShown": 25,
     "totalTracked": 1874
   },
-  "newToday": [
-    {
-      "cveId": "CVE-2020-15175",
-      "vendor": "GLPI Project / Teclib",
-      "product": "GLPI",
-      "vulnerabilityName": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 9.1,
-        "baseSeverity": "CRITICAL",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "source": "nvd@nist.gov"
-      },
-      "dueDate": "2027-01-01",
-      "dateAdded": "2026-12-29",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
-      "vendorSourceUrl": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp"
-    },
-    {
-      "cveId": "CVE-2026-149358",
-      "vendor": "CAREL",
-      "product": "boss Supervisors",
-      "vulnerabilityName": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
-      "cvss": null,
-      "dueDate": "2027-01-01",
-      "dateAdded": "2026-12-29",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
-      "vendorSourceUrl": "https://cmslr.carel.com/documents/d/global/202673_security_advisory"
-    },
-    {
-      "cveId": "CVE-2026-161211",
-      "vendor": "Validator",
-      "product": "Nu.Validator",
-      "vulnerabilityName": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 9.8,
-        "baseSeverity": "CRITICAL",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "source": "security-advisories@github.com"
-      },
-      "dueDate": "2027-01-01",
-      "dateAdded": "2026-12-29",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
-      "vendorSourceUrl": "https://github.com/validator/validator/releases/tag/26.12.22"
-    },
-    {
-      "cveId": "CVE-2026-52728",
-      "vendor": "pluginsGLPI",
-      "product": "GenericObject",
-      "vulnerabilityName": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
-      "cvss": {
-        "version": "4.0",
-        "baseScore": 8.9,
-        "baseSeverity": "HIGH",
-        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "source": "security-advisories@github.com"
-      },
-      "dueDate": "2027-01-01",
-      "dateAdded": "2026-12-29",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
-      "vendorSourceUrl": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5"
-    }
-  ],
+  "newToday": [],
   "updatedToday": [],
   "dueSoon": [
     {
