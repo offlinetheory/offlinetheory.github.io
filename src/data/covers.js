@@ -360,6 +360,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of Mistral AI co-founder and CEO Arthur Mensch seated in a dark suit and tie, cut out against pure white with the base of the portrait fading into the type, with MISTRAL in huge serif type across the bottom and the line \u2018VIBE SANDBOXES \u00b7 NOV 3\u20134 \u00b7 NOTIFIED DEC 24, 2026.\u2019',
   },
+  oscarHealthBreach: {
+    filePrefix: 'cover-oscar-health-breach-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of One Hudson Square, the 75 Varick Street office building in Manhattan that Oscar Health lists as its address, its brick tower and rooftop water tank cut out against pure white with the base of the building fading into the type, with OSCAR in huge serif type across the bottom and the line \u2018THREE INCIDENTS \u00b7 8.1M PEOPLE \u00b7 NOTIFIED DEC 23, 2026.\u2019',
+  },
 }
 
 export function getSeoCover(thumbKey) {

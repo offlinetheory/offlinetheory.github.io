@@ -6732,6 +6732,338 @@ export const ARTICLES = [
       },
     ],
   },
+  {
+    slug: 'oscar-health-data-breach-december-2026',
+    title: 'Oscar Health Discloses Three Incidents Exposing Member Data. Texas Filing Puts the Total at 8.1 Million.',
+    seoTitle: 'Oscar Health Data Breach: 8.1 Million People, SSNs and Clinical Data Exposed (Dec. 2026)',
+    section: 'news',
+    category: 'News',
+    placeholder: false,
+    hideFromSection: true,
+    thumb: 'oscarHealthBreach',
+    caption: 'One Hudson Square at 75 Varick Street in Manhattan, the address Oscar Health lists in its SEC filings, in August 2025. Photo: Epicgenius / Wikimedia Commons, CC BY-SA 4.0. Cropped, cut out and converted to black and white. The photo is not from this incident.',
+    incident: {
+      eyebrow: 'The incident',
+      status: 'Notifying members',
+      title: 'Oscar Health member data',
+      subtitle: 'Three separate incidents: a compromised employee account, fraudulently registered provider portal accounts, and stolen portal logins',
+      facts: [
+        {
+          label: 'Who is affected',
+          value: 'Oscar health plan members. A report filed with the Texas Attorney General lists 8,103,237 people in total, 1,584,789 of them in Texas. Oscar\u2019s own notice gives no number',
+        },
+        {
+          label: 'When it happened',
+          value: 'Employee account misused Nov. 22\u201323, 2026; fake provider accounts found Nov. 24; stolen logins found on or about Dec. 12. Oscar has not given clock times',
+        },
+        {
+          label: 'Data exposed',
+          value: 'Names plus, depending on the member, addresses, contact details, dates of birth, Social Security numbers, diagnoses and other clinical information, lab results, medications, Member IDs and claims information',
+        },
+        {
+          label: 'Response',
+          value: 'Oscar says it resecured the employee account, reset passwords for all affected portal accounts, and has reversed or is reversing fraudulent claims. Letters with free identity monitoring began mailing Dec. 23',
+        },
+        {
+          label: 'Who did it',
+          value: 'Unknown. Oscar has not named an attacker or said whether the three incidents are related',
+        },
+      ],
+      servicesLabel: 'What to do',
+      services: [
+        'Watch for a letter from Oscar and enroll in the free identity monitoring it offers',
+        'Check explanations of benefits and claims for care you did not receive',
+        'Consider a free credit freeze with Equifax, Experian and TransUnion',
+        'Change reused portal passwords and turn on multi-factor authentication where offered',
+        'Treat calls, texts and emails about your plan or this breach with suspicion',
+      ],
+      note: 'Based on Oscar\u2019s data security notice (updated Dec. 23, 2026) and reporting by SecurityWeek on the Texas Attorney General filing, checked Wednesday, Dec. 30, 2026. Oscar has not given clock times for any of the incidents. Some steps under \u201cWhat to do\u201d go beyond Oscar\u2019s own advice; the article explains which come from the company.',
+    },
+    timelineLabel: 'Timeline (2026)',
+    timeline: [
+      {
+        date: 'Sun.\u2013Mon., Nov. 22\u201323',
+        title: 'Employee account used to copy member data',
+        text: 'Someone uses an Oscar employee account without authorization to copy member information from Oscar\u2019s system. Oscar determines on Nov. 23 that the account was accessed and resecures it.',
+      },
+      {
+        date: 'Tue., Nov. 24',
+        title: 'Fraudulent provider accounts found',
+        text: 'Oscar determines that certain healthcare provider accounts were fraudulently registered on its provider portal and used to obtain member eligibility information, and in some cases to file fraudulent claims.',
+      },
+      {
+        date: 'On or about Sat., Dec. 12',
+        title: 'Stolen logins found',
+        text: 'Oscar determines that login credentials of certain providers, brokers and members, apparently obtained from sources outside Oscar, were used to log in to its portals and in some cases download member information. It resets passwords for all affected accounts.',
+      },
+      {
+        date: 'Wed., Dec. 23',
+        title: 'Notice posted, letters begin',
+        text: 'Oscar updates its data security notice and begins mailing letters to affected members with instructions for free identity monitoring.',
+      },
+      {
+        date: 'Mon., Dec. 28',
+        title: 'Texas report published',
+        text: 'The Texas Attorney General\u2019s breach list shows a report from Oscar Management Corporation counting 1,584,789 Texans and 8,103,237 people in total, according to Claim and HOL.',
+      },
+      {
+        date: 'Wed., Dec. 30, 4:06 a.m. ET',
+        title: 'SecurityWeek reports the breaches',
+        text: 'SecurityWeek reports that the three incidents affected more than 8.1 million people.',
+      },
+    ],
+    author: 'Jamiah McQuiller',
+    date: '2026-12-30',
+    readTime: 6,
+    dek: 'Health insurer Oscar Health says an employee account, fake provider portal accounts and stolen logins were used to take member information, including Social Security numbers and clinical details for some members. A report filed in Texas counts 8,103,237 people.',
+    seoDescription: 'Oscar Health disclosed three incidents in November and December 2026 that exposed member names, Social Security numbers and clinical data. What is confirmed, what is unknown, and what members should do.',
+    tags: [
+      'oscar health',
+      'data breach',
+      'health insurance',
+      'healthcare',
+      'social security numbers',
+      'credential stuffing',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: [
+          'Health insurer Oscar Health has disclosed three separate incidents in which unauthorized people obtained member information, including Social Security numbers and clinical details for some members. ',
+          {
+            href: 'https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/',
+            text: 'SecurityWeek reported',
+          },
+          ' at 4:06 a.m. Eastern on Wednesday, Dec. 30, 2026, that the incidents affected more than 8.1 million people.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'The figure comes from a report filed with the ',
+          {
+            href: 'https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage',
+            text: 'Texas Attorney General',
+          },
+          ', which counts 8,103,237 people in total, 1,584,789 of them in Texas, according to SecurityWeek and ',
+          {
+            href: 'https://claimmoney.com/data-breach/oscar-health-2026-december/',
+            text: 'Claim',
+          },
+          '. Oscar\u2019s own ',
+          {
+            href: 'https://www.hioscar.com/datasecuritynotice',
+            text: 'data security notice',
+          },
+          ', updated Wednesday, Dec. 23, does not give a number.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'What happened',
+      },
+      {
+        type: 'p',
+        text: 'The notice comes from Oscar Management Corporation, on behalf of itself and the Oscar Health Plan Affiliated Covered Entities. Oscar describes \u201cthree separate matters that we recently identified\u201d and says \u201cthe vast majority of members were not affected by more than one of these matters.\u201d It does not say whether the three are related.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Employee account. On Nov. 23, 2026, Oscar determined that an employee account had been accessed without authorization and used to copy member information from its system between Nov. 22 and 23. Oscar says it resecured the account, brought in cybersecurity specialists and notified law enforcement.',
+          'Fake provider accounts. On Nov. 24, Oscar determined that certain healthcare provider accounts had been fraudulently registered on its provider portal and used to obtain member eligibility information. In some cases those accounts filed fraudulent insurance claims using the stolen member information, \u201cin an attempt to elicit payments from Oscar.\u201d Oscar says those claims \u201chave been or are being reversed.\u201d',
+          'Stolen logins. On or about Dec. 12, Oscar determined that certain providers, brokers and members had their login credentials compromised. Oscar says the credentials appear to have been obtained \u201cfrom sources outside Oscar, such as from devices used by the affected account holders,\u201d and were then used to log in to its portals and, in some cases, download member information the accounts could see. It reset passwords for all affected accounts.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Oscar says the incidents did not affect its ability to serve members or partners, and that it does not believe they have had, or are reasonably likely to have, a material impact on its operations or finances. Oscar has not given clock times for any of the incidents.',
+      },
+      {
+        type: 'h2',
+        text: 'Who is affected and what was exposed',
+      },
+      {
+        type: 'p',
+        text: 'Oscar says members were affected in different ways depending on which incident applied to them, and that each member is getting a letter specific to their situation. According to the notice, its review confirmed that unauthorized actors obtained member names and, varying from member to member:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Contact or identifying information, such as address, contact information, date of birth or Social Security number',
+          'Clinical information, including diagnosis, condition and treatment information, lab results and medications',
+          'Health plan enrollment information, including Member ID',
+          'Health insurance claims information',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'Neither Oscar\u2019s notice nor the Texas summary breaks the 8.1 million total down by incident or by state beyond Texas, ',
+          {
+            href: 'https://hol.org/blog/oscar-health-data-breach',
+            text: 'HOL noted',
+          },
+          '. OFFLINE THEORY could not find a source listing how many Michigan residents, if any, are affected.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'What Oscar is doing',
+      },
+      {
+        type: 'p',
+        text: 'Oscar says it is giving all affected members free identity monitoring, with enrollment instructions in letters that began mailing on Dec. 23. It says it is notifying federal law enforcement, the U.S. Department of Health and Human Services and other regulators, and that it will look for ways to improve employee training and monitoring.',
+      },
+      {
+        type: 'p',
+        text: 'Oscar\u2019s assistance line is 1-855-399-4603, Monday through Friday, 8 a.m. to 11 p.m. Eastern, excluding U.S. holidays. Spanish speakers can call 1-855-399-5682.',
+      },
+      {
+        type: 'h2',
+        text: 'What is confirmed',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Three separate incidents exposed Oscar member information, and most affected members were involved in only one of them.',
+          'An employee account was used without authorization to copy member information on Nov. 22 and 23, 2026.',
+          'Fraudulently registered provider portal accounts obtained member eligibility information, and some filed fraudulent claims that Oscar says have been or are being reversed.',
+          'Login credentials of certain providers, brokers and members, obtained outside Oscar, were used to log in to Oscar\u2019s portals and in some cases download member information.',
+          'Exposed data varies by member and can include Social Security numbers and clinical information.',
+          'Letters offering free identity monitoring began mailing on Dec. 23.',
+          'A report filed with the Texas Attorney General counts 1,584,789 Texans and 8,103,237 people in total.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'What is still unknown',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Who was behind any of the three incidents, and whether they are connected.',
+          'How the employee account was accessed.',
+          'How the fake provider accounts got through registration on Oscar\u2019s provider portal.',
+          'How many people were affected by each incident, and how many live outside Texas in any given state, including Michigan.',
+          'How many fraudulent claims were filed and how much money, if any, was paid out before they were reversed.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'A lawsuit has already been filed',
+      },
+      {
+        type: 'p',
+        text: [
+          'A proposed class action, Brown v. Oscar Health, Inc., No. 1:26-cv-11391, was filed on Sunday, Dec. 27, in the U.S. District Court for the Southern District of New York, according to ',
+          {
+            href: 'https://claimmoney.com/data-breach/oscar-health-2026-december/',
+            text: 'Claim',
+          },
+          ' and HOL. The complaint contains allegations; the court has not ruled on them.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'What Oscar members should do',
+      },
+      {
+        type: 'p',
+        text: 'Oscar advises members to enroll in the free identity monitoring, review account statements and free credit reports, and check explanations of benefits (EOBs) for services they do not recognize, calling Oscar if anything looks unusual. Its notice also explains fraud alerts and credit freezes. The rest of the steps below are practical precautions from OFFLINE THEORY.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Read your letter carefully and enroll in the identity monitoring it offers. If you are unsure a letter is real, call the assistance line printed in Oscar\u2019s online notice rather than a number in an unexpected message.',
+          'Go through your EOBs and claims history for doctors, visits, tests or prescriptions you did not get. Fraudulent claims were part of this incident, so report anything unfamiliar to Oscar.',
+          [
+            'Place a free credit freeze with ',
+            {
+              href: 'https://www.equifax.com/personal/credit-report-services/credit-freeze/',
+              text: 'Equifax',
+            },
+            ', ',
+            {
+              href: 'https://www.experian.com/freeze/center.html',
+              text: 'Experian',
+            },
+            ' and ',
+            {
+              href: 'https://www.transunion.com/credit-freeze',
+              text: 'TransUnion',
+            },
+            ', especially if your letter says your Social Security number was involved. You can also get your free reports at ',
+            {
+              href: 'https://www.annualcreditreport.com',
+              text: 'AnnualCreditReport.com',
+            },
+            '.',
+          ],
+          'If you reused your Oscar portal password anywhere else, change it in both places, use a unique password for each account, and turn on multi-factor authentication wherever it is offered. One of the three incidents involved credentials stolen outside Oscar.',
+          'Expect phishing. Someone holding your name, Member ID, diagnosis or claims details can make a call, text or email sound convincing. Do not give out personal information or click links in unexpected messages about your plan; contact Oscar directly instead.',
+          [
+            'If you find signs of identity theft, report it at ',
+            {
+              href: 'https://www.identitytheft.gov',
+              text: 'IdentityTheft.gov',
+            },
+            '.',
+          ],
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'Sources',
+      },
+      {
+        type: 'ul',
+        items: [
+          [
+            {
+              href: 'https://www.hioscar.com/datasecuritynotice',
+              text: 'Oscar Management Corporation \u2014 Data Security Notice (updated Dec. 23, 2026)',
+            },
+          ],
+          [
+            {
+              href: 'https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/',
+              text: 'SecurityWeek \u2014 Oscar Health Data Breaches Impact 8.1 Million People (Dec. 30, 2026)',
+            },
+          ],
+          [
+            {
+              href: 'https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage',
+              text: 'Texas Attorney General \u2014 Data Security Breach Reports',
+            },
+          ],
+          [
+            {
+              href: 'https://claimmoney.com/data-breach/oscar-health-2026-december/',
+              text: 'Claim \u2014 Oscar Health data breach (updated Dec. 28, 2026)',
+            },
+          ],
+          [
+            {
+              href: 'https://hol.org/blog/oscar-health-data-breach',
+              text: 'HOL \u2014 Oscar Health data breaches exposed 8.1 million people\u2019s information across three incidents (Dec. 29, 2026)',
+            },
+          ],
+          [
+            {
+              href: 'https://www.sec.gov/cgi-bin/browse-edgar?CIK=0001568651&owner=exclude',
+              text: 'SEC EDGAR \u2014 Oscar Health, Inc. company filings (business address)',
+            },
+          ],
+          [
+            {
+              href: 'https://commons.wikimedia.org/wiki/File:One_Hudson_Square_Aug_2025_01.jpg',
+              text: 'Wikimedia Commons \u2014 One Hudson Square Aug 2025 01.jpg by Epicgenius, CC BY-SA 4.0',
+            },
+          ],
+        ],
+      },
+    ],
+  },
 ]
 
 export const PRODUCTS = [
