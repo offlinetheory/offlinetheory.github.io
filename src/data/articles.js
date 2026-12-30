@@ -6739,7 +6739,6 @@ export const ARTICLES = [
     section: 'news',
     category: 'News',
     placeholder: false,
-    hideFromSection: true,
     thumb: 'oscarHealthBreach',
     caption: 'One Hudson Square at 75 Varick Street in Manhattan, the address Oscar Health lists in its SEC filings, in August 2025. Photo: Epicgenius / Wikimedia Commons, CC BY-SA 4.0. Cropped, cut out and converted to black and white. The photo is not from this incident.',
     incident: {
