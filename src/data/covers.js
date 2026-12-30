@@ -367,6 +367,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of One Hudson Square, the 75 Varick Street office building in Manhattan that Oscar Health lists as its address, its brick tower and rooftop water tank cut out against pure white with the base of the building fading into the type, with OSCAR in huge serif type across the bottom and the line \u2018THREE INCIDENTS \u00b7 8.1M PEOPLE \u00b7 NOTIFIED DEC 23, 2026.\u2019',
   },
+  lansingBwl2016: {
+    filePrefix: 'cover-lansing-bwl-ransomware-2016-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of the Lansing Board of Water & Light’s Otto E. Eckert Power Station, with three tall smokestacks, cut out against pure white. WATER & LIGHT appears in huge serif type across the top, with the line LANSING BWL · $25,000 RANSOM · APR 2016.',
+  },
 }
 
 export function getSeoCover(thumbKey) {

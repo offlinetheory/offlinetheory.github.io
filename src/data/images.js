@@ -162,6 +162,9 @@ import mvb1536 from '../assets/images/cover-mistral-vibe-breach-1536.webp'
 import ohb480 from '../assets/images/cover-oscar-health-breach-480.webp'
 import ohb960 from '../assets/images/cover-oscar-health-breach-960.webp'
 import ohb1536 from '../assets/images/cover-oscar-health-breach-1536.webp'
+import lbwl480 from '../assets/images/cover-lansing-bwl-ransomware-2016-480.webp'
+import lbwl960 from '../assets/images/cover-lansing-bwl-ransomware-2016-960.webp'
+import lbwl1536 from '../assets/images/cover-lansing-bwl-ransomware-2016-1536.webp'
 import { SEO_COVERS } from './covers.js'
 
 export const THUMBS = {
@@ -225,4 +228,5 @@ export const THUMBS = {
   pointclickcareIncident: { src: pcc960, srcSet: `${pcc480} 480w, ${pcc960} 960w, ${pcc1536} 1536w`, wide: true, width: SEO_COVERS.pointclickcareIncident.width, height: SEO_COVERS.pointclickcareIncident.height, alt: SEO_COVERS.pointclickcareIncident.alt },
   mistralVibeBreach: { src: mvb960, srcSet: `${mvb480} 480w, ${mvb960} 960w, ${mvb1536} 1536w`, wide: true, width: SEO_COVERS.mistralVibeBreach.width, height: SEO_COVERS.mistralVibeBreach.height, alt: SEO_COVERS.mistralVibeBreach.alt },
   oscarHealthBreach: { src: ohb960, srcSet: `${ohb480} 480w, ${ohb960} 960w, ${ohb1536} 1536w`, wide: true, width: SEO_COVERS.oscarHealthBreach.width, height: SEO_COVERS.oscarHealthBreach.height, alt: SEO_COVERS.oscarHealthBreach.alt },
+  lansingBwl2016: { src: lbwl960, srcSet: `${lbwl480} 480w, ${lbwl960} 960w, ${lbwl1536} 1536w`, wide: true, width: SEO_COVERS.lansingBwl2016.width, height: SEO_COVERS.lansingBwl2016.height, alt: SEO_COVERS.lansingBwl2016.alt },
 }

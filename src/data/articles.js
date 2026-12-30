@@ -7063,6 +7063,493 @@ export const ARTICLES = [
       },
     ],
   },
+  {
+      "slug": "lansing-bwl-ransomware-2016-analysis",
+      "title": "The Lights Stayed On in Lansing. Its Utility Paid Ransomware Criminals Anyway.",
+      "seoTitle": "Lansing Board of Water & Light 2016 Ransomware Attack",
+      "section": "analysis",
+      "category": "Analysis",
+      "placeholder": false,
+    // DRAFT: hidden from section lists and the homepage until approved. Remove hideFromSection to publish.
+      "hideFromSection": true,
+      "thumb": "lansingBwl2016",
+      "caption": "The Otto E. Eckert Power Station, built for the Lansing Board of Water & Light, photographed in September 2024. Photo: w_lemay / Wikimedia Commons, CC BY-SA 2.0. Cropped, cut out and converted to black and white. The photo is not from the 2016 incident.",
+      "incident": {
+          "eyebrow": "The incident",
+          "status": "Recovered; ransom paid",
+          "title": "Lansing Board of Water & Light",
+          "subtitle": "Ransomware from a phishing email disrupted the municipal utility\u2019s corporate network",
+          "facts": [
+              {
+                  "label": "Attack began",
+                  "value": "April 25, 2016, between 4 and 6 a.m. ET"
+              },
+              {
+                  "label": "Ransom",
+                  "value": "$25,000 in bitcoin, paid within two days"
+              },
+              {
+                  "label": "Total cost",
+                  "value": "About $2.4 million, including $400,000 in security upgrades"
+              },
+              {
+                  "label": "Utility service",
+                  "value": "No disruption to electricity, water or steam"
+              },
+              {
+                  "label": "Personal data",
+                  "value": "No evidence of compromise, according to BWL"
+              },
+              {
+                  "label": "Payment disclosed",
+                  "value": "November 8, 2016"
+              }
+          ],
+          "services": [
+              "Employee email",
+              "Accounting and timekeeping",
+              "Customer service and outage reporting phones",
+              "Online outage map",
+              "Printers"
+          ],
+          "servicesLabel": "Systems disrupted",
+          "note": "Details come from BWL\u2019s statements, Lansing State Journal and Associated Press reporting, and BWL\u2019s 2016 audit records."
+      },
+      "timelineLabel": "Timeline, 2016 (Eastern time)",
+      "timeline": [
+          {
+              "date": "Mon., Apr. 25, 4\u20136 a.m. ET",
+              "title": "Malicious attachment opened",
+              "text": "An employee working away from headquarters opens an email attachment. The employee calls BWL\u2019s IT trouble line, and the utility locks down its corporate network."
+          },
+          {
+              "date": "Mon., Apr. 25, evening",
+              "title": "Utility service confirmed operating",
+              "text": "At a news conference, Dick Peffley says separation between the corporate and utility networks allows operations to continue."
+          },
+          {
+              "date": "By Wed., Apr. 27",
+              "title": "Ransom paid",
+              "text": "Within two days of the attack, Peffley pays $25,000 in bitcoin. The attackers unlock the affected software, according to BWL."
+          },
+          {
+              "date": "Mon., May 2, 7 a.m. ET",
+              "title": "Customer service line restored",
+              "text": "Customer-related functions return. Critical employees use temporary email while the regular system is rebuilt."
+          },
+          {
+              "date": "Thu., May 5",
+              "title": "Computer scans nearing completion",
+              "text": "Peffley says about 80 percent of more than 700 employee computers had been scanned by the previous night."
+          },
+          {
+              "date": "Fri., May 6",
+              "title": "Email and accounting operating normally",
+              "text": "BWL reports normal operation of those systems eleven days after the attack, according to later Lansing State Journal reporting."
+          },
+          {
+              "date": "Tue., Aug. 30",
+              "title": "Redacted financial records released",
+              "text": "BWL responds to the newspaper\u2019s May public records request with invoices and purchase agreements."
+          },
+          {
+              "date": "Tue., Sept. 6",
+              "title": "Auditor reports control deficiencies",
+              "text": "Baker Tilly cites the phishing attack and recommends unique user accounts, regular access reviews and ongoing security awareness training."
+          },
+          {
+              "date": "Thu., Sept. 22",
+              "title": "Ransom demand made public",
+              "text": "The Lansing State Journal reports Peffley\u2019s confirmation that attackers demanded payment. BWL still does not say whether it paid."
+          },
+          {
+              "date": "Tue., Nov. 8",
+              "title": "Payment disclosed",
+              "text": "Peffley confirms the $25,000 ransom and puts total costs at about $2.4 million."
+          }
+      ],
+      "author": "Jamiah McQuiller",
+      "date": "2026-12-30",
+      "readTime": 9,
+      "dek": "In April 2016, one email attachment knocked out email, accounting and phone lines at Lansing\u2019s municipal utility. Power and water kept flowing, but the public would not learn for more than six months that the utility had paid $25,000.",
+      "seoDescription": "How the 2016 Lansing Board of Water & Light ransomware attack unfolded, why the Michigan utility paid $25,000, what its auditor found and what public utilities can learn.",
+      "tags": [
+          "ransomware",
+          "lansing",
+          "michigan",
+          "utilities",
+          "critical infrastructure",
+          "phishing",
+          "public records",
+          "analysis"
+      ],
+      "body": [
+          {
+              "type": "p",
+              "text": "Before sunrise on Monday, April 25, 2016, an employee of the Lansing Board of Water & Light opened an email attachment on a work computer outside the utility\u2019s headquarters. Michigan\u2019s capital city kept its electricity and running water. The municipal utility that supplies them had lost much of its ability to answer customers, send email or do routine office work."
+          },
+          {
+              "type": "p",
+              "text": [
+                  "The Lansing Board of Water & Light, or BWL, paid $25,000 in bitcoin to get its systems unlocked. It did not publicly confirm that payment until November 8, election night, more than six months later. By then the utility put the full cost of the incident, including later security upgrades, at about $2.4 million. This reconstruction draws on BWL\u2019s public statements, reporting by the Lansing State Journal and the letter its outside auditor wrote that September. More than ten years on, it remains a useful Michigan case study because the part everyone worries about, the power and water systems, held, while the ordinary business systems around them failed."
+              ]
+          },
+          {
+              "type": "h2",
+              "text": "Before dawn, April 25"
+          },
+          {
+              "type": "p",
+              "text": [
+                  {
+                      "href": "https://www.lbwl.com/about",
+                      "text": "BWL"
+                  },
+                  " is owned by the city and governed by a board appointed by Lansing\u2019s mayor and approved by the City Council. Today it serves around 100,000 electric customers and 58,000 water customers in the greater Lansing area, a measure of how many households and businesses depend on it."
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "The employee opened the attachment between 4 and 6 a.m. Eastern time, ",
+                  {
+                      "href": "https://www.lansingstatejournal.com/story/news/local/2016/11/25/bwl-prepared-ransomware-attack/94332454/",
+                      "text": "BWL executives told the Lansing State Journal"
+                  },
+                  "; an earlier report put it at about 5 a.m. The employee\u2019s computer locked up, and the employee called BWL\u2019s round-the-clock IT trouble line. IT staff recognized the severity of the problem and began emergency procedures to limit the spread. The ransomware still reached other computers on the internal network."
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "BWL announced the attack that day on Twitter. It called the incident ransomware that \u201ccame in through a phishing virus,\u201d and said it had \u201cimmediately instated a self-imposed lockdown to all of our corporate networks,\u201d according to ",
+                  {
+                      "href": "https://www.securityweek.com/michigan-power-and-water-utility-hit-ransomware-attack/",
+                      "text": "SecurityWeek"
+                  },
+                  ", which quoted the posts. That distinction matters: some of the outage was the malware, and some was the utility deliberately taking its own systems offline to contain it."
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "Email and accounting went down, along with timekeeping, printers and phone lines. The affected phone lines included customer service and the line for reporting outages, and the utility\u2019s online outage map was also affected. \u201cOur time keeping, phones, computers, printers, everything that it takes to do the administrative work that the BWL does right now is shut down,\u201d General Manager Dick Peffley said, as ",
+                  {
+                      "href": "https://www.csoonline.com/article/555967/michigan-utility-shuts-down-systems-phone-lines-email-after-ransomware-attack.html",
+                      "text": "CSO Online reported"
+                  },
+                  "."
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "Some services kept running. On the first day, BWL told customers they could still pay online, at its customer service center and at kiosks. Payroll was processed normally that week. At an evening news conference on April 25, Peffley said redundancies and the separation between BWL\u2019s corporate network and its utility network would allow operations to continue, the ",
+                  {
+                      "href": "https://www.lansingstatejournal.com/story/news/2016/04/25/police-investigate-cyber-attack-bwl/83500826/",
+                      "text": "Lansing State Journal reported"
+                  },
+                  ". Mayor Virg Bernero said later that week that electric, water and steam services were never disrupted."
+              ]
+          },
+          {
+              "type": "h2",
+              "text": "Why Lansing paid"
+          },
+          {
+              "type": "p",
+              "text": [
+                  "The attackers communicated by email and demanded $25,000 in bitcoin within about two days. After consulting outside cybersecurity experts, the Michigan State Police, the FBI and other businesses that had been hit by ransomware, Peffley paid within that window at a bitcoin machine outside the Lansing area. According to Peffley, the payment led the attackers to unlock the affected software. He later described paying as ",
+                  {
+                      "href": "https://www.insurancejournal.com/magazines/mag-features/2016/11/21/432745.htm",
+                      "text": "\u201cdistasteful and disgusting, but sadly necessary,\u201d"
+                  },
+                  " in a report by the Associated Press."
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "Asked in November whether BWL had another option, the executives described replacing up to 800 infected or possibly infected devices, with the expense and time that would take, as reported in the Journal\u2019s ",
+                  {
+                      "href": "https://www.lansingstatejournal.com/story/news/local/2016/11/25/bwl-cyberattack-20-questions/94331578/",
+                      "text": "question-and-answer account"
+                  },
+                  " of the interview. The published accounts I reviewed do not explain whether BWL had usable backups of the encrypted systems or why restoring from backups was not the route it chose. That is the central unanswered question about the decision."
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "Three years later, almost to the month, Genesee County faced ransomware and ",
+                  {
+                      "href": "https://www.mlive.com/news/flint/2019/04/virus-attacks-genesee-countys-computer-networks.html",
+                      "text": "told MLive on the night of the attack"
+                  },
+                  " that it had paid nothing and was restoring from a snapshot taken around midnight the night before. We covered that response in ",
+                  {
+                      "href": "/article/genesee-county-2019-ransomware-attack-analysis/",
+                      "text": "our Genesee County analysis"
+                  },
+                  ". The two incidents were different, and the comparison does not by itself show that Lansing could have done the same in 2016. It does show how much a tested, recent copy of the data changes the decision a public official faces under a deadline."
+              ]
+          },
+          {
+              "type": "h2",
+              "text": "The payment did not end the cleanup"
+          },
+          {
+              "type": "p",
+              "text": [
+                  "Unlocking files left BWL with a second problem: it could not know whether the attackers had left anything behind. Chief Financial Officer Heather Shawa-DeCook said the utility brought in forensic investigators from N1 Discovery of Troy, Michigan. The investigators found remnants that executives described as \u201clandmines\u201d and \u201cback doors.\u201d Every laptop, desktop and server was disconnected, scanned and cleaned. One server was so thoroughly infected that BWL replaced it even after cleaning."
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "By the morning of Monday, May 2, customer service phones were working again as of 7 a.m. Eastern, and critical employees were using a temporary email system, ",
+                  {
+                      "href": "https://www.lansingstatejournal.com/story/news/local/2016/05/02/bwl-cyberatttack-status/83818068/",
+                      "text": "the Journal reported"
+                  },
+                  ". On May 5, Peffley said staff had scanned about 80 percent of more than 700 employee computers, spending about three hours on each machine running three different scans. \u201cThe infection rate was very low, but you have to check everyone thoroughly,\u201d he said. Eleven days after the attack, BWL said its email and accounting systems were operating normally."
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "Peffley then faced another choice: restore digital tools as quickly as possible or keep them offline for another week while installing $400,000 in security upgrades. He chose the upgrades. He described that period as operating \u201cfor a week with pencil and paper\u201d without affecting customers."
+              ]
+          },
+          {
+              "type": "p",
+              "text": "The forensic investigation found no evidence that customer information had been accessed, according to the utility, and BWL said there was no evidence that employee personal information was compromised either. Peffley said the FBI had determined that the attack originated outside the United States. In the reporting reviewed here, no group or individual was publicly identified as responsible."
+          },
+          {
+              "type": "h2",
+              "text": "What the auditor found"
+          },
+          {
+              "type": "p",
+              "text": [
+                  "BWL\u2019s leaders maintained that the utility had been prepared. Peffley said executives and managers had conducted a risk assessment a year earlier in which cybersecurity featured heavily, and that employees had been trained not to open unfamiliar emails. \u201cI don\u2019t see a smoking gun here,\u201d he said in November. Emergency management director Trent Atkins summed up management\u2019s view: \u201cEven though we were hacked, the system worked.\u201d"
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "The utility\u2019s explanation for the antivirus failure was that the attackers had modified known malware. Atkins used the term \u201czero-day\u201d to describe that modification, although his own description was of a variant of a known virus. BWL said it checked 57 antivirus vendors afterward and found that only three offered protection against the variant."
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "A more specific account of BWL\u2019s internal controls appears in ",
+                  {
+                      "href": "https://lbwl.com/sites/default/files/documents/9-13-16%20FIN%20Mtg%20Packet.pdf",
+                      "text": "a September 6, 2016 letter from Baker Tilly"
+                  },
+                  ", the utility\u2019s outside auditor, published in the packet for BWL\u2019s September 13 finance committee meeting. Baker Tilly described the incident as ransomware resulting from \u201ca successful phishing attack.\u201d It also reported two access-control problems:"
+              ]
+          },
+          {
+              "type": "list",
+              "items": [
+                  "Generic accounts that were not tied to any specific user existed in several systems. Some were privileged accounts, and some were temporary accounts no longer in use.",
+                  "BWL did not review network users against a list of active employees, and it did not systematically review access to application accounts."
+              ]
+          },
+          {
+              "type": "p",
+              "text": "The auditor recommended unique logins for every user of financial applications, removal or disabling of generic and unused accounts, documented annual access reviews based on least privilege, and a long-term awareness program with periodic surprise penetration testing. It said these items together amounted to a significant deficiency in internal control, though not a material weakness, and noted that management had already started adding controls."
+          },
+          {
+              "type": "p",
+              "text": "Baker Tilly did not say that the shared accounts or the missing access reviews caused the ransomware to spread, and this article does not claim that they did. The findings are still relevant. When an organization explains an attack mainly as one employee\u2019s lapse, its own audit record shows the other controls that determine how far a single mistake can go and how easily investigators can trace activity to a person."
+          },
+          {
+              "type": "h2",
+              "text": "Six months to disclose a $25,000 payment"
+          },
+          {
+              "type": "p",
+              "text": [
+                  "BWL was quick to say that it had been attacked and that utility service was safe. It was much slower about the money. ",
+                  {
+                      "href": "https://www.elpasotimes.com/story/news/local/2016/09/22/bwl-ransomware-attack-costly-details-emerging/90826176/",
+                      "text": "By May 16, the Lansing State Journal had filed a public records request"
+                  },
+                  ". BWL initially denied it on May 24, citing the law enforcement investigation, and supplied heavily redacted invoices and purchase agreements on August 30. Those records showed nearly $2 million in spending with technology companies, Dell and a law firm."
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "Only in September did Peffley publicly acknowledge that a ransom had been demanded. He said then that a third-party analysis was coming and that BWL would release what happened. \u201cThe FBI told us to keep our yappers shut but they\u2019ve moved on to bigger things,\u201d he said, explaining the earlier silence."
+              ]
+          },
+          {
+              "type": "p",
+              "text": [
+                  "On November 8, 2016, Peffley confirmed the $25,000 payment. He briefed his Board of Commissioners on a report in a closed session that evening. BWL then denied the Journal\u2019s request for that report and for its insurance claim. ",
+                  {
+                      "href": "https://www.insurancejournal.com/magazines/mag-features/2016/11/21/432745.htm",
+                      "text": "The Associated Press"
+                  },
+                  " reported that other records obtained through public records requests showed BWL carried cyber insurance through AIG and Illinois National Insurance Co."
+              ]
+          },
+          {
+              "type": "p",
+              "text": "Peffley said all but $500,000 of the roughly $2.4 million cost was covered by insurance. The ransom itself was about 1 percent of that total. The rest of the spending included forensics, cleaning and testing computers, replacing the server and upgrading security."
+          },
+          {
+              "type": "p",
+              "text": "There are legitimate reasons to withhold technical details during an active investigation or to protect information that would help another attacker. Whether a city-owned utility paid criminals, and how much, is a different kind of fact. Customers are the ones an insurer\u2019s coverage ultimately protects, and the roughly $500,000 that insurance did not cover remained with the utility."
+          },
+          {
+              "type": "h2",
+              "text": "What other public utilities should take from Lansing"
+          },
+          {
+              "type": "p",
+              "text": [
+                  {
+                      "href": "https://www.cisa.gov/stopransomware/ransomware-guide",
+                      "text": "The joint #StopRansomware Guide"
+                  },
+                  " from CISA, MS-ISAC, the NSA and the FBI recommends separating business IT from operational technology, maintaining offline encrypted backups and regularly testing them, filtering risky email attachments, limiting users to the access they need, and keeping both a hard copy and an offline copy of the incident response plan. Lansing\u2019s experience gives each of those recommendations a local example."
+              ]
+          },
+          {
+              "type": "list",
+              "items": [
+                  "Keep operational systems separated, and verify that separation regularly. BWL credited the divide between its corporate and utility networks with keeping power and water running. That was the most important control in this incident.",
+                  "Plan for the loss of the office as well as the plant. Customers could not use the normal outage reporting line or the online outage map even though service continued. Utilities should prepare alternate ways for residents to report outages and for employees to communicate.",
+                  "Make early reporting easy and free of blame. The employee who opened the attachment called IT, which started the containment process. BWL said no employee was disciplined as a result of the incident.",
+                  "Test restoration before an emergency. Decide in advance how long critical administrative systems would take to rebuild from offline backups, so that a two-day ransom deadline is not the moment leaders first work out the alternatives.",
+                  "Review accounts routinely. Give each user an individual account, remove access when people leave or change jobs, and keep a record of those reviews.",
+                  "Clean up before trusting recovered systems. BWL\u2019s forensic work found remnants after the systems were unlocked. Recovery should include checking for attacker persistence before reconnecting devices.",
+                  "Write a disclosure plan for public institutions. Decide which facts, including any ransom demand and payment, the governing board and the public will receive, and revisit those decisions as an investigation concludes."
+              ]
+          },
+          {
+              "type": "p",
+              "text": "Lansing\u2019s power plants and water system came through April 2016 untouched, and BWL deserves credit for building that separation. The same incident showed that a utility can lose control of its phones, email and accounts without losing a single kilowatt, and that paying to unlock files is only one small part of what recovery costs. For the people who own a municipal utility, both halves of that story belong in the public record."
+          },
+          {
+              "type": "h2",
+              "text": "Sources"
+          },
+          {
+              "type": "list",
+              "items": [
+                  [
+                      {
+                          "href": "https://www.lbwl.com/about",
+                          "text": "Lansing Board of Water & Light: About BWL"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.lansingstatejournal.com/story/news/2016/04/25/police-investigate-cyber-attack-bwl/83500826/",
+                          "text": "Lansing State Journal: BWL: Cyber attack didn\u2019t compromise customer info (Apr. 25, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.lansingstatejournal.com/story/news/local/2016/04/28/virg-bernero-cyberattack-response/83670222/",
+                          "text": "Lansing State Journal: Virg Bernero: Cyberattack galvanizes BWL, Lansing (Apr. 28, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.csoonline.com/article/555967/michigan-utility-shuts-down-systems-phone-lines-email-after-ransomware-attack.html",
+                          "text": "CSO Online: Ransomware attack forces Michigan utility to shut down systems, phone lines, email (May 1, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.lansingstatejournal.com/story/news/local/2016/05/02/bwl-cyberatttack-status/83818068/",
+                          "text": "Lansing State Journal: Lansing BWL still recovering after cyberattack (May 2, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.securityweek.com/michigan-power-and-water-utility-hit-ransomware-attack/",
+                          "text": "SecurityWeek: Michigan Power and Water Utility Hit by Ransomware Attack, including BWL\u2019s public statements (May 3, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.lansingstatejournal.com/story/news/local/2016/05/05/bwl-network-recovery/83940816/",
+                          "text": "Lansing State Journal: BWL nearly recovered from cyberattack (May 5, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://lbwl.com/sites/default/files/documents/9-13-16%20FIN%20Mtg%20Packet.pdf",
+                          "text": "Lansing Board of Water & Light: Finance Committee meeting packet, Sept. 13, 2016, including Baker Tilly\u2019s Sept. 6, 2016 internal control letter"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.elpasotimes.com/story/news/local/2016/09/22/bwl-ransomware-attack-costly-details-emerging/90826176/",
+                          "text": "Lansing State Journal, republished by El Paso Times: BWL cyberattack bills reach nearly $2M (Sept. 22, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.lansingstatejournal.com/story/news/local/2016/09/28/bwls-cyberattack-costs-could-get-reimbursed/91193490/",
+                          "text": "Lansing State Journal: BWL\u2019s cyberattack costs could get reimbursed (Sept. 28, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.lansingstatejournal.com/story/news/local/2016/11/08/bwl-paid-25000-ransom-after-cyberattack/93488502/",
+                          "text": "Lansing State Journal: BWL paid $25,000 ransom after cyberattack (Nov. 8, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.insurancejournal.com/magazines/mag-features/2016/11/21/432745.htm",
+                          "text": "Associated Press via Insurance Journal: Michigan Utility Cyber-Ransom Attack Response Totals $2.4 Million (Nov. 21, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.lansingstatejournal.com/story/news/local/2016/11/25/bwl-prepared-ransomware-attack/94332454/",
+                          "text": "Lansing State Journal: Was BWL prepared for a ransomware attack? (Nov. 25, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.lansingstatejournal.com/story/news/local/2016/11/25/bwl-cyberattack-20-questions/94331578/",
+                          "text": "Lansing State Journal: BWL cyberattack: 20 questions (Nov. 25, 2016)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.cisa.gov/stopransomware/ransomware-guide",
+                          "text": "CISA, MS-ISAC, NSA and FBI: #StopRansomware Guide"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://www.mlive.com/news/flint/2019/04/virus-attacks-genesee-countys-computer-networks.html",
+                          "text": "MLive: Virus attacks Genesee County\u2019s computer networks (Apr. 2, 2019)"
+                      }
+                  ],
+                  [
+                      {
+                          "href": "https://commons.wikimedia.org/wiki/File:Otto_E._Eckert_Power_Station,_Island_Drive,_Lansing,_MI.jpg",
+                          "text": "Cover photo: w_lemay, Otto E. Eckert Power Station, Island Drive, Lansing, MI.jpg, Wikimedia Commons, CC BY-SA 2.0"
+                      }
+                  ]
+              ]
+          }
+      ]
+  },
 ]
 
 export const PRODUCTS = [
