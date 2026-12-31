@@ -85,7 +85,15 @@
   .article-story-open--caption-clear figure { margin-bottom: 52px; }
 }
 
-/* Security Briefs EP. 006: keep the full photo credit clear of the headline. */
+/* Security Briefs EP. 008: keep the full photo credit clear of the headline. */
 @media (min-width: 901px) {
-  .article-story-open--caption-clear figure:has(img[src*="cover-security-briefs-ep006"]) { margin-bottom: 86px; }
+  .article-story-open--caption-clear figure:has(img[src*="cover-security-briefs-ep008"]) { margin-bottom: 86px; }
+}
+
+/* Security Briefs EP. 008 only: let the site header scroll away with the page on desktop,
+   so it cannot slide over the pull quote "A QR code is a link wearing a disguise." */
+@media (min-width: 901px) {
+  body:has(.article--ep008) .site-header {
+    position: relative;
+  }
 }

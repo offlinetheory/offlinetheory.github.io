@@ -52,12 +52,12 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white cover: a security camera and a round convex mirror mounted on a wall, with EP. 005 — DIGITAL PRIVACY in large black serif on the right and the line SOMEONE IS WATCHING.',
   },
-  securityBriefsEp006: {
-    filePrefix: 'cover-security-briefs-ep006-1536',
+  securityBriefsEp008: {
+    filePrefix: 'cover-security-briefs-ep008-1536',
     width: 1536,
     height: 1024,
     type: 'image/webp',
-    alt: "Black-and-white photograph of a round pedestrian street sign with a QR-code sticker attached over its lower edge, tilted on a white background, with HIDDEN LINK in large black serif across the bottom and the line FAKE QR CODES · PARKING METERS · EMAIL.",
+    alt: "Cinematic black-and-white close-up of a parking pay station sign with a large QR code and the words SCAN ME, with HIDDEN LINK in large white serif across the lower half and the line FAKE QR CODES · PARKING METERS · EMAIL.",
   },
   michiganStateSystems: {
     filePrefix: 'cover-michigan-state-systems-1536',

@@ -164,7 +164,7 @@ export default function ArticlePage() {
     </div>
   )
   return (
-    <article className={`article article--${layout}`}>
+    <article className={`article article--${layout}${a.slug === 'security-briefs-ep-008-the-link-you-cant-see' ? ' article--ep008' : ''}`}>
       <div className="article-bar">
         <Link to={backTo}>Back</Link>
         <span>{section.name} / {String(indexInSection + 1).padStart(2, '0')}</span>
@@ -198,7 +198,7 @@ export default function ArticlePage() {
         </header>
       )}
       {layout === 'story' && (
-        <header className={`article-story-open${['multi-factor-authentication-guide-2026', 'security-briefs-ep-006-the-link-you-cant-see'].includes(a.slug) ? ' article-story-open--caption-clear' : ''}`}>
+        <header className={`article-story-open${['multi-factor-authentication-guide-2026', 'security-briefs-ep-008-the-link-you-cant-see'].includes(a.slug) ? ' article-story-open--caption-clear' : ''}`}>
           <div className="article-story-text">{byline}<p className="article-dek">{a.dek}</p>
             {pullQuote && <blockquote>{pullQuote}</blockquote>}</div>
           <figure>{media}{a.caption && <figcaption>{a.caption}</figcaption>}</figure>

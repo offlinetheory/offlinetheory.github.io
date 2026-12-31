@@ -7063,19 +7063,19 @@ export const ARTICLES = [
       },
     ],
   },
-  // DRAFT: Security Briefs EP. 006. Hidden until Jamiah approves.
+  // DRAFT: Security Briefs EP. 008. Hidden until Jamiah approves.
   {
-    "slug": "security-briefs-ep-006-the-link-you-cant-see",
+    "slug": "security-briefs-ep-008-the-link-you-cant-see",
     "title": "The Link You Can’t See",
     "seoTitle": "QR Code Phishing: The Link You Can’t See",
     "section": "awareness-training",
-    "volume": "Security Briefs EP. 006",
+    "volume": "Security Briefs EP. 008",
     "category": "QR Code Phishing",
     "placeholder": false,
     "hideFromSection": true,
     "noindex": true,
-    "thumb": "securityBriefsEp006",
-    "caption": "Security Briefs, Season 01 — The Human Element / EP. 006 QR Code Phishing / OFFLINE THEORY. Cover: QR-code sticker on a public sign (illustrative photo, not a known scam). Photo: RG72 / Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Cropped, cut out, rotated and converted to black and white.",
+    "thumb": "securityBriefsEp008",
+    "caption": "Security Briefs, Season 01 — The Human Element / EP. 008 QR Code Phishing / OFFLINE THEORY. Cover: QR code on a parking pay station sign (illustrative photo, not a known scam). Photo: Gogerr / Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Cropped and converted to black and white.",
     "quiz": {
       "title": "Knowledge check",
       "perfect": "Perfect. Every scan deserves a second look.",
@@ -7116,8 +7116,8 @@ export const ARTICLES = [
     "author": "Jamiah McQuiller",
     "date": "2026-12-31",
     "readTime": 3,
-    "dek": "Offline Theory Security Briefs, Season 01 — The Human Element, Episode 006: how fake QR codes on parking meters, flyers and emails turn a quick scan into a fake login or payment page, the red flags that give them away, and four habits for checking where a code leads before you trust it.",
-    "seoDescription": "Security Briefs, Episode 006: how to spot QR code phishing, or quishing, on parking meters, flyers and emails, and what to do if you scanned a fake code.",
+    "dek": "Offline Theory Security Briefs, Season 01 — The Human Element, Episode 008: how fake QR codes on parking meters, flyers and emails turn a quick scan into a fake login or payment page, the red flags that give them away, and four habits for checking where a code leads before you trust it.",
+    "seoDescription": "Security Briefs, Episode 008: how to spot QR code phishing, or quishing, on parking meters, flyers and emails, and what to do if you scanned a fake code.",
     "tags": [
       "security briefs",
       "qr code phishing",
