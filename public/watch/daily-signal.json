@@ -2,13 +2,13 @@
   "feed": "offline-theory-daily-signal",
   "version": "1.0.0",
   "date": "2026-12-30",
-  "generatedAt": "2026-12-30T21:25:18.473Z",
+  "generatedAt": "2026-12-31T02:40:24.612Z",
   "source": "CISA Known Exploited Vulnerabilities catalog and curated vendor advisories, enriched with NVD CVSS data where available.",
   "summary": {
     "newToday": 8,
     "updatedToday": 0,
-    "dueSoon": 19,
-    "urgent": 892,
+    "dueSoon": 15,
+    "urgent": 889,
     "urgentShown": 25,
     "totalTracked": 1882
   },
@@ -469,169 +469,9 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079",
       "vendorSourceUrl": "https://security-advisory.acronis.com/advisories/SEC-12778"
-    },
-    {
-      "cveId": "CVE-2024-25608",
-      "vendor": "Liferay",
-      "product": "Portal and DXP",
-      "vulnerabilityName": "Liferay Portal and DXP Open Redirect Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 6.1,
-        "baseSeverity": "MEDIUM",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-        "source": "nvd@nist.gov"
-      },
-      "dueDate": "2026-12-30",
-      "dateAdded": "2026-12-16",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-25608",
-      "vendorSourceUrl": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608"
-    },
-    {
-      "cveId": "CVE-2024-3157",
-      "vendor": "Google",
-      "product": "Chromium",
-      "vulnerabilityName": "Google Chromium Out-of-Bounds Write Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 9.6,
-        "baseSeverity": "CRITICAL",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
-        "source": "nvd@nist.gov"
-      },
-      "dueDate": "2026-12-30",
-      "dateAdded": "2026-12-16",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
-      "vendorSourceUrl": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"
-    },
-    {
-      "cveId": "CVE-2025-4123",
-      "vendor": "Grafana",
-      "product": "Grafana",
-      "vulnerabilityName": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 6.1,
-        "baseSeverity": "MEDIUM",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-        "source": "nvd@nist.gov"
-      },
-      "dueDate": "2026-12-30",
-      "dateAdded": "2026-12-16",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123",
-      "vendorSourceUrl": "https://grafana.com/security/security-advisories/cve-2025-4123/"
-    },
-    {
-      "cveId": "CVE-2025-54249",
-      "vendor": "Adobe",
-      "product": "Experience Manager",
-      "vulnerabilityName": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 6.5,
-        "baseSeverity": "MEDIUM",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-        "source": "psirt@adobe.com"
-      },
-      "dueDate": "2026-12-30",
-      "dateAdded": "2026-12-16",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249",
-      "vendorSourceUrl": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"
     }
   ],
   "urgent": [
-    {
-      "cveId": "CVE-2024-3157",
-      "vendor": "Google",
-      "product": "Chromium",
-      "vulnerabilityName": "Google Chromium Out-of-Bounds Write Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 9.6,
-        "baseSeverity": "CRITICAL",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
-        "source": "nvd@nist.gov"
-      },
-      "dueDate": "2026-12-30",
-      "dateAdded": "2026-12-16",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
-      "vendorSourceUrl": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"
-    },
-    {
-      "cveId": "CVE-2025-54249",
-      "vendor": "Adobe",
-      "product": "Experience Manager",
-      "vulnerabilityName": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 6.5,
-        "baseSeverity": "MEDIUM",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-        "source": "psirt@adobe.com"
-      },
-      "dueDate": "2026-12-30",
-      "dateAdded": "2026-12-16",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249",
-      "vendorSourceUrl": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"
-    },
-    {
-      "cveId": "CVE-2024-25608",
-      "vendor": "Liferay",
-      "product": "Portal and DXP",
-      "vulnerabilityName": "Liferay Portal and DXP Open Redirect Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 6.1,
-        "baseSeverity": "MEDIUM",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-        "source": "nvd@nist.gov"
-      },
-      "dueDate": "2026-12-30",
-      "dateAdded": "2026-12-16",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-25608",
-      "vendorSourceUrl": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608"
-    },
-    {
-      "cveId": "CVE-2025-4123",
-      "vendor": "Grafana",
-      "product": "Grafana",
-      "vulnerabilityName": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
-      "cvss": {
-        "version": "3.1",
-        "baseScore": 6.1,
-        "baseSeverity": "MEDIUM",
-        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-        "source": "nvd@nist.gov"
-      },
-      "dueDate": "2026-12-30",
-      "dateAdded": "2026-12-16",
-      "knownRansomwareCampaignUse": false,
-      "exploitationStatus": "known-exploited",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123",
-      "vendorSourceUrl": "https://grafana.com/security/security-advisories/cve-2025-4123/"
-    },
     {
       "cveId": "CVE-2026-152654",
       "vendor": "SonicWall",
@@ -1045,45 +885,89 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-38474",
       "vendorSourceUrl": "https://httpd.apache.org/security/vulnerabilities_24.html"
+    },
+    {
+      "cveId": "CVE-2026-142383",
+      "vendor": "Fortinet",
+      "product": "FortiWeb",
+      "vulnerabilityName": "Fortinet FortiWeb Path Traversal Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "psirt@fortinet.com"
+      },
+      "dueDate": "2026-12-19",
+      "dateAdded": "2026-12-16",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383",
+      "vendorSourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-280"
+    },
+    {
+      "cveId": "CVE-2026-123903",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server",
+      "vulnerabilityName": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "security@vmware.com"
+      },
+      "dueDate": "2026-12-18",
+      "dateAdded": "2026-12-15",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
+      "vendorSourceUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+    },
+    {
+      "cveId": "CVE-2026-142119",
+      "vendor": "ONLYOFFICE",
+      "product": "Workspace",
+      "vulnerabilityName": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "cert@airbus.com"
+      },
+      "dueDate": "2026-12-18",
+      "dateAdded": "2026-12-15",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
+      "vendorSourceUrl": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+    },
+    {
+      "cveId": "CVE-2026-147577",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
+      "vulnerabilityName": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "cvss": {
+        "version": "3.1",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "psirt@fortinet.com"
+      },
+      "dueDate": "2026-12-13",
+      "dateAdded": "2026-12-10",
+      "knownRansomwareCampaignUse": false,
+      "exploitationStatus": "known-exploited",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+      "vendorSourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-290"
     }
   ],
   "actionsToday": [
-    {
-      "cveId": "CVE-2024-3157",
-      "vendor": "Google",
-      "product": "Chromium",
-      "dueDate": "2026-12-30",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
-      "vendorSourceUrl": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"
-    },
-    {
-      "cveId": "CVE-2025-54249",
-      "vendor": "Adobe",
-      "product": "Experience Manager",
-      "dueDate": "2026-12-30",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249",
-      "vendorSourceUrl": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"
-    },
-    {
-      "cveId": "CVE-2024-25608",
-      "vendor": "Liferay",
-      "product": "Portal and DXP",
-      "dueDate": "2026-12-30",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-25608",
-      "vendorSourceUrl": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608"
-    },
-    {
-      "cveId": "CVE-2025-4123",
-      "vendor": "Grafana",
-      "product": "Grafana",
-      "dueDate": "2026-12-30",
-      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123",
-      "vendorSourceUrl": "https://grafana.com/security/security-advisories/cve-2025-4123/"
-    },
     {
       "cveId": "CVE-2026-152654",
       "vendor": "SonicWall",
@@ -1272,6 +1156,42 @@
       "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2024-38474",
       "vendorSourceUrl": "https://httpd.apache.org/security/vulnerabilities_24.html"
+    },
+    {
+      "cveId": "CVE-2026-142383",
+      "vendor": "Fortinet",
+      "product": "FortiWeb",
+      "dueDate": "2026-12-19",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383",
+      "vendorSourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-280"
+    },
+    {
+      "cveId": "CVE-2026-123903",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server",
+      "dueDate": "2026-12-18",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
+      "vendorSourceUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+    },
+    {
+      "cveId": "CVE-2026-142119",
+      "vendor": "ONLYOFFICE",
+      "product": "Workspace",
+      "dueDate": "2026-12-18",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
+      "vendorSourceUrl": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+    },
+    {
+      "cveId": "CVE-2026-147577",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
+      "dueDate": "2026-12-13",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+      "vendorSourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-290"
     }
   ]
 }

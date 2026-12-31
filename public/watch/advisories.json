@@ -1,7 +1,7 @@
 {
   "feed": "offline-theory-watch",
   "version": "1.0.0",
-  "generatedAt": "2026-12-30T21:25:18.473Z",
+  "generatedAt": "2026-12-31T02:40:24.612Z",
   "catalogVersion": "2026.12.30",
   "catalogDateReleased": "2026-12-30T15:51:05.4745Z",
   "source": "CISA Known Exploited Vulnerabilities (KEV) catalog, plus curated vendor advisories for critical or exploited vulnerabilities not yet in KEV. CVSS scores and affected versions come from NVD where available; entries without a CVSS score were not yet enriched and are marked as not available, never estimated. Curated entries carry the vendor advisory as their source.",
@@ -10,7 +10,7 @@
     "withCvss": 1881,
     "knownRansomware": 366,
     "curated": 0,
-    "dueSoon": 19
+    "dueSoon": 15
   },
   "advisories": [
     {
