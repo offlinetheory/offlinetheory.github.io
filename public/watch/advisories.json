@@ -1,18 +1,60 @@
 {
   "feed": "offline-theory-watch",
   "version": "1.0.0",
-  "generatedAt": "2026-12-31T10:50:45.967Z",
-  "catalogVersion": "2026.12.30",
-  "catalogDateReleased": "2026-12-30T15:51:05.4745Z",
+  "generatedAt": "2026-12-31T18:44:14.055Z",
+  "catalogVersion": "2026.12.31",
+  "catalogDateReleased": "2026-12-31T16:00:17.7836Z",
   "source": "CISA Known Exploited Vulnerabilities (KEV) catalog, plus curated vendor advisories for critical or exploited vulnerabilities not yet in KEV. CVSS scores and affected versions come from NVD where available; entries without a CVSS score were not yet enriched and are marked as not available, never estimated. Curated entries carry the vendor advisory as their source.",
   "counts": {
-    "total": 1882,
-    "withCvss": 1881,
+    "total": 1883,
+    "withCvss": 1882,
     "knownRansomware": 366,
     "curated": 0,
-    "dueSoon": 15
+    "dueSoon": 16
   },
   "advisories": [
+    {
+      "cveId": "CVE-2026-160777",
+      "vendor": "Halo Service Solutions",
+      "product": "HaloPSA",
+      "vulnerabilityName": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "description": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrator API application, reset administrator passwords, and delete tickets.",
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "dueDate": "2027-01-03",
+      "dateAdded": "2026-12-31",
+      "knownRansomwareCampaignUse": false,
+      "forensicTriage": true,
+      "cwes": [
+        "CWE-288"
+      ],
+      "notes": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306 ; https://www.usehalo.com/checking-for-a-halo2shell-exploit ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+      "sourceUrls": [
+        "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+        "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+        "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
+      ],
+      "vendorSourceUrl": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+      "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+      "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "exploitationStatus": "known-exploited",
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 9.3,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "source": "disclosure@vulncheck.com"
+      },
+      "affectedVersions": [
+        "HaloPSA 0",
+        "HaloPSA 2.251.0"
+      ],
+      "deploymentRisks": null,
+      "firstSeen": "2026-12-31",
+      "lastUpdated": "2026-12-31",
+      "revision": 1
+    },
     {
       "cveId": "CVE-2026-107101",
       "vendor": "Trellix",
@@ -196,14 +238,14 @@
       "cwes": [
         "CWE-1220"
       ],
-      "notes": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/ ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
+      "notes": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/ ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
       "sourceUrls": [
-        "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/",
+        "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
         "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
         "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-160616"
       ],
-      "vendorSourceUrl": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/",
+      "vendorSourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
@@ -219,8 +261,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-30",
-      "lastUpdated": "2026-12-30",
-      "revision": 1
+      "lastUpdated": "2026-12-31",
+      "revision": 2
     },
     {
       "cveId": "CVE-2026-160618",
@@ -316,14 +358,14 @@
       "cwes": [
         "CWE-1390"
       ],
-      "notes": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/ ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+      "notes": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/ ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
       "sourceUrls": [
-        "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+        "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/",
         "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
         "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-94182"
       ],
-      "vendorSourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+      "vendorSourceUrl": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/",
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
@@ -340,8 +382,8 @@
       ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-30",
-      "lastUpdated": "2026-12-30",
-      "revision": 1
+      "lastUpdated": "2026-12-31",
+      "revision": 2
     },
     {
       "cveId": "CVE-2020-15175",
