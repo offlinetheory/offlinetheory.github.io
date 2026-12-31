@@ -33,6 +33,9 @@ import briefEp0061536 from '../assets/images/cover-security-briefs-ep006-1536.we
 import briefEp007480 from '../assets/images/cover-security-briefs-ep007-480.webp'
 import briefEp007960 from '../assets/images/cover-security-briefs-ep007-960.webp'
 import briefEp0071536 from '../assets/images/cover-security-briefs-ep007-1536.webp'
+import briefEp008480 from '../assets/images/cover-security-briefs-ep008-480.webp'
+import briefEp008960 from '../assets/images/cover-security-briefs-ep008-960.webp'
+import briefEp0081536 from '../assets/images/cover-security-briefs-ep008-1536.webp'
 import stateSystems480 from '../assets/images/cover-michigan-state-systems-480.webp'
 import stateSystems960 from '../assets/images/cover-michigan-state-systems-960.webp'
 import stateSystems1536 from '../assets/images/cover-michigan-state-systems-1536.webp'
@@ -221,6 +224,7 @@ export const THUMBS = {
   securityBriefsEp005: { src: briefEp005960, srcSet: `${briefEp005480} 480w, ${briefEp005960} 960w, ${briefEp0051536} 1536w`, wide: true, width: SEO_COVERS.securityBriefsEp005.width, height: SEO_COVERS.securityBriefsEp005.height, alt: SEO_COVERS.securityBriefsEp005.alt },
   securityBriefsEp006: { src: briefEp006960, srcSet: `${briefEp006480} 480w, ${briefEp006960} 960w, ${briefEp0061536} 1536w`, wide: true, width: SEO_COVERS.securityBriefsEp006.width, height: SEO_COVERS.securityBriefsEp006.height, alt: SEO_COVERS.securityBriefsEp006.alt },
   securityBriefsEp007: { src: briefEp007960, srcSet: `${briefEp007480} 480w, ${briefEp007960} 960w, ${briefEp0071536} 1536w`, wide: true, width: SEO_COVERS.securityBriefsEp007.width, height: SEO_COVERS.securityBriefsEp007.height, alt: SEO_COVERS.securityBriefsEp007.alt },
+  securityBriefsEp008: { src: briefEp008960, srcSet: `${briefEp008480} 480w, ${briefEp008960} 960w, ${briefEp0081536} 1536w`, wide: true, width: SEO_COVERS.securityBriefsEp008.width, height: SEO_COVERS.securityBriefsEp008.height, alt: SEO_COVERS.securityBriefsEp008.alt },
   michiganStateSystems: { src: stateSystems960, srcSet: `${stateSystems480} 480w, ${stateSystems960} 960w, ${stateSystems1536} 1536w`, wide: true, width: SEO_COVERS.michiganStateSystems.width, height: SEO_COVERS.michiganStateSystems.height, alt: SEO_COVERS.michiganStateSystems.alt },
   microsoftNemesiis: { src: msn960, srcSet: `${msn480} 480w, ${msn960} 960w, ${msn1536} 1536w`, wide: true, width: SEO_COVERS.microsoftNemesiis.width, height: SEO_COVERS.microsoftNemesiis.height, alt: SEO_COVERS.microsoftNemesiis.alt },
   metlifeGroupBenefits: { src: mlgb960, srcSet: `${mlgb480} 480w, ${mlgb960} 960w, ${mlgb1536} 1536w`, wide: true, width: SEO_COVERS.metlifeGroupBenefits.width, height: SEO_COVERS.metlifeGroupBenefits.height, alt: SEO_COVERS.metlifeGroupBenefits.alt },
