@@ -52,6 +52,20 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white cover: a security camera and a round convex mirror mounted on a wall, with EP. 005 — DIGITAL PRIVACY in large black serif on the right and the line SOMEONE IS WATCHING.',
   },
+  securityBriefsEp006: {
+    filePrefix: 'cover-security-briefs-ep006-1536',
+    width: 1536,
+    height: 864,
+    type: 'image/webp',
+    alt: 'Black-and-white cover: a vintage computer wrapped in chains and a padlock, a pixel padlock on the screen, and a printer note reading YOUR FILES HAVE BEEN ENCRYPTED, with YOUR FILES ARE NO LONGER YOURS in large serif and the line EP. 006 — RANSOMWARE.',
+  },
+  securityBriefsEp007: {
+    filePrefix: 'cover-security-briefs-ep007-1536',
+    width: 1536,
+    height: 864,
+    type: 'image/webp',
+    alt: 'Black-and-white cover: a torn and misaligned portrait with horizontal glitch slices and eye and mouth calibration crops, with SEEING IS NO LONGER BELIEVING in large serif and the line EP. 007 — DEEPFAKES & AI SCAMS.',
+  },
   michiganStateSystems: {
     filePrefix: 'cover-michigan-state-systems-1536',
     width: 1536,
