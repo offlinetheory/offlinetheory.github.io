@@ -1,3 +1,4 @@
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import react from '@vitejs/plugin-react'
@@ -582,6 +583,49 @@ function staticRoutes() {
 
 
 /**
+ * Replace base64 data: URIs for images and fonts in the Space homepage with
+ * URLs of separate asset files written to dist/assets. Identical bytes map to
+ * the same content-hashed file. Anything that is not a recognised image or
+ * font (for example the empty favicon "data:,") is left untouched.
+ */
+function externalizeSpaceAssets(html, dist) {
+  const assetsDir = path.join(dist, 'assets')
+  const prefix = base.endsWith('/') ? base : `${base}/`
+  const extFor = (mime, buf) => {
+    if (mime === 'image/webp' || mime === 'image/png' || mime === 'image/jpeg' || mime === 'image/gif' || mime === 'image/avif' || mime === 'image/svg+xml') {
+      return { 'image/jpeg': 'jpg', 'image/svg+xml': 'svg' }[mime] || mime.slice(6)
+    }
+    const isFont = mime.startsWith('font/') || mime.startsWith('application/font') || mime === 'application/octet-stream' || mime === 'application/x-font-ttf'
+    if (!isFont) return null
+    const tag = buf.subarray(0, 4).toString('latin1')
+    if (buf.readUInt32BE(0) === 0x00010000 || tag === 'true') return 'ttf'
+    if (tag === 'OTTO') return 'otf'
+    if (tag === 'wOFF') return 'woff'
+    if (tag === 'wOF2') return 'woff2'
+    return null
+  }
+  let written = 0
+  const out = html.replace(
+    /data:([a-zA-Z0-9.+-]+\/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=]+)/g,
+    (whole, mime, b64) => {
+      const buf = Buffer.from(b64, 'base64')
+      const ext = buf.length >= 4 ? extFor(mime.toLowerCase(), buf) : null
+      if (!ext) return whole
+      const hash = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12)
+      const name = `home-${hash}.${ext}`
+      fs.mkdirSync(assetsDir, { recursive: true })
+      const file = path.join(assetsDir, name)
+      if (!fs.existsSync(file)) {
+        fs.writeFileSync(file, buf)
+        written += 1
+      }
+      return `${prefix}assets/${name}`.replace(/\/{2,}/g, '/')
+    },
+  )
+  return out
+}
+
+/**
  * Root route serves the exact Space HTML (space.html, Miah Dec 23, 2026:
  * "just push this"). React build still generates every existing route
  * (articles, sections, Watch, Threat Map, legacy) from index.html; this
@@ -597,7 +641,13 @@ function spaceRoot() {
       const dist = path.resolve('dist')
       const space = path.resolve('space.html')
       if (!fs.existsSync(space)) return
-      fs.copyFileSync(space, path.join(dist, 'index.html'))
+      // space.html embeds its fonts and images as base64 data: URIs, which pushed
+      // the homepage past Googlebot's 2 MB fetch limit and cut off its only
+      // <script>. Move each embedded asset into its own file under
+      // dist/assets/home-<sha256[:12]>.<ext> and point the HTML at it, so the
+      // homepage stays small on every build no matter how space.html is edited.
+      const html = externalizeSpaceAssets(fs.readFileSync(space, 'utf8'), dist)
+      fs.writeFileSync(path.join(dist, 'index.html'), html)
     },
   }
 }

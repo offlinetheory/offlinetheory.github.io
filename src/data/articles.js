@@ -4456,7 +4456,7 @@ export const ARTICLES = [
   {
     slug: 'doj-emergency-notification-breach-december-2026',
     title: 'Justice Department Confirms Cyberattack After Hackers Reportedly Hit Its Emergency Alert System',
-    seoTitle: 'Justice Department Cyberattack: Emergency Alert System and NemesIIS, December 2026',
+    seoTitle: 'DOJ Emergency Alert System Breach (NemesIIS)',
     section: 'news',
     category: 'News',
     placeholder: false,
@@ -4499,7 +4499,7 @@ export const ARTICLES = [
     date: '2026-12-17',
     readTime: 6,
     dek: 'The Justice Department says a legacy system was hit in a cyberattack and has been taken offline. Researchers and people familiar with the incident say it was the system used to alert DOJ staff in emergencies, and that hackers took data that may include employees\u2019 phone numbers and texts. Here is what is confirmed, what is not, and what to do.',
-    seoDescription: 'The Justice Department confirmed a cyberattack on a legacy system, reportedly its emergency alert system for staff, amid the NemesIIS hacking wave. What is confirmed and what to do.',
+    seoDescription: 'The DOJ confirmed a cyberattack on a legacy system reportedly tied to its emergency alert platform and NemesIIS. Here is what was exposed and what to do.',
     tags: [
       'department of justice',
       'doj',
