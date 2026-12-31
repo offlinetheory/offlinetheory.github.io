@@ -7063,6 +7063,242 @@ export const ARTICLES = [
       },
     ],
   },
+  // DRAFT: Security Briefs EP. 006. Hidden until Jamiah approves.
+  {
+    "slug": "security-briefs-ep-006-the-link-you-cant-see",
+    "title": "The Link You Can’t See",
+    "seoTitle": "QR Code Phishing: The Link You Can’t See",
+    "section": "awareness-training",
+    "volume": "Security Briefs EP. 006",
+    "category": "QR Code Phishing",
+    "placeholder": false,
+    "hideFromSection": true,
+    "noindex": true,
+    "thumb": "securityBriefsEp006",
+    "caption": "Security Briefs, Season 01 — The Human Element / EP. 006 QR Code Phishing / OFFLINE THEORY. Cover: QR-code sticker on a public sign (illustrative photo, not a known scam). Photo: RG72 / Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Cropped, cut out, rotated and converted to black and white.",
+    "quiz": {
+      "title": "Knowledge check",
+      "perfect": "Perfect. Every scan deserves a second look.",
+      "retry": "Review the points above and try again.",
+      "questions": [
+        {
+          "q": "The QR code on a parking meter is a sticker with peeling edges, stuck over another code. What should you do?",
+          "options": [
+            "Scan it if the sticker looks official",
+            "Use the payment machine or the official parking app",
+            "Scan it but enter only part of your card number"
+          ],
+          "answer": 1,
+          "explain": "A sticker can cover a legitimate code and send you to a fake payment page. Use a payment method you found independently."
+        },
+        {
+          "q": "An unexpected email asks you to scan a QR code to reset your MFA today. What is the safest response?",
+          "options": [
+            "Scan it with your personal phone",
+            "Reply to the email and ask if it is real",
+            "Open your usual work portal or contact IT through a known channel"
+          ],
+          "answer": 2,
+          "explain": "Verify the request through a channel you already trust. Your personal phone may have fewer protections than your work computer."
+        },
+        {
+          "q": "Your camera shows a shortened or misspelled address after you point it at a QR code. What should you do?",
+          "options": [
+            "Close the preview without opening the page",
+            "Open it and see whether the page looks professional",
+            "Scan it again with a different app"
+          ],
+          "answer": 0,
+          "explain": "A fake page can look professional. Don’t open a suspicious address."
+        }
+      ]
+    },
+    "author": "Jamiah McQuiller",
+    "date": "2026-12-31",
+    "readTime": 3,
+    "dek": "Offline Theory Security Briefs, Season 01 — The Human Element, Episode 006: how fake QR codes on parking meters, flyers and emails turn a quick scan into a fake login or payment page, the red flags that give them away, and four habits for checking where a code leads before you trust it.",
+    "seoDescription": "Security Briefs, Episode 006: how to spot QR code phishing, or quishing, on parking meters, flyers and emails, and what to do if you scanned a fake code.",
+    "tags": [
+      "security briefs",
+      "qr code phishing",
+      "quishing",
+      "qr codes",
+      "phishing",
+      "parking meters",
+      "mfa",
+      "awareness",
+      "training"
+    ],
+    "body": [
+      {
+        "type": "quote",
+        "text": "A QR code is a link wearing a disguise."
+      },
+      {
+        "type": "p",
+        "text": "You’re five minutes late. You finally find a parking spot, grab your bag, and point your phone at the QR code on the meter. Pay. Go. A sticker with a raised corner barely registers."
+      },
+      {
+        "type": "p",
+        "text": "Later that morning, an email from “IT” says your multi-factor authentication needs to be reset today. Scan here to keep your access. Same square. Same reflex."
+      },
+      {
+        "type": "p",
+        "text": [
+          "That reflex is what QR code phishing, or ",
+          "quishing",
+          ", counts on. A QR code turns a web address into a pattern you can’t read by eye, and a convincing label is all it takes to make a stranger’s link look official."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Why it works on real people"
+      },
+      {
+        "type": "p",
+        "text": [
+          "Most QR codes are useful. You scan them for restaurant menus, tickets and payments, and the whole point is to save a few seconds. The ",
+          {
+            "text": "FBI’s January 18, 2022 public service announcement",
+            "href": "https://www.ic3.gov/PSA/2022/PSA220118"
+          },
+          " notes that QR codes themselves aren’t malicious. Criminals replace legitimate digital and physical codes with their own, sending people to sites that steal login and financial information or redirect payments. Some can also deliver malware."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The destination can look completely normal. You type in a password or card number because the page appears to belong to the city, the store or your employer."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Email makes the switch even easier to miss. ",
+          {
+            "text": "Microsoft reported in December 2023",
+            "href": "https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/protect-your-organizations-against-qr-code-phishing-with-defender-for-office-365/4007041"
+          },
+          " that QR phishing moves people from protected work environments onto personal phones, which may be less secure. ",
+          {
+            "text": "Its November 2024 write-up",
+            "href": "https://www.microsoft.com/en-us/security/blog/2024/11/04/how-microsoft-defender-for-office-365-innovated-to-address-qr-code-phishing-attacks/"
+          },
+          " describes lures such as password resets and multi-factor authentication, and notes that warning signs are harder to spot on a small screen. The UK’s ",
+          {
+            "text": "National Cyber Security Centre",
+            "href": "https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk"
+          },
+          " adds that some email security tools don’t scan images, so a QR code can slip through even when a written link would have been caught."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Red flags to catch before you tap"
+      },
+      {
+        "type": "list",
+        "items": [
+          "A sticker sitting over another code, with peeling edges, a crooked angle or a different look from the rest of the sign.",
+          "A QR code on a flyer or poster that you know nothing about, especially one placed in a public area where anyone could have added or replaced it.",
+          "An unexpected email or text telling you to scan immediately to reset your password, re-authenticate MFA, receive a document or avoid losing access.",
+          "A shortened web address, a misspelled domain or a name that doesn’t match the business or organization in front of you.",
+          "A parking page asking for more personal information than parking should require, or any scan that prompts you to download an app."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Not every fake code looks tampered with. If the code itself was the only one ever posted on a fake flyer, there may be nothing underneath to reveal it. Judge the request as well as the sticker."
+      },
+      {
+        "type": "h2",
+        "text": "Four habits to adopt"
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            "Inspect first. Look closely at physical codes before scanning. For parking or other payments, choose the payment machine, or an official app or website you found on your own. Download apps from your phone’s app store."
+          ],
+          "Read the preview, then decide. Use your phone’s built-in camera and check the web address before opening it. If anything looks off, close it. Don’t sign in or pay through a page reached from a code you can’t verify.",
+          [
+            "Go around the message. If an email says you must scan to fix your MFA, don’t scan. Open your usual work portal, or contact IT through the help desk you already know. For a business, use contact details from a source you trust, as ",
+            {
+              "text": "CISA advises",
+              "href": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+            },
+            "."
+          ],
+          [
+            "Report it and act fast. Tell the parking operator or business about a suspicious public code, and report suspicious work messages to IT. If you entered a work password, tell IT immediately. For a personal account, change the password by going directly to the real site. If you entered card details, call your bank using the number on your card. You can also report fraud to the ",
+            {
+              "text": "FBI Internet Crime Complaint Center",
+              "href": "https://www.ic3.gov/"
+            },
+            "."
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "The opening scene is fictional. For a closer look at protecting your sign-ins, read ",
+          {
+            "text": "MFA Without the Lockout",
+            "href": "/article/multi-factor-authentication-guide-2026/"
+          },
+          "."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Convenience asks you to scan without thinking. Give yourself two seconds to think. Stay offline. Stay informed."
+      },
+      {
+        "type": "h2",
+        "text": "Sources"
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            {
+              "text": "FBI Internet Crime Complaint Center — Cybercriminals Tampering with QR Codes to Steal Victim Funds (January 18, 2022)",
+              "href": "https://www.ic3.gov/PSA/2022/PSA220118"
+            }
+          ],
+          [
+            {
+              "text": "Microsoft — Protect your organizations against QR code phishing with Defender for Office 365 (December 12, 2023)",
+              "href": "https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/protect-your-organizations-against-qr-code-phishing-with-defender-for-office-365/4007041"
+            }
+          ],
+          [
+            {
+              "text": "Microsoft Security Blog — How Microsoft Defender for Office 365 innovated to address QR code phishing attacks (November 4, 2024)",
+              "href": "https://www.microsoft.com/en-us/security/blog/2024/11/04/how-microsoft-defender-for-office-365-innovated-to-address-qr-code-phishing-attacks/"
+            }
+          ],
+          [
+            {
+              "text": "UK National Cyber Security Centre — QR Codes - what’s the real risk? (February 8, 2024)",
+              "href": "https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk"
+            }
+          ],
+          [
+            {
+              "text": "CISA — Know how to spot phishing",
+              "href": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+            }
+          ],
+          [
+            {
+              "text": "Wikimedia Commons — cover photograph by RG72, CC BY-SA 4.0",
+              "href": "https://commons.wikimedia.org/wiki/File:Piedireja_signo_kun_surgluita_rapidresponda_kodo_en_Gilova_bosko.jpg"
+            }
+          ]
+        ]
+      }
+    ]
+  },
 ]
 
 export const PRODUCTS = [

@@ -84,3 +84,8 @@
 @media (min-width: 901px) {
   .article-story-open--caption-clear figure { margin-bottom: 52px; }
 }
+
+/* Security Briefs EP. 006: keep the full photo credit clear of the headline. */
+@media (min-width: 901px) {
+  .article-story-open--caption-clear figure:has(img[src*="cover-security-briefs-ep006"]) { margin-bottom: 86px; }
+}
