@@ -367,6 +367,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Black-and-white photograph of One Hudson Square, the 75 Varick Street office building in Manhattan that Oscar Health lists as its address, its brick tower and rooftop water tank cut out against pure white with the base of the building fading into the type, with OSCAR in huge serif type across the bottom and the line \u2018THREE INCIDENTS \u00b7 8.1M PEOPLE \u00b7 NOTIFIED DEC 23, 2026.\u2019',
   },
+  vailResortsBreach: {
+    "filePrefix": "cover-vail-resorts-breach-1536",
+    "width": 1536,
+    "height": 1024,
+    "type": "image/webp",
+    "alt": "Black-and-white photograph of the Vail Resorts headquarters in Broomfield, Colorado, a wide office building with the Vail Resorts name on its upper facade, cut out against pure white with its base fading into the type, with VAIL RESORTS in huge serif letters across the bottom and the line \u20188.9 MILLION EMAIL ADDRESSES \u00b7 DECEMBER 2026.\u2019"
+  },
 }
 
 export function getSeoCover(thumbKey) {

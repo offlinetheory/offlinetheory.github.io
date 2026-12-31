@@ -7063,6 +7063,358 @@ export const ARTICLES = [
       },
     ],
   },
+  {
+    "slug": "vail-resorts-data-breach-december-2026",
+    "title": "Vail Resorts Leak Adds 8.9 Million Email Addresses to Have I Been Pwned",
+    "seoTitle": "Vail Resorts Data Breach: 8.9 Million Email Addresses Exposed (Dec. 2026)",
+    "section": "news",
+    "category": "News",
+    "placeholder": false,
+    "hideFromSection": true,
+    "thumb": "vailResortsBreach",
+    "caption": "Vail Resorts headquarters at 390 Interlocken Crescent in Broomfield, Colorado, in May 2020. Photo: Xnatedawgx / Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Cropped, cut out and converted to black and white. The photo is not from this incident.",
+    "incident": {
+      "eyebrow": "The incident",
+      "status": "Data published",
+      "title": "Vail Resorts data breach",
+      "subtitle": "Have I Been Pwned added data that it says the Inception extortion group published",
+      "facts": [
+        {
+          "label": "Added to Have I Been Pwned",
+          "value": "Dec. 30, 2026, 9:30 a.m. Eastern"
+        },
+        {
+          "label": "Email addresses",
+          "value": "8,945,406 unique addresses, according to Have I Been Pwned"
+        },
+        {
+          "label": "Data exposed",
+          "value": "Varies by person: contact details, dates of birth, family members\u2019 names, Epic Pass purchases, partial credit card data and other information; some employee records include job titles and pay rates"
+        },
+        {
+          "label": "What Vail Resorts confirmed",
+          "value": "An unauthorized party accessed a limited portion of its computer systems. The company says it contained the incident, notified law enforcement and continued normal operations"
+        }
+      ],
+      "servicesLabel": "What to do",
+      "services": [
+        "Check your email addresses on Have I Been Pwned",
+        "Watch for phishing about Epic Pass, ski trips, payroll or taxes",
+        "Monitor card and bank statements",
+        "Use unique passwords and turn on two-factor authentication"
+      ],
+      "note": "Based on Have I Been Pwned and Vail Resorts statements reported by Vail Daily. The email count is from Have I Been Pwned, not from Vail Resorts."
+    },
+    "timelineLabel": "Timeline (2026, Eastern time)",
+    "timeline": [
+      {
+        "date": "Dated Dec. 3",
+        "title": "Inception listing recorded",
+        "text": "RansomLook\u2019s record of an Inception leak-site listing for Vail Resorts is dated Dec. 3. The group claimed 270 GB in 154,595 files."
+      },
+      {
+        "date": "Wed., Dec. 16",
+        "title": "Vail Daily obtains staff email",
+        "text": "Vail Daily obtains an email from Chief Information Officer Chris Smith telling employees that an unauthorized party accessed a limited portion of the company\u2019s systems."
+      },
+      {
+        "date": "Wed., Dec. 23",
+        "title": "Vail Daily reports the breach",
+        "text": "Vail Daily publishes the company\u2019s confirmation and a spokesperson\u2019s statement that federal law enforcement was notified and the investigation continued."
+      },
+      {
+        "date": "Mon., Dec. 28",
+        "title": "Scope still unconfirmed by company",
+        "text": "WGME reports that Vail Resorts had not said whether customer or employee information was taken."
+      },
+      {
+        "date": "Dec. 30, 9:30 a.m. ET",
+        "title": "Have I Been Pwned adds the leak",
+        "text": "Have I Been Pwned adds 8,945,406 unique email addresses and says Inception published the data on its leak site."
+      }
+    ],
+    "author": "Jamiah McQuiller",
+    "date": "2026-12-31",
+    "readTime": 5,
+    "dek": "The breach-notification service added 8,945,406 unique email addresses on Dec. 30 from data it says the Inception extortion group published. Some records include Epic Pass purchases, partial credit card data and employee pay rates.",
+    "seoDescription": "Have I Been Pwned added 8,945,406 email addresses from the Vail Resorts leak on Dec. 30, 2026. What was exposed, what Vail confirmed and what to do.",
+    "tags": [
+      "vail resorts",
+      "data breach",
+      "epic pass",
+      "have i been pwned",
+      "phishing",
+      "michigan",
+      "extortion"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": [
+          {
+            "href": "https://haveibeenpwned.com/Breach/Vail",
+            "text": "Have I Been Pwned"
+          },
+          " added 8,945,406 unique email addresses from a Vail Resorts data leak at 9:30 a.m. Eastern on Wednesday, Dec. 30, 2026. The breach-notification service says the extortion group Inception published the data on its leak site. The exposed information varies by person and, for some, includes dates of birth, family members\u2019 names, Epic Pass purchases and partial credit card data. Have I Been Pwned marks the breach as verified."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "Vail Resorts has confirmed that an unauthorized party got into part of its computer systems. In the company statements reported by ",
+          {
+            "href": "https://www.vaildaily.com/news/current-and-former-vail-resorts-employees-should-be-on-high-alert-following-data-breach/",
+            "text": "Vail Daily"
+          },
+          " on Dec. 23 and ",
+          {
+            "href": "https://wgme.com/news/i-team/vail-resorts-data-incident-puts-new-england-customers-and-employees-on-alert",
+            "text": "WGME"
+          },
+          " on Dec. 28, the company did not say whose information had been taken or how many people were affected."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What happened"
+      },
+      {
+        "type": "p",
+        "text": [
+          "The leak-site tracker ",
+          {
+            "href": "https://www.ransomlook.io/group/inception",
+            "text": "RansomLook"
+          },
+          " has a record dated Dec. 3, 2026, of Inception listing Vail Resorts on its leak site. Inception claimed to have 270 GB of data in 154,595 files, including employee compensation and payroll data and customer emails, and threatened to make the data available for download unless the company made contact. The size and file count are the group\u2019s claims."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Have I Been Pwned says Inception later published the data. Its public breach page dates the breach to December 2026 without giving a specific day."
+      },
+      {
+        "type": "h2",
+        "text": "What Vail Resorts confirmed"
+      },
+      {
+        "type": "p",
+        "text": [
+          "In an email to employees that ",
+          {
+            "href": "https://www.vaildaily.com/news/current-and-former-vail-resorts-employees-should-be-on-high-alert-following-data-breach/",
+            "text": "Vail Daily"
+          },
+          " obtained on Dec. 16, Vail Resorts Chief Information Officer Chris Smith wrote that \u201can unauthorized party accessed a limited portion of our computer systems. This was part of a broader campaign that targeted dozens of other major companies.\u201d Vail Daily published its report on Dec. 23."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Smith said the company\u2019s information security systems detected the activity, and that its teams contained it and notified law enforcement. \u201cThe incident did not impact our critical systems or operations, and both mountain and business operations continued as usual,\u201d he wrote. He added that the company was reviewing and reinforcing its security measures."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Lee Nielsen, Vail Resorts\u2019 senior manager of communications, told Vail Daily that the company had notified federal law enforcement and was continuing to investigate. On Dec. 28, ",
+          {
+            "href": "https://wgme.com/news/local/vail-resorts-probes-data-breach-with-possible-impact-on-new-england-staff-and-guests",
+            "text": "WGME"
+          },
+          " reported that Vail still had not said how many people may have had their data accessed or what information was involved."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Who and what is affected"
+      },
+      {
+        "type": "p",
+        "text": "The 8,945,406 figure counts unique email addresses. It is not a number of affected people confirmed by Vail Resorts. According to Have I Been Pwned, the data set includes email addresses and, depending on the person:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Names, family members\u2019 names, genders and dates of birth.",
+          "Phone numbers and physical addresses.",
+          "Survey responses and purchases, including Epic Pass purchases.",
+          "Partial credit card data.",
+          "Estimated income bands, in some guest records.",
+          "Job titles and pay rates, in employee records."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "Vail Resorts also owns a ski resort in Michigan. Its ",
+          {
+            "href": "https://www.sec.gov/Archives/edgar/data/812011/000081201126000049/mtn-20260731.htm",
+            "text": "2026 annual report"
+          },
+          ", filed with the Securities and Exchange Commission on Sept. 28, lists Mount Brighton, Michigan, as an owned resort, and the ",
+          {
+            "href": "https://www.mtbrighton.com/",
+            "text": "Mt. Brighton website"
+          },
+          " carries a 2026 copyright notice for Vail Resorts Management Company. Have I Been Pwned does not break the exposed data down by resort or state, so its description does not show how many Michigan residents or Mt. Brighton visitors, if any, are included."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Have I Been Pwned\u2019s list of compromised data does not include passwords, Social Security numbers or full credit card numbers. That is the scope of the service\u2019s listing, not a confirmation from Vail Resorts that none of that information was taken."
+      },
+      {
+        "type": "h2",
+        "text": "What is still unknown"
+      },
+      {
+        "type": "list",
+        "items": [
+          "When the intruder got in, when Vail Resorts detected it, and how the intruder gained access.",
+          "Whether the intrusion was carried out by Inception. The company statements quoted by Vail Daily and WGME do not name an attacker.",
+          "How many people Vail Resorts itself considers affected.",
+          "When affected people will be notified and whether Vail Resorts will offer credit monitoring or other assistance.",
+          "The date Inception first published the data."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What to do now"
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            "Check your email. Enter your address directly at ",
+            {
+              "href": "https://haveibeenpwned.com/",
+              "text": "Have I Been Pwned"
+            },
+            " and look for Vail Resorts. Also check any other email address you used for an Epic Pass purchase, a resort booking or a survey. You can ",
+            {
+              "href": "https://haveibeenpwned.com/NotifyMe",
+              "text": "sign up for notifications"
+            },
+            " about future breaches."
+          ],
+          [
+            "Watch for phishing about Epic Pass and ski trips. Treat unexpected emails, texts or calls about an Epic Pass renewal, lift tickets, a refund, a hotel reservation or a breach notice with suspicion. A message that includes your name, a relative\u2019s name or details of a purchase is not necessarily genuine. Open the official website or app yourself. The ",
+            {
+              "href": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
+              "text": "Federal Trade Commission"
+            },
+            " advises contacting a company using a phone number or website you know is real rather than information in a suspicious message."
+          ],
+          "Monitor your cards and bank accounts. Review your statements and enable transaction alerts if your bank offers them. If you see a charge you do not recognize, call the number on the back of your card.",
+          "Secure your accounts. Use a unique password for your resort account and your email, change any password you have reused, and turn on two-factor authentication where it is available.",
+          "If you work or worked for Vail Resorts, be careful with messages about payroll and taxes. Vail Daily reported advice from DataBreach.com that current and former employees watch for phishing about payroll, benefits or tax documents. Smith told employees that \u201cnobody in the company will ever call or text you to request that you enter or update your login credentials.\u201d",
+          [
+            "Keep an eye on your credit. Because dates of birth and addresses are among the exposed data, reviewing your credit reports is a reasonable precaution. The ",
+            {
+              "href": "https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/",
+              "text": "Consumer Financial Protection Bureau"
+            },
+            " provides information about credit reports and scores. If you find signs of identity theft, report it at ",
+            {
+              "href": "https://www.identitytheft.gov/",
+              "text": "IdentityTheft.gov"
+            },
+            "."
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If you receive a message that claims to be from Vail Resorts about this breach, verify it through the company\u2019s official website before sharing any information."
+      },
+      {
+        "type": "h2",
+        "text": "Sources"
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            {
+              "href": "https://haveibeenpwned.com/Breach/Vail",
+              "text": "Have I Been Pwned: Vail Resorts data breach"
+            }
+          ],
+          [
+            {
+              "href": "https://haveibeenpwned.com/api/v3/breach/Vail",
+              "text": "Have I Been Pwned: structured breach record for Vail Resorts"
+            }
+          ],
+          [
+            {
+              "href": "https://www.vaildaily.com/news/current-and-former-vail-resorts-employees-should-be-on-high-alert-following-data-breach/",
+              "text": "Vail Daily: Current and former Vail Resorts\u2019 employees should be on high alert following data breach (Dec. 23, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://wgme.com/news/i-team/vail-resorts-data-incident-puts-new-england-customers-and-employees-on-alert",
+              "text": "WGME: Vail Resorts data incident puts New England customers and employees on alert (Dec. 28, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://wgme.com/news/local/vail-resorts-probes-data-breach-with-possible-impact-on-new-england-staff-and-guests",
+              "text": "WGME: Vail Resorts probes data breach with possible impact on New England staff and guests (Dec. 28, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://www.ransomlook.io/group/inception",
+              "text": "RansomLook: Inception leak-site records"
+            }
+          ],
+          [
+            {
+              "href": "https://www.sec.gov/Archives/edgar/data/812011/000081201126000049/mtn-20260731.htm",
+              "text": "Vail Resorts: 2026 annual report (Form 10-K), U.S. Securities and Exchange Commission"
+            }
+          ],
+          [
+            {
+              "href": "https://www.mtbrighton.com/",
+              "text": "Mt. Brighton official website"
+            }
+          ],
+          [
+            {
+              "href": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
+              "text": "Federal Trade Commission: How to recognize and avoid phishing scams"
+            }
+          ],
+          [
+            {
+              "href": "https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/",
+              "text": "Consumer Financial Protection Bureau: Credit reports and scores"
+            }
+          ],
+          [
+            {
+              "href": "https://www.identitytheft.gov/",
+              "text": "IdentityTheft.gov"
+            }
+          ],
+          [
+            {
+              "href": "https://commons.wikimedia.org/wiki/File:Vail_Resorts,_390_Interlocken_Crescent_2020-05-12.jpg",
+              "text": "Wikimedia Commons: Vail Resorts, 390 Interlocken Crescent, May 12, 2020, by Xnatedawgx"
+            }
+          ],
+          [
+            {
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "text": "Creative Commons Attribution-ShareAlike 4.0 International license"
+            }
+          ]
+        ]
+      }
+    ]
+  }
 ]
 
 export const PRODUCTS = [
