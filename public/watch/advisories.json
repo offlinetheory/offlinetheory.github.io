@@ -1,13 +1,13 @@
 {
   "feed": "offline-theory-watch",
   "version": "1.0.0",
-  "generatedAt": "2027-01-01T16:44:27.707Z",
+  "generatedAt": "2027-01-01T22:44:59.789Z",
   "catalogVersion": "2026.12.31",
   "catalogDateReleased": "2026-12-31T16:00:17.7836Z",
   "source": "CISA Known Exploited Vulnerabilities (KEV) catalog, plus curated vendor advisories for critical or exploited vulnerabilities not yet in KEV. CVSS scores and affected versions come from NVD where available; entries without a CVSS score were not yet enriched and are marked as not available, never estimated. Curated entries carry the vendor advisory as their source.",
   "counts": {
     "total": 1883,
-    "withCvss": 1882,
+    "withCvss": 1883,
     "knownRansomware": 366,
     "curated": 0,
     "dueSoon": 13
@@ -452,8 +452,19 @@
       "nvdUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
       "cisaCatalogUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "exploitationStatus": "known-exploited",
-      "cvss": null,
-      "affectedVersions": null,
+      "cvss": {
+        "version": "4.0",
+        "baseScore": 9.3,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:Y/R:X/V:X/RE:X/U:X",
+        "source": "a6d3dc9e-0591-4a13-bce7-0f5b31ff6158"
+      },
+      "affectedVersions": [
+        "boss 0",
+        "boss one 0",
+        "boss micro 0",
+        "boss mini 0"
+      ],
       "deploymentRisks": null,
       "firstSeen": "2026-12-29",
       "lastUpdated": "2026-12-29",
