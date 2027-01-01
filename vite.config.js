@@ -575,7 +575,7 @@ function staticRoutes() {
       )
       fs.writeFileSync(
         path.join(dist, 'robots.txt'),
-        `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+        `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\nSitemap: ${siteUrl}/patrol/sitemap.xml\n`,
       )
     },
   }
