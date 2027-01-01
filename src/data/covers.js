@@ -171,6 +171,13 @@ export const SEO_COVERS = {
     type: 'image/webp',
     alt: 'Oversized black serif text reading Genesee County below a black-and-white flash photograph of the Genesee County Administration Building, with the line 2019 ransomware attack.',
   },
+  guideHomeRouter: {
+    filePrefix: 'cover-home-router-guide-1536',
+    width: 1536,
+    height: 1024,
+    type: 'image/webp',
+    alt: 'Black-and-white photograph of an older Linksys wireless router with two antennas cropped by the top edge, tilted and cut out on white. Below, HOME WI-FI in huge serif type and the line ‘Passwords, firmware, guest networks, January 2027.’',
+  },
   guideMfa: {
     filePrefix: 'cover-mfa-guide-1536',
     width: 1536,
