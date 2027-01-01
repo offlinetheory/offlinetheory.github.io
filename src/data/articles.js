@@ -2633,8 +2633,6 @@ export const ARTICLES = [
       ] },
     ],
   },
-  // DRAFT (Guides): home router security guide. Hidden from lists and noindex
-  // until Jamiah approves.
   {
     slug: 'home-router-security-guide-2027',
     title: 'Lock Down Your Home Router in 30 Minutes',
@@ -2642,8 +2640,6 @@ export const ARTICLES = [
     section: 'guides',
     category: 'Awareness',
     placeholder: false,
-    hideFromSection: true,
-    noindex: true,
     thumb: 'guideHomeRouter',
     caption: 'Photo: “Linksys-Wireless-G-Router.jpg” by Evan-Amos, public domain, via Wikimedia Commons (cropped, cut out, tilted, converted to black and white). An older Linksys WRT54GS router, photographed in 2011 / OFFLINE THEORY',
     author: 'Jamiah McQuiller',
