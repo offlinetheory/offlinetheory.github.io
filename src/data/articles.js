@@ -7827,7 +7827,539 @@ export const ARTICLES = [
         ]
       }
     ]
-  }
+  },
+  {
+    "slug": "wayne-county-circuit-court-cyberattack-january-2027",
+    "title": "Wayne County Court Cyberattack Delays Jury Trials Through Jan. 15",
+    "seoTitle": "Wayne County Third Circuit Court Cyberattack: Jury Trials Delayed",
+    "section": "news",
+    "category": "News",
+    "placeholder": false,
+    "hideFromSection": true,
+    "thumb": "wayneCountyCircuitCourt",
+    "caption": "The Coleman A. Young Municipal Center in Detroit, one of the Third Judicial Circuit Court’s locations, in January 2026. Photo: 42-BRT / Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Cropped, cut out and converted to black and white. The photo is not from this incident.",
+    "incident": {
+      "eyebrow": "The incident",
+      "status": "Systems still down",
+      "title": "Third Judicial Circuit Court",
+      "subtitle": "Wayne County, Michigan — cyberattack during the holiday break",
+      "facts": [
+        {
+          "label": "Reported date",
+          "value": "Dec. 30, 2026, according to officials cited by CBS Detroit and the Detroit News; a Dec. 31 court post referred to Tuesday"
+        },
+        {
+          "label": "Court",
+          "value": "Wayne County’s main trial court in Detroit, handling about 60,000 cases a year"
+        },
+        {
+          "label": "Jury trials",
+          "value": "All jury trials adjourned from Jan. 4 through Jan. 15, 2027"
+        },
+        {
+          "label": "Reopening plan",
+          "value": "Most business operations on Tuesday, Jan. 5, 2027, at 8:30 a.m. Eastern"
+        },
+        {
+          "label": "Data exposure",
+          "value": "Not disclosed"
+        }
+      ],
+      "servicesLabel": "Services reported down",
+      "services": [
+        "Court website",
+        "Court phone system",
+        "Court-wide email"
+      ],
+      "note": "Based on the court’s temporary website update of Dec. 31, 2026, the court’s posts on X, and reporting by CBS Detroit and the Detroit News."
+    },
+    "timelineLabel": "Timeline (December 2026, Eastern time)",
+    "timeline": [
+      {
+        "date": "Mon., Dec. 28",
+        "title": "Holiday break begins",
+        "text": "The court’s previously scheduled holiday break begins. The break runs through Sunday, Jan. 3, 2027."
+      },
+      {
+        "date": "Wed., Dec. 30, 1:23 p.m. ET",
+        "title": "Court announces cyberattack on X",
+        "text": "The court says it has been targeted by a cyberattack and that court systems are down. Officials told news outlets the attack happened Wednesday; a later court post referred to Tuesday."
+      },
+      {
+        "date": "Thu., Dec. 31, 3:36 p.m. ET",
+        "title": "Court links temporary website",
+        "text": "The court says it is continuing to address the cyberattack and is posting daily updates on a temporary website."
+      },
+      {
+        "date": "Thu., Dec. 31, 3:46 p.m. ET",
+        "title": "Court posts changed schedule on X",
+        "text": "The court says it will close for all non-essential business on Jan. 4 and plans to reopen for most operations on Jan. 5 at 8:30 a.m. All jury trials from Jan. 4 through Jan. 15 are adjourned."
+      },
+      {
+        "date": "Thu., Dec. 31, 4:41 p.m. ET",
+        "title": "Court posts guidance for jurors and filings",
+        "text": "The court says jurors summoned for jury trials through Jan. 15 do not need to report. The Wayne County Clerk’s Office will open at 8 a.m. on Jan. 4 for in-person filings."
+      }
+    ],
+    "author": "Jamiah McQuiller",
+    "date": "2027-01-01",
+    "readTime": 6,
+    "dek": "A cyberattack took the website, phones and email of Michigan’s largest circuit court offline during the holiday break. All jury trials from Jan. 4 through Jan. 15 are adjourned, and the court plans to reopen for most business on Jan. 5.",
+    "seoDescription": "A cyberattack took Wayne County’s Third Circuit Court website, phones and email offline. What the court confirmed, which jury trials are delayed and where to find updates.",
+    "tags": [
+      "wayne county",
+      "third circuit court",
+      "detroit",
+      "michigan",
+      "cyberattack",
+      "courts",
+      "phishing"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": [
+          "Wayne County’s Third Judicial Circuit Court in Detroit was targeted in a cyberattack on Wednesday, Dec. 30, 2026, officials said, taking its website, phone system and email offline during the court’s holiday break (",
+          {
+            "href": "https://www.cbsnews.com/detroit/news/wayne-county-3rd-circuit-court-targeted-cyberattack/",
+            "text": "CBS Detroit"
+          },
+          "). On Thursday, Dec. 31, the court adjourned all jury trials from Jan. 4 through Jan. 15, 2027, and said it planned to reopen for most business on Tuesday, Jan. 5, at 8:30 a.m. Eastern (",
+          {
+            "href": "https://www.detroitnews.com/story/news/local/wayne-county/2026/12/31/wayne-county-circuit-court-delays-trials-after-cyberattack/93440975007/",
+            "text": "Detroit News"
+          },
+          ")."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "The court handles about 60,000 cases a year, including civil disputes, felony criminal cases and family matters, according to ",
+          {
+            "href": "https://www.detroitnews.com/story/news/local/wayne-county/2026/12/31/wayne-county-circuit-court-delays-trials-after-cyberattack/93440975007/",
+            "text": "the Detroit News"
+          },
+          ". CBS Detroit describes it as Michigan’s largest circuit court, with 60 judges (",
+          {
+            "href": "https://www.cbsnews.com/detroit/news/wayne-county-3rd-circuit-court-targeted-cyberattack/",
+            "text": "CBS Detroit"
+          },
+          "). This article reflects the court’s statements and local reporting available on the morning of Friday, Jan. 1, 2027. All times are Eastern."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What happened"
+      },
+      {
+        "type": "p",
+        "text": [
+          "At 1:23 p.m. on Dec. 30, the court posted on X that it had been targeted by a cyberattack and that court systems were down and inaccessible (",
+          {
+            "href": "https://x.com/3rdccorg/status/2138340314947445193",
+            "text": "court post"
+          },
+          "). In its Wednesday statement, the court said: “Court systems, including our website, court phone system, and court-wide email, are currently down and inaccessible. We are aware of the issue and are working to identify a solution” (",
+          {
+            "href": "https://www.michiganpublic.org/politics-government/2026-12-30/cyberattack-shuts-down-wayne-county-courts-website-communication-systems",
+            "text": "Michigan Public"
+          },
+          "). The ",
+          {
+            "href": "https://www.freep.com/story/news/local/michigan/wayne/2026/12/30/wayne-county-courts-cyberattack/93427618007/",
+            "text": "Detroit Free Press"
+          },
+          " also reported that day that the website, phones and email were inaccessible."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "The accounts differ on when the attack happened. CBS Detroit and the Detroit News reported that the attack occurred on Wednesday, Dec. 30 (",
+          {
+            "href": "https://www.cbsnews.com/detroit/news/wayne-county-3rd-circuit-court-targeted-cyberattack/",
+            "text": "CBS Detroit"
+          },
+          "; ",
+          {
+            "href": "https://www.detroitnews.com/story/news/local/wayne-county/2026/12/31/wayne-county-circuit-court-delays-trials-after-cyberattack/93440975007/",
+            "text": "Detroit News"
+          },
+          "). In a post at 3:36 p.m. on Thursday, Dec. 31, the court referred to “the cyberattack that we experienced on Tuesday,” which would have been Dec. 29 (",
+          {
+            "href": "https://x.com/3rdccorg/status/2138736160138543513",
+            "text": "court post"
+          },
+          "). None of those sources explains the difference or gives a time when the attack began."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "The court was already closed for a scheduled holiday break that began Dec. 28 and runs through Sunday, Jan. 3 (",
+          {
+            "href": "https://www.cbsnews.com/detroit/news/wayne-county-3rd-circuit-court-targeted-cyberattack/",
+            "text": "CBS Detroit"
+          },
+          "; ",
+          {
+            "href": "https://www.thirdcircuitcourtmi.gov/",
+            "text": "court temporary website"
+          },
+          "). It had been due to reopen on Monday, Jan. 4. On Thursday, the court said it would instead be closed for all non-essential business that Monday as it addressed the attack (",
+          {
+            "href": "https://x.com/3rdccorg/status/2138738518260130177",
+            "text": "court post"
+          },
+          ")."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What the court confirmed"
+      },
+      {
+        "type": "p",
+        "text": [
+          "Spokesperson Mike Scott said the court was aware of the attack and was “working to identify a solution,” ",
+          {
+            "href": "https://www.cbsnews.com/detroit/news/wayne-county-3rd-circuit-court-targeted-cyberattack/",
+            "text": "CBS Detroit"
+          },
+          " reported. Scott also said:"
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "“The Court continues to prioritize essential operations and matters requiring timely attention while working to resolve these technical difficulties. We are committed to addressing urgent matters and minimizing impacts on the public.” — Mike Scott, quoted by CBS Detroit"
+      },
+      {
+        "type": "p",
+        "text": [
+          "On Thursday, officials said services were still down and that they had created a temporary website (",
+          {
+            "href": "https://www.cbsnews.com/detroit/news/jury-adjourned-through-wayne-county-3rd-circuit-court-cyberattack/",
+            "text": "CBS Detroit"
+          },
+          "). When checked on Jan. 1, that ",
+          {
+            "href": "https://www.thirdcircuitcourtmi.gov/",
+            "text": "temporary website"
+          },
+          ", which carried a Dec. 31 update, still described the website, phone system and court-wide email as down and inaccessible. The court said it would post updates there daily (",
+          {
+            "href": "https://x.com/3rdccorg/status/2138736160138543513",
+            "text": "court post"
+          },
+          ")."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "Wayne County Prosecutor Kym Worthy told the Detroit News she had “full confidence the court will handle this effectively.” She added: “We will work closely with them once this is resolved to bring justice to our victims and survivors” (",
+          {
+            "href": "https://www.detroitnews.com/story/news/local/wayne-county/2026/12/31/wayne-county-circuit-court-delays-trials-after-cyberattack/93440975007/",
+            "text": "Detroit News"
+          },
+          ")."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "A cyberattack on Wayne County in 2024 took down the county website for several days and affected the county jail’s information system, ",
+          {
+            "href": "https://www.michiganpublic.org/politics-government/2026-12-30/cyberattack-shuts-down-wayne-county-courts-website-communication-systems",
+            "text": "Michigan Public"
+          },
+          " noted. The reports cited here do not establish a connection between that attack and the current one."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Who and what is affected"
+      },
+      {
+        "type": "p",
+        "text": [
+          "The court operates from several Detroit locations, including the Coleman A. Young Municipal Center, the Wayne County Criminal Justice Center and the Penobscot Building. Its family matters include divorce, child custody, child support and juvenile proceedings. More than half of its cases in 2025 came from its family and juvenile divisions (",
+          {
+            "href": "https://www.detroitnews.com/story/news/local/wayne-county/2026/12/31/wayne-county-circuit-court-delays-trials-after-cyberattack/93440975007/",
+            "text": "Detroit News"
+          },
+          ")."
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            "Jurors: All Third Circuit Court jury trials from Jan. 4 through Jan. 15 have been adjourned. Jurors summoned for jury trials through Jan. 15 do not need to report and may be summoned later (",
+            {
+              "href": "https://www.thirdcircuitcourtmi.gov/",
+              "text": "court temporary website"
+            },
+            ")."
+          ],
+          [
+            "Litigants and other court users: The court’s website, phone system and court-wide email were inaccessible. The court says it continues to prioritize essential operations and urgent matters (",
+            {
+              "href": "https://www.thirdcircuitcourtmi.gov/",
+              "text": "court temporary website"
+            },
+            ")."
+          ],
+          [
+            "Attorneys and people filing documents: The Wayne County Clerk’s Office will open at 8 a.m. on Monday, Jan. 4, to help residents with in-person court filings (",
+            {
+              "href": "https://www.cbsnews.com/detroit/news/jury-adjourned-through-wayne-county-3rd-circuit-court-cyberattack/",
+              "text": "CBS Detroit"
+            },
+            "; ",
+            {
+              "href": "https://www.thirdcircuitcourtmi.gov/",
+              "text": "court temporary website"
+            },
+            ")."
+          ]
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What readers should do"
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            "Check for updates on the court’s ",
+            {
+              "href": "https://www.thirdcircuitcourtmi.gov/",
+              "text": "temporary website"
+            },
+            ", which the court linked from its ",
+            {
+              "href": "https://x.com/3rdccorg/status/2138736160138543513",
+              "text": "official X account"
+            },
+            ", or on the court’s ",
+            {
+              "href": "https://www.facebook.com/3rdccorg/",
+              "text": "Facebook"
+            },
+            ", ",
+            {
+              "href": "https://www.linkedin.com/company/wayne-county-third-circuit-court",
+              "text": "LinkedIn"
+            },
+            " and ",
+            {
+              "href": "https://x.com/3rdccorg",
+              "text": "X"
+            },
+            " accounts. The court named these channels for further updates on its operational status."
+          ],
+          [
+            "If you were summoned for a Third Circuit Court jury trial through Jan. 15, you do not need to report, according to the court. Those jurors may be summoned later (",
+            {
+              "href": "https://x.com/3rdccorg/status/2138752311627296817",
+              "text": "court post"
+            },
+            ")."
+          ],
+          [
+            "If you need to file documents in person, arrange an appointment with the ",
+            {
+              "href": "https://www.waynecountymi.gov/Government/Elected-Officials/Clerk",
+              "text": "Wayne County Clerk’s Office"
+            },
+            ". The court’s temporary website says appointments are required for in-person services (",
+            {
+              "href": "https://www.thirdcircuitcourtmi.gov/",
+              "text": "court temporary website"
+            },
+            "), while a later court post on X said appointments are “preferred” (",
+            {
+              "href": "https://x.com/3rdccorg/status/2138752311627296817",
+              "text": "court post"
+            },
+            ")."
+          ],
+          [
+            "General precaution: If you have another type of hearing, check with your attorney, if you have one, and follow official court updates before assuming your hearing has changed. The court’s notice specifically addresses jury trials and does not announce any extension of filing deadlines (",
+            {
+              "href": "https://www.thirdcircuitcourtmi.gov/",
+              "text": "court temporary website"
+            },
+            ")."
+          ]
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "General advice on scam calls and emails"
+      },
+      {
+        "type": "p",
+        "text": [
+          "The court statements cited here do not report scam calls or emails connected to this attack. As a general precaution, be wary of unexpected messages from anyone claiming to represent the court or the county clerk. The ",
+          {
+            "href": "https://consumer.ftc.gov/consumer-alerts/2023/07/best-way-protect-your-information-scammers-recognize-phishing-scam",
+            "text": "Federal Trade Commission"
+          },
+          " advises people not to click links in suspicious emails or texts. Instead, contact the organization through a website you know is real, or look up its phone number yourself rather than using a number in the message. Do not give passwords or payment information to someone whose identity you have not verified."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What is still unknown"
+      },
+      {
+        "type": "p",
+        "text": [
+          "The Detroit News reported on Dec. 31 that officials had not disclosed what happened or what information may have been compromised (",
+          {
+            "href": "https://www.detroitnews.com/story/news/local/wayne-county/2026/12/31/wayne-county-circuit-court-delays-trials-after-cyberattack/93440975007/",
+            "text": "Detroit News"
+          },
+          "). The following questions remain unanswered in the court’s public notices and the reporting cited here:"
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            "Who carried out the attack, how they gained access, and what type of attack it was, including whether ransomware was involved. ",
+            {
+              "href": "https://www.cbsnews.com/detroit/news/wayne-county-3rd-circuit-court-targeted-cyberattack/",
+              "text": "CBS Detroit"
+            },
+            " said it was unclear who was behind the attack."
+          ],
+          [
+            "Whether any court records or personal information were accessed or taken (",
+            {
+              "href": "https://www.detroitnews.com/story/news/local/wayne-county/2026/12/31/wayne-county-circuit-court-delays-trials-after-cyberattack/93440975007/",
+              "text": "Detroit News"
+            },
+            ")."
+          ],
+          "When exactly the attack began, including whether it began on Tuesday, Dec. 29, or Wednesday, Dec. 30.",
+          [
+            "When the website, phone system and email will be restored. ",
+            {
+              "href": "https://www.clickondetroit.com/news/local/2026/12/31/third-judicial-court-systems-remain-inaccessible-following-cyberattack/",
+              "text": "WDIV/ClickOnDetroit"
+            },
+            " reported on Dec. 31 that the court had not specified a restoration time."
+          ],
+          "Which agencies, if any, are investigating.",
+          "Whether non-jury hearings will go ahead as scheduled, whether any filing deadlines will change, and when adjourned jury trials will be rescheduled."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Sources"
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            {
+              "href": "https://www.thirdcircuitcourtmi.gov/",
+              "text": "Third Judicial Circuit of Michigan: temporary website update (Dec. 31, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://x.com/3rdccorg/status/2138340314947445193",
+              "text": "Third Circuit Court on X: initial cyberattack announcement (Dec. 30, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://x.com/3rdccorg/status/2138736160138543513",
+              "text": "Third Circuit Court on X: temporary website announcement (Dec. 31, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://x.com/3rdccorg/status/2138738518260130177",
+              "text": "Third Circuit Court on X: closure and adjournment of jury trials (Dec. 31, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://x.com/3rdccorg/status/2138752311627296817",
+              "text": "Third Circuit Court on X: instructions for jurors and court filings (Dec. 31, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://www.waynecountymi.gov/Government/Elected-Officials/Clerk",
+              "text": "Wayne County Clerk’s Office"
+            }
+          ],
+          [
+            {
+              "href": "https://www.cbsnews.com/detroit/news/wayne-county-3rd-circuit-court-targeted-cyberattack/",
+              "text": "CBS Detroit: Wayne County’s Third Circuit Court targeted in cyberattack, officials say (updated Dec. 31, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://www.cbsnews.com/detroit/news/jury-adjourned-through-wayne-county-3rd-circuit-court-cyberattack/",
+              "text": "CBS Detroit: Jury trials at Wayne County’s 3rd Circuit Court adjourned through Jan. 15 amid cyberattack (Dec. 31, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://www.detroitnews.com/story/news/local/wayne-county/2026/12/31/wayne-county-circuit-court-delays-trials-after-cyberattack/93440975007/",
+              "text": "The Detroit News: Cyberattack on Wayne County Circuit Court will delay jury trials (Dec. 31, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://www.michiganpublic.org/politics-government/2026-12-30/cyberattack-shuts-down-wayne-county-courts-website-communication-systems",
+              "text": "Michigan Public: Cyberattack on Wayne County court delays jury trials (Dec. 31, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://www.freep.com/story/news/local/michigan/wayne/2026/12/30/wayne-county-courts-cyberattack/93427618007/",
+              "text": "Detroit Free Press: Cyberattack hits Wayne County courts (Dec. 30, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://www.clickondetroit.com/news/local/2026/12/31/third-judicial-court-systems-remain-inaccessible-following-cyberattack/",
+              "text": "WDIV/ClickOnDetroit: Third Judicial court systems remain inaccessible following cyberattack (Dec. 31, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://consumer.ftc.gov/consumer-alerts/2023/07/best-way-protect-your-information-scammers-recognize-phishing-scam",
+              "text": "Federal Trade Commission: The best way to protect your information from scammers? Recognize a phishing scam"
+            }
+          ],
+          [
+            {
+              "href": "https://commons.wikimedia.org/wiki/File:Coleman_A._Young_Municipal_Center_in_snow,_from_across_Jefferson_(1).jpg",
+              "text": "Wikimedia Commons: Coleman A. Young Municipal Center in snow, from across Jefferson (1), by 42-BRT"
+            }
+          ],
+          [
+            {
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "text": "Creative Commons Attribution-ShareAlike 4.0 International license"
+            }
+          ]
+        ]
+      }
+    ]
+  },
 ]
 
 export const PRODUCTS = [

@@ -395,6 +395,13 @@ export const SEO_COVERS = {
     "type": "image/webp",
     "alt": "Black-and-white photograph of the Vail Resorts headquarters in Broomfield, Colorado, a wide office building with the Vail Resorts name on its upper facade, cut out against pure white with its base fading into the type, with VAIL RESORTS in huge serif letters across the bottom and the line \u20188.9 MILLION EMAIL ADDRESSES \u00b7 DECEMBER 2026.\u2019"
   },
+  wayneCountyCircuitCourt: {
+    "filePrefix": "cover-wayne-county-circuit-court-1536",
+    "width": 1536,
+    "height": 1024,
+    "type": "image/webp",
+    "alt": "Black-and-white photograph of the Coleman A. Young Municipal Center in Detroit, a Third Judicial Circuit Court location, cut out against pure white with bare winter trees in front and its base fading into the type, with WAYNE COUNTY in huge serif letters across the bottom and the line ‘THIRD CIRCUIT COURT · DETROIT · DECEMBER 2026.’"
+  },
 }
 
 export function getSeoCover(thumbKey) {
