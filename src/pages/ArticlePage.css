@@ -97,3 +97,8 @@
     position: relative;
   }
 }
+
+/* Home router guide only: keep the photo credit clear of the magazine headline. */
+@media (min-width: 901px) {
+  .article-story-open--caption-clear figure:has(img[src*="cover-home-router-guide"]) { margin-bottom: 70px; }
+}
