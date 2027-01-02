@@ -8442,7 +8442,6 @@ export const ARTICLES = [
     "section": "news",
     "category": "News",
     "placeholder": false,
-    "hideFromSection": true,
     "thumb": "anthropicClaudeSift",
     "caption": "500 Howard Street in San Francisco, the building that houses Anthropic\u2019s headquarters, photographed in January 2020, when Slack occupied it. Photo: HaeB / Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Cropped, cut out and converted to black and white. The photo is not from this incident.",
     "incident": {
