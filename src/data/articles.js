@@ -8435,6 +8435,361 @@ export const ARTICLES = [
       }
     ]
   },
+  {
+    "slug": "anthropic-claude-sift-chat-titles-january-2027",
+    "title": "Anthropic Sent Claude Chat Titles to Sift",
+    "seoTitle": "Anthropic Sent Claude Chat Titles to Sift: What Happened and What to Do",
+    "section": "news",
+    "category": "News",
+    "placeholder": false,
+    "hideFromSection": true,
+    "thumb": "anthropicClaudeSift",
+    "caption": "500 Howard Street in San Francisco, the building that houses Anthropic\u2019s headquarters, photographed in January 2020, when Slack occupied it. Photo: HaeB / Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Cropped, cut out and converted to black and white. The photo is not from this incident.",
+    "incident": {
+      "eyebrow": "The incident",
+      "status": "Investigating",
+      "title": "Claude titles sent to Sift",
+      "subtitle": "Anthropic says it unintentionally shared data with its fraud-prevention vendor",
+      "facts": [
+        {
+          "label": "Disclosed",
+          "value": "Dec. 31, 2026, Eastern time"
+        },
+        {
+          "label": "Period",
+          "value": "June 2024 to December 2026 on Claude\u2019s website and Claude Desktop"
+        },
+        {
+          "label": "Scope",
+          "value": "All plans on Claude\u2019s website and Claude Desktop, plus Claude Code and Claude Duet on some platforms"
+        },
+        {
+          "label": "Data shared",
+          "value": "Chat, project and artifact titles; page addresses, which could contain prompts or search text; in limited cases, mobile location data"
+        },
+        {
+          "label": "Not shared",
+          "value": "Full conversations, and API requests and responses, according to Anthropic"
+        },
+        {
+          "label": "Deletion",
+          "value": "Sift is working with Anthropic to delete the relevant data; no completion date given"
+        }
+      ],
+      "servicesLabel": "What to do",
+      "services": [
+        "Update Claude on iOS or Android to version 1.260709 or later",
+        "Refresh any open Claude or Claude Duet tabs",
+        "Restart Claude Desktop"
+      ],
+      "note": "Based on Anthropic\u2019s Claude Help Center notice. Anthropic has not stated how many users were affected and says it is continuing to investigate."
+    },
+    "timelineLabel": "Timeline (Eastern time)",
+    "timeline": [
+      {
+        "date": "June 2024",
+        "title": "Sharing begins",
+        "text": "Anthropic says chat, project and artifact titles from Claude on the web and Claude Desktop, on all plans, were sent to Sift starting in June 2024."
+      },
+      {
+        "date": "September 2025\u2013July 2026",
+        "title": "Mobile location",
+        "text": "If users had granted the Claude mobile app location access, Sift may have collected device locations on apps released during this period."
+      },
+      {
+        "date": "Dec. 30, 2026, 9:12 p.m. ET",
+        "title": "Researcher reports the issue",
+        "text": "David Bellamy posts on X that files cached by Claude Desktop on his Mac showed his private chat titles being sent to Sift."
+      },
+      {
+        "date": "Dec. 31, 2026, 9:04 p.m. ET",
+        "title": "Anthropic explains the sharing",
+        "text": "The Claude Help Center notice is updated to describe an unintentional disclosure. Anthropic says full conversations were not shared and that Sift is working to delete the data."
+      },
+      {
+        "date": "Dec. 31, 2026, 9:24 p.m. ET",
+        "title": "Engineering chief apologizes",
+        "text": "Rahul Patil apologizes for two privacy incidents and says Anthropic was too slow to communicate with users. He promises privacy principles and vendor audits."
+      }
+    ],
+    "author": "Jamiah McQuiller",
+    "date": "2027-01-02",
+    "readTime": 6,
+    "dek": "The sharing affected Claude on the web and Claude Desktop, across all plans, from June 2024 to December 2026. Anthropic says full conversations were not shared, but titles could quote users\u2019 prompts.",
+    "seoDescription": "Anthropic says it unintentionally sent Claude chat, project and artifact titles to Sift from June 2024 to December 2026. What was shared, who was affected and what to do.",
+    "tags": [
+      "anthropic",
+      "claude",
+      "sift",
+      "privacy",
+      "data sharing",
+      "location data",
+      "ai"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": [
+          {
+            "href": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+            "text": "Anthropic"
+          },
+          " has acknowledged that it unintentionally sent the titles of Claude users\u2019 chats, projects and artifacts to Sift, a vendor it uses to detect fake accounts and fraud. On Claude\u2019s website and in Claude Desktop, the sharing ran from June 2024 to December 2026 and covered all plans. The company says full conversations were not shared."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The help center notice also covers page addresses and, in limited cases, mobile location data. \u201cSift doesn\u2019t need all this data, and we shouldn\u2019t have sent it,\u201d Anthropic wrote. It says it is fixing the issue for all users and that Sift is working with it to promptly delete the relevant data."
+      },
+      {
+        "type": "h2",
+        "text": "What happened"
+      },
+      {
+        "type": "p",
+        "text": [
+          "The issue became public after AI researcher David Bellamy posted on X at 9:12 p.m. Eastern on Wednesday, Dec. 30, 2026. ",
+          {
+            "href": "https://x.com/DavidRBellamy/status/2138458339247833340",
+            "text": "Bellamy wrote"
+          },
+          " that Claude Desktop\u2019s local cache on his Mac showed hundreds of background requests to Sift. According to his post, those requests carried his Claude account ID, a hardware fingerprint of his Mac, specific chat addresses and the titles of his private conversations, including titles describing personal health questions and other sensitive topics."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The Claude Help Center notice records its last update at 9:04 p.m. Eastern on Thursday, Dec. 31, 2026. Anthropic says only that it discovered the problem \u201crecently.\u201d Its notice does not explain the technical cause."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Twenty minutes later, at 9:24 p.m. Eastern on Dec. 31, Anthropic\u2019s official X account published ",
+          {
+            "href": "https://x.com/AnthropicAI/status/2138823724597948788",
+            "text": "an apology from Rahul Patil"
+          },
+          ", who leads engineering at the company. Patil said he wanted to \u201cpersonally apologize\u201d for mistakes involving user privacy and the company\u2019s anti-fraud systems. His apology covered two privacy incidents disclosed that week."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "\u201cWe disclosed two privacy incidents in the past week, you probably read about them somewhere else before you heard from us directly, and we were too slow in our communication with you,\u201d Patil wrote."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Both Anthropic timestamps fall on Jan. 1, 2027, in Coordinated Universal Time (UTC). ",
+          {
+            "href": "https://thenextweb.com/news/claude-chat-titles-sift-mac-app-bellamy",
+            "text": "The Next Web"
+          },
+          ", which first reported on Bellamy\u2019s findings on Dec. 31, said the help center notice appeared early on Friday, European time."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What information Sift received"
+      },
+      {
+        "type": "p",
+        "text": [
+          "According to ",
+          {
+            "href": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+            "text": "Anthropic\u2019s notice"
+          },
+          ", three kinds of information were involved:"
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            "Chat, project and artifact titles. Anthropic says most titles are short summaries that Claude generates automatically. Titles can also quote a user\u2019s prompt word for word, and users can edit them."
+          ],
+          [
+            "Page addresses. If someone opened Claude from a link containing a pre-filled prompt, the address may have included that prompt. On Claude Console, page addresses may have included search text, usage filters or the beginning of a prompt from a shared Playground link."
+          ],
+          [
+            "Location, in limited cases. If a user had given the Claude mobile app access to their location, Sift may have collected the device\u2019s location on apps released between September 2025 and July 2026."
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Anthropic says full conversations were not shared, and that API requests and responses were not shared. The company also says Sift has assured it that Sift does not use this title data to train its models. That statement about training is Sift\u2019s assurance as relayed by Anthropic."
+      },
+      {
+        "type": "h2",
+        "text": "Who and what is affected"
+      },
+      {
+        "type": "p",
+        "text": "Anthropic lists the following affected products and periods for shared titles:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Claude on the web and Claude Desktop, all plans: June 2024 to December 2026.",
+          "Claude Code on the web: January to May 2026.",
+          "Claude Code on Claude Desktop: January to December 2026.",
+          "Claude Duet on the web and in Claude Desktop: September to December 2026."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The company says titles were not shared from the Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code in the terminal, Claude Desktop in third-party mode or Claude for Government. Those exclusions in the notice refer specifically to titles."
+      },
+      {
+        "type": "p",
+        "text": "Because Anthropic says all plans were affected on the web and Claude Desktop, organizations that use Claude for work are within the stated scope as well as individual users."
+      },
+      {
+        "type": "h2",
+        "text": "What Anthropic says it is doing"
+      },
+      {
+        "type": "p",
+        "text": "Anthropic says it is continuing to investigate and will update its help center notice if it discovers any further erroneous data sharing with Sift. It is also auditing the data it shares with all other vendors."
+      },
+      {
+        "type": "p",
+        "text": [
+          "In ",
+          {
+            "href": "https://x.com/AnthropicAI/status/2138823724597948788",
+            "text": "his apology"
+          },
+          ", Patil promised a set of privacy principles and said Anthropic is auditing all of its vendor relationships and will report any findings. He also said the company is auditing its own data collection, removing anything it does not need, and increasing staffing and infrastructure investment in this area."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          {
+            "href": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+            "text": "The Verge"
+          },
+          " reported on Jan. 1 that Anthropic declined to comment further when the publication asked for more information. ",
+          {
+            "href": "https://gizmodo.com/anthropic-apologizes-for-another-privacy-mishap-while-everyones-celebrating-the-new-year-2000859371",
+            "text": "Gizmodo"
+          },
+          " reported the same day that Anthropic had emailed some users about the issue, citing Business Insider."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What is still unknown"
+      },
+      {
+        "type": "list",
+        "items": [
+          "How many users, chats, projects or artifacts were affected. Anthropic\u2019s notice does not give a count.",
+          "The exact days the sharing started and stopped, why it happened, and when Anthropic first discovered it.",
+          "Whether an individual user can check which of their own titles, page addresses or locations reached Sift. The notice does not describe a way to do so.",
+          "When Sift will finish deleting the data, and whether Anthropic will confirm publicly that deletion is complete.",
+          "Whether anyone other than Anthropic and Sift received or misused the data. The notice does not address this."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What readers should do"
+      },
+      {
+        "type": "p",
+        "text": [
+          {
+            "href": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+            "text": "Anthropic asks users"
+          },
+          " to take these steps:"
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "On iOS or Android, make sure the Claude app is version 1.260709 or later.",
+          "If you use Claude or Claude Duet on the web or in Claude Desktop, refresh any open tabs and restart Claude Desktop."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The following are additional precautions, not steps Anthropic requires. Review whether the Claude app on your phone still has location access, and turn that access off if you do not want the app to have it. Going forward, keep sensitive details out of titles you write yourself and out of prompts placed in links, since Anthropic says both kinds of information could be shared."
+      },
+      {
+        "type": "p",
+        "text": "Renaming or deleting a chat does not, according to anything in Anthropic\u2019s notice, remove a title that Sift already received. The company says Sift is working with it to delete that data."
+      },
+      {
+        "type": "p",
+        "text": "If you administer Claude for an organization, let your privacy or security team know which products were in scope and review the company\u2019s help center page for further updates. If you receive an unexpected message claiming to be about this incident, open Anthropic\u2019s help center directly rather than following a link in the message before sharing any account information."
+      },
+      {
+        "type": "h2",
+        "text": "Sources"
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            {
+              "href": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+              "text": "Claude Help Center: Chat titles and location data erroneously shared with our fraud prevention provider (updated Dec. 31, 2026, Eastern time)"
+            }
+          ],
+          [
+            {
+              "href": "https://x.com/AnthropicAI/status/2138823724597948788",
+              "text": "Anthropic on X: Rahul Patil\u2019s apology on user privacy and anti-fraud systems (Dec. 31, 2026, Eastern time)"
+            }
+          ],
+          [
+            {
+              "href": "https://x.com/DavidRBellamy/status/2138458339247833340",
+              "text": "David Bellamy on X: Report on Claude Desktop sending chat titles to Sift (Dec. 30, 2026, Eastern time)"
+            }
+          ],
+          [
+            {
+              "href": "https://thenextweb.com/news/claude-chat-titles-sift-mac-app-bellamy",
+              "text": "The Next Web: Anthropic admits Claude sent chat titles to an outside firm for 2.5 years (Dec. 31, 2026; updated Jan. 1, 2027)"
+            }
+          ],
+          [
+            {
+              "href": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+              "text": "The Verge: Anthropic says it \u2018unintentionally\u2019 sent chat and location data to a third party (Jan. 1, 2027)"
+            }
+          ],
+          [
+            {
+              "href": "https://gizmodo.com/anthropic-apologizes-for-another-privacy-mishap-while-everyones-celebrating-the-new-year-2000859371",
+              "text": "Gizmodo: Anthropic Apologizes for Another Privacy Mishap While Everyone\u2019s Celebrating the New Year (Jan. 1, 2027)"
+            }
+          ],
+          [
+            {
+              "href": "https://www.bizjournals.com/sanfrancisco/news/2026/04/06/anthropic-500-howard-direct-lease.html",
+              "text": "San Francisco Business Times: Anthropic strikes deal to remain at 500 Howard for the long term (April 6, 2026)"
+            }
+          ],
+          [
+            {
+              "href": "https://commons.wikimedia.org/wiki/File:Slack_offices,_Howard_Street,_San_Francisco_(viewed_from_the_south-west,_January_2020).jpg",
+              "text": "Wikimedia Commons: Slack offices, Howard Street, San Francisco (viewed from the south-west, January 2020), by HaeB"
+            }
+          ],
+          [
+            {
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "text": "Creative Commons Attribution-ShareAlike 4.0 International license"
+            }
+          ]
+        ]
+      }
+    ]
+  }
 ]
 
 export const PRODUCTS = [

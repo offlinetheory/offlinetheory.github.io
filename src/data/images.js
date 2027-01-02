@@ -180,6 +180,9 @@ import vrb1536 from '../assets/images/cover-vail-resorts-breach-1536.webp'
 import wcc480 from '../assets/images/cover-wayne-county-circuit-court-480.webp'
 import wcc960 from '../assets/images/cover-wayne-county-circuit-court-960.webp'
 import wcc1536 from '../assets/images/cover-wayne-county-circuit-court-1536.webp'
+import acs480 from '../assets/images/cover-anthropic-claude-sift-480.webp'
+import acs960 from '../assets/images/cover-anthropic-claude-sift-960.webp'
+import acs1536 from '../assets/images/cover-anthropic-claude-sift-1536.webp'
 import { SEO_COVERS } from './covers.js'
 
 export const THUMBS = {
@@ -249,4 +252,5 @@ export const THUMBS = {
   oscarHealthBreach: { src: ohb960, srcSet: `${ohb480} 480w, ${ohb960} 960w, ${ohb1536} 1536w`, wide: true, width: SEO_COVERS.oscarHealthBreach.width, height: SEO_COVERS.oscarHealthBreach.height, alt: SEO_COVERS.oscarHealthBreach.alt },
   vailResortsBreach: { src: vrb960, srcSet: `${vrb480} 480w, ${vrb960} 960w, ${vrb1536} 1536w`, wide: true, width: SEO_COVERS.vailResortsBreach.width, height: SEO_COVERS.vailResortsBreach.height, alt: SEO_COVERS.vailResortsBreach.alt },
   wayneCountyCircuitCourt: { src: wcc960, srcSet: `${wcc480} 480w, ${wcc960} 960w, ${wcc1536} 1536w`, wide: true, width: SEO_COVERS.wayneCountyCircuitCourt.width, height: SEO_COVERS.wayneCountyCircuitCourt.height, alt: SEO_COVERS.wayneCountyCircuitCourt.alt },
+  anthropicClaudeSift: { src: acs960, srcSet: `${acs480} 480w, ${acs960} 960w, ${acs1536} 1536w`, wide: true, width: SEO_COVERS.anthropicClaudeSift.width, height: SEO_COVERS.anthropicClaudeSift.height, alt: SEO_COVERS.anthropicClaudeSift.alt },
 }

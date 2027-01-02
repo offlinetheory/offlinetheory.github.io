@@ -409,6 +409,13 @@ export const SEO_COVERS = {
     "type": "image/webp",
     "alt": "Black-and-white photograph of the Coleman A. Young Municipal Center in Detroit, a Third Judicial Circuit Court location, cut out against pure white with bare winter trees in front and its base fading into the type, with WAYNE COUNTY in huge serif letters across the bottom and the line ‘THIRD CIRCUIT COURT · DETROIT · DECEMBER 2026.’"
   },
+  anthropicClaudeSift: {
+    "filePrefix": "cover-anthropic-claude-sift-1536",
+    "width": 1536,
+    "height": 1024,
+    "type": "image/webp",
+    "alt": "Black-and-white photograph of 500 Howard Street in San Francisco, the building that houses Anthropic\u2019s headquarters, with its wide overhanging roof and dark slatted upper floors cut out against pure white and its left side and base fading into white, above ANTHROPIC in huge serif letters and the line \u2018CLAUDE TITLES SENT TO SIFT \u00b7 ALL PLANS \u00b7 2024 TO 2026.\u2019"
+  },
 }
 
 export function getSeoCover(thumbKey) {
