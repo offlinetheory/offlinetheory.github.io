@@ -1,7 +1,7 @@
 {
   "feed": "offline-theory-watch",
   "version": "1.0.0",
-  "generatedAt": "2027-01-02T03:28:27.426Z",
+  "generatedAt": "2027-01-02T11:28:16.589Z",
   "catalogVersion": "2026.12.31",
   "catalogDateReleased": "2026-12-31T16:00:17.7836Z",
   "source": "CISA Known Exploited Vulnerabilities (KEV) catalog, plus curated vendor advisories for critical or exploited vulnerabilities not yet in KEV. CVSS scores and affected versions come from NVD where available; entries without a CVSS score were not yet enriched and are marked as not available, never estimated. Curated entries carry the vendor advisory as their source.",
